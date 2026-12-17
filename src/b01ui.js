@@ -15,12 +15,13 @@ function tinhThang(m, sau=0){
   const k=khoangB(m), x=kyB(m);
   let coChot=false; for(let i=0,p=thangTruoc(m);i<14&&!coChot;i++,p=thangTruoc(p)) coChot=!!kyB(p)?.so;
   const p=thangTruoc(m), b=coChot&&sau<14?(kyB(p)?.so||tinhThang(p,sau+1).so):null;
-  const r=tinhB01(dsChuoi(),k.tu,k.den,b,x?.tay,D.caidat,k.den>todayISO()?todayISO():k.den);
+  const r=tinhB01(dsChuoi(),k.tu,k.den,b,x?.tay,D.caidat,k.den>todayISO()?todayISO():k.den,D.tdc,D.ks);
   return {...r,...k,chot:x?.so?x:null,so:x?.so||r.so,moiTinh:r.so,kyTruoc:p};
 }
 const B={thang:null,xem:'so'};
 const chonO=(n,o,v,id)=>`<select data-b="${n}" ${id?`data-bid="${id}"`:''} aria-label="${n}">${Object.entries(o).map(([k,t])=>`<option value="${k}" ${String(v??'')===k?'selected':''}>${t}</option>`).join('')}</select>`;
-const XA={'':'Chưa ghi','1':'Có','0':'Không'}, xaV=t=>t.caXa==null?'':t.caXa?'1':'0';
+const thamCQ=t=>({'':'Chưa chọn',...CQG_N});
+const nhomChon=t=>{ const n=phanLoai(t.nd).nhom; return {...NHOM,'':'Tự động: '+(n?NHOM[n]:'Tội phạm khác')}; };
 const tenThang=m=>`tháng ${+m.slice(5)}/${m.slice(0,4)}`;
 
 function veB01(){
@@ -36,8 +37,11 @@ function veB01(){
     if(thieuDau>0) w.push([`Kỳ trước còn <b>${r.B[60]}</b> tin chưa giải quyết, sổ chỉ thấy <b>${r.dau}</b>. Thiếu ngày giải quyết của <b>${thieuDau}</b> tin đã giải quyết trong kỳ này.`,`<button class="phu nho2" data-bx="ngay">Ghi ngày giải quyết</button>`]);
     if(thieuDau<0&&!sot) w.push([`Kỳ trước còn <b>${r.B[60]||0}</b> tin chưa giải quyết, sổ lại thấy <b>${r.dau}</b>. Kiểm tra lại ngày tiếp nhận, ngày giải quyết.`,`<button class="phu nho2" data-bx="tin">Xem tin trong kỳ</button>`]);
     if(cb.thieuNgay.length) w.push([`<b>${cb.thieuNgay.length}</b> tin nhận trong kỳ đã có kết quả nhưng chưa ghi ngày giải quyết.`,`<button class="phu nho2" data-bx="tin">Ghi ngày</button>`]);
-    if(cb.caXa.length) w.push([`<b>${cb.caXa.length}</b> tin chưa ghi có phải do Công an xã, phường, Đồn, Trạm Công an chuyển đến không (dòng 10, 33, 43, 50, 65).`,`<button class="phu nho2" data-bx="tin">Bổ sung</button>`]);
+    if(cb.caXa.length) w.push([`<b>${cb.caXa.length}</b> tin chưa chọn cơ quan thụ lý giải quyết (dòng 10, 32, 33, 42, 43, 49, 50, 64, 65).`,`<button class="phu nho2" data-bx="tin">Bổ sung</button>`]);
     else if(r.coKyTruoc&&(r.B[65]||0)!==r.dauXa) w.push([`Kỳ trước có <b>${r.B[65]||0}</b> tin từ Công an xã còn lại, sổ ghi <b>${r.dauXa}</b>.`,`<button class="phu nho2" data-bx="tin">Xem lại</button>`]);
+    if(cb.toi.length) w.push([`<b>${cb.toi.length}</b> tin chưa nhận ra tội danh, đang xếp vào tội phạm khác.`,`<button class="phu nho2" data-bx="tin">Chọn nhóm tội</button>`]);
+    if(cb.phGoc.length) w.push([`<b>${cb.phGoc.length}</b> tin phục hồi chưa gắn với tin nào trong danh sách tạm đình chỉ.`,`<button class="phu nho2" data-bx="tin">Xem tin</button>`]);
+    if((r.so[70]||0)!==r.dsCuoi.length) w.push([`Dòng 70 tính còn <b>${r.so[70]||0}</b> tin tạm đình chỉ cuối kỳ, danh sách có <b>${r.dsCuoi.length}</b>.`,`<button class="phu nho2" data-tab="td">Mở danh sách</button>`]);
     if(cb.lyDo.length) w.push([`<b>${cb.lyDo.length}</b> tin tạm đình chỉ chưa ghi lý do (dòng 55 đến 58).`,`<button class="phu nho2" data-bx="tin">Bổ sung</button>`]);
     if(cb.ngayGh.length) w.push([`<b>${cb.ngayGh.length}</b> tin đã gia hạn nhưng chưa ghi ngày Viện kiểm sát gia hạn (dòng 68).`,`<button class="phu nho2" data-bx="tin">Bổ sung</button>`]);
     for(const q of r.loi) w.push([`Chưa đúng quy tắc của hệ thống: <b>${esc(q.replace(/D(\d+)\[b\]/g,'dòng $1 kỳ trước').replace(/D(\d+)/g,'dòng $1').replace('>=',' ≥ ').replace('<=',' ≤ ').replace(/(?<![≥≤ ])=/,' = ').replace(/\+/g,' + ').replace(/-/g,' − '))}</b>`,'']);
@@ -64,10 +68,10 @@ const VAO={dau:'Kỳ trước chuyển sang',moi:'Mới nhận',ph:'Phục hồi
 function bangTin(r){
   if(!r.ky.length) return `<div class="bang">${rong('Kỳ này chưa có tin báo nào.')}</div>`;
   const tt={dau:0,moi:1,nkcd:2,tach:3,ph:4};
-  return `<p class="dem">Bổ sung thông tin để phần mềm xếp đúng dòng. Bấm vào nội dung tin để sửa đầy đủ.${r.chot?' Kỳ này đã chốt nên sửa ở đây không làm đổi số liệu biểu.':''}</p><div class="bang"><table class="b1tin"><thead><tr><th>STT</th><th>Tin báo</th><th>Công an xã chuyển đến</th><th>Nhóm tội phạm</th><th title="Viện kiểm sát đã ban hành yêu cầu kiểm tra, xác minh">VKS yêu cầu xác minh</th><th>Ngày VKS gia hạn</th><th>Kết quả</th><th>Ngày giải quyết</th></tr></thead><tbody>${[...r.ky].sort((a,b)=>tt[a.vao]-tt[b.vao]||a.t.ngay.localeCompare(b.t.ngay)).map(({t,vao,xong},i)=>{ const gh=Number(t.ghThang)||Number(t.ghNgay);
-    return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="sua">${esc(t.nd)}</button><small>${VAO[vao]}, nhận ${vn(t.ngay)}${t.thangTk===B.thang?`. Chưa có trong biểu tháng trước nên tính vào tháng này. <button class="lk" data-bm="">Trả về tháng trước</button>`:vao==='dau'&&!r.chot&&t.ngay>=thangTruoc(B.thang)+'-01'?` <button class="lk" data-bm="1">Tính là mới nhận tháng này</button>`:''}</small></td><td data-l="Công an xã chuyển đến" class="${t.caXa==null?'thieu':''}">${chonO('caXa',XA,xaV(t))}</td><td data-l="Nhóm tội phạm">${chonO('nhom',NHOM,t.nhom)}</td><td class="g" data-l="VKS yêu cầu xác minh"><input type="checkbox" data-b="yc" ${t.yc!==false?'checked':''} aria-label="VKS yêu cầu xác minh"></td>
+  return `<p class="dem">Bổ sung thông tin để phần mềm xếp đúng dòng. Bấm vào nội dung tin để sửa đầy đủ.${r.chot?' Kỳ này đã chốt nên sửa ở đây không làm đổi số liệu biểu.':''}</p><div class="bang"><table class="b1tin"><thead><tr><th>STT</th><th>Tin báo</th><th>Cơ quan thụ lý giải quyết</th><th>Nhóm tội phạm</th><th>Ngày VKS gia hạn</th><th>Kết quả</th><th>Ngày giải quyết</th></tr></thead><tbody>${[...r.ky].sort((a,b)=>tt[a.vao]-tt[b.vao]||a.t.ngay.localeCompare(b.t.ngay)).map(({t,vao,xong},i)=>{ const gh=Number(t.ghThang)||Number(t.ghNgay);
+    return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="sua">${esc(t.nd)}</button><small>${VAO[vao]}, nhận ${vn(t.ngay)}${t.thangTk===B.thang?`. Chưa có trong biểu tháng trước nên tính vào tháng này. <button class="lk" data-bm="">Trả về tháng trước</button>`:vao==='dau'&&!r.chot&&t.ngay>=thangTruoc(B.thang)+'-01'?` <button class="lk" data-bm="1">Tính là mới nhận tháng này</button>`:''}</small></td><td data-l="Cơ quan thụ lý giải quyết" class="${t.cqg?'':'thieu'}">${chonO('cqg',thamCQ(t),t.cqg)}</td><td data-l="Nhóm tội phạm" class="${!t.nhom&&!phanLoai(t.nd).toi.length?'thieu':''}">${chonO('nhom',nhomChon(t),t.nhom)}<small class="toi">${esc(tenToi(t.nd))||'Chưa nhận ra tội danh'}</small></td>
     <td class="g ${gh&&!t.ngayGh?'thieu':''}" data-l="Ngày VKS gia hạn">${gh?`<input class="ngayo" data-b="ngayGh" value="${vn(t.ngayGh)}" placeholder="ngày/tháng/năm" aria-label="Ngày VKS gia hạn">`:'–'}</td>
-    <td data-l="Kết quả" class="${t.kq==='tdc'&&!t.lyDo?'thieu':''}">${t.kq?KQ[t.kq]+(xong?'':' (sau kỳ)'):'Đang giải quyết'}${t.kq==='tdc'?chonO('lyDo',{'':'Chưa ghi lý do',...LYDO},t.lyDo):''}</td><td class="g ${t.kq&&!t.ngayKq?'thieu':''}" data-l="Ngày giải quyết">${t.kq?`<input class="ngayo" data-b="ngayKq" value="${vn(t.ngayKq)}" placeholder="ngày/tháng/năm" aria-label="Ngày giải quyết">`:'–'}</td></tr>`; }).join('')}</tbody></table></div>`;
+    <td data-l="Kết quả" class="${t.kq==='tdc'&&!t.lyDo?'thieu':''}">${t.kq?KQ[t.kq]+(xong?'':' (sau kỳ)'):'Đang giải quyết'}${t.kq==='tdc'?chonO('lyDo',{'':'Chưa ghi lý do',...LYDO_N},t.lyDo):''}</td><td class="g ${t.kq&&!t.ngayKq?'thieu':''}" data-l="Ngày giải quyết">${t.kq?`<input class="ngayo" data-b="ngayKq" value="${vn(t.ngayKq)}" placeholder="ngày/tháng/năm" aria-label="Ngày giải quyết">`:'–'}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function bangNgay(a,r,thieu){
   if(!a.length) return `<div class="bang">${rong('Mọi tin đã giải quyết đều có ngày giải quyết.')}</div>`;
@@ -91,12 +95,8 @@ async function napB01(file){
 }
 async function xuatB01(){ const r=tinhThang(B.thang); tai(await excelB01(r.so,B.thang,D.donvi,todayISO()),tenTep(`Biểu 01 tháng ${B.thang.slice(5)} năm ${B.thang.slice(0,4)}.xlsx`)); bao('Đã xuất Biểu 01 vào thư mục Tải xuống.'); }
 function xemDong(d){
-  const r=tinhThang(B.thang), a=(r.nhom[d]||[]).map(tinGoc).filter(Boolean);
-  mo(`<form method="dialog">${dau(`Dòng ${d}: ${a.length} tin`,esc(B01_DONG[d-1][1]))}<ol class="dstin">${a.map(t=>`<li>${esc(t.nd)}<small>Nhận ${vn(t.ngay)}, ${esc(t.ksv)}${t.kq?`, ${KQ[t.kq].toLowerCase()} ${vn(t.ngayKq)}`:''}</small></li>`).join('')}</ol><footer><span></span><button type="button" class="phu" data-a="dong">Đóng</button></footer></form>`,()=>{});
-}
-function hetHieu(t){
-  mo(`<form method="dialog">${dau('Hết thời hiệu, không khởi tố',esc(t.nd))}<p>Dùng khi tin tạm đình chỉ đã hết thời hiệu truy cứu trách nhiệm hình sự, Cơ quan điều tra ra quyết định không khởi tố mà không phục hồi. Tin được tính vào dòng 69 của Biểu 01.</p>${oNgay('n',t.hetHieu||todayISO(),'Ngày quyết định không khởi tố',true)}${chan('Lưu')}</form>`,
-  fd=>{ const n=parseDate(fd.n); if(!n) return 'Ngày chưa đúng.'; if(n<t.ngay) return 'Ngày này đang trước ngày tiếp nhận.'; doi('Đã ghi hết thời hiệu.',()=>{ tinGoc(t.id).hetHieu=n; }); });
+  const r=tinhThang(B.thang), a=(r.nhom[d]||[]).map(i=>timTdc(i)||(D.ks||[]).find(k=>k.id===i)).filter(Boolean);
+  mo(`<form method="dialog">${dau(`Dòng ${d}: ${a.length} ${KSL[a[0]?.loai]?'mục':'tin'}`,esc(B01_DONG[d-1][1]))}<ol class="dstin">${a.map(t=>`<li>${esc(t.nd||KSL[t.loai]?.ten||'')}<small>${KSL[t.loai]?`Ngày ${vn(t.ngay)}${t.so?', số '+esc(t.so):''}${t.coquan?', '+esc(t.coquan):''}${t.sl>1?`, ${t.sl} văn bản`:''}`:`${t.cu?'Tạm đình chỉ':'Nhận'} ${vn(t.ngay)}, ${esc(t.ksv)}`}${t.kq?`, ${KQ[t.kq].toLowerCase()} ${vn(t.ngayKq)}`:''}</small></li>`).join('')}</ol><footer><span></span><button type="button" class="phu" data-a="dong">Đóng</button></footer></form>`,()=>{});
 }
 function sotB01(){
   const a=B.sot.map(tinGoc), m=B.thang;
@@ -120,8 +120,8 @@ function bamB(d,b){
 }
 function doiB(e,d){
   if(d.bl){ const n=e.value===''?null:Math.max(0,Math.trunc(+e.value)); suaB(null,x=>{ x.tay??={}; const td=tinhThang(B.thang).tuDong[d.bl]||0; if(n==null&&!td||n===td) delete x.tay[d.bl]; else x.tay[d.bl]=n??0; },`sửa dòng ${d.bl} Biểu 01`); $(`[data-bl="${+d.bl+1}"]`)?.focus(); }
+  else if(d.b&&V.tab==='td'){ doi(null,()=>{ timTdc(tin2(e))[d.b]=e.value; },'sửa lý do tạm đình chỉ'); }
   else if(d.b){ const id=tin2(e); let v=e.type==='checkbox'?e.checked:e.value, n=v;
-    if(d.b==='caXa') n=v===''?undefined:v==='1';
     if(d.b==='ngayKq'||d.b==='ngayGh'){ n=v.trim()?parseDate(v):''; const t=tinGoc(id); if(n===null||n&&n<t.ngay||n>todayISO()){ veB01(); return bao(n===null?'Ngày chưa đúng. Nhập theo dạng ngày/tháng/năm.':n<t.ngay?'Ngày này đang trước ngày tiếp nhận.':'Ngày này đang sau hôm nay.'),true; } }
     doi(null,()=>{ const t=tinGoc(id); t[d.b]=n; if(d.b==='ngayKq') t.kqTk=''; },'bổ sung thông tin Biểu 01'); if(d.b==='ngayKq'&&n) hoiKq(id); }
   else return false; return true;

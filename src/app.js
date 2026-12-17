@@ -1,5 +1,5 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.5', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='1.6', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
@@ -10,9 +10,12 @@ let D, luuDuoc=true, UNDO=[], REDO=[]; /* mỗi mục: {s: dữ liệu, ten: tê
 function chuan(o){
   o.caidat={...JSON.parse(JSON.stringify(MACDINH)),...o.caidat}; delete o.caidat.cong1; delete o.caidat.ngayChot;
   if((o.ver||1)<2){ for(const k of o.ky) for(const t of k.ds) if(t.loai==='ph'&&!t.kq&&t.thang===2) t.thang=o.caidat.thangPH; o.ver=2; }
+  /* bản 1.6: gộp nguồn chuyển đến và thẩm quyền thành một mục cơ quan thụ lý giải quyết */
+  if(o.ver<3){ for(const k of o.ky) for(const t of k.ds) if(!t.cqg) t.cqg=t.cq==='vks'?'vks':t.cq==='khac'?'khac':t.caXa===true?'caxa':t.caXa===false?'ca':''; o.ver=3; }
+  o.tdc??=[]; o.ks??=[];
   return o;
 }
-const trong=()=>({ver:2,donvi:'VKSND khu vực 3 – Quảng Trị',caidat:JSON.parse(JSON.stringify(MACDINH)),ksv:[],ky:[{id:uid(),ten:'Năm '+new Date().getFullYear(),ds:[]}],kyId:null,saoluu:null,sua:0});
+const trong=()=>({ver:3,donvi:'VKSND khu vực 3 – Quảng Trị',caidat:JSON.parse(JSON.stringify(MACDINH)),ksv:[],ky:[{id:uid(),ten:'Năm '+new Date().getFullYear(),ds:[]}],kyId:null,saoluu:null,sua:0});
 function nap(){
   let s=null; try{ s=localStorage.getItem(KEY); }catch(e){ luuDuoc=false; }
   if(s){ try{ D=JSON.parse(s); }catch(e){ D=null; } }
@@ -40,8 +43,8 @@ function buoc(tu,den,chu,nut){
 const hoantac=()=>buoc(UNDO,REDO,'Đã hoàn tác','redo'), lamlai=()=>buoc(REDO,UNDO,'Đã làm lại','undo');
 let hen; function bao(t,undo){ const b=$('#bao'); b.innerHTML=`<span>${esc(t)}</span>${undo?`<button data-a="${undo}">${undo==='redo'?'Làm lại':'Hoàn tác'}</button>`:''}`; b.classList.add('hien'); clearTimeout(hen); hen=setTimeout(()=>b.classList.remove('hien'),undo?8000:4500); }
 
-const V={tab:'con', so:{q:'',ksv:'',loai:'',kq:'',thang:'',giam:true}, con:{q:'',ksv:'',mau:''}, kq:{q:'',ksv:'',kq:'kt'}};
-const TABS=[['con','Đang giải quyết'],['so','Sổ thụ lý'],['kq','Kết quả giải quyết'],['tk','Thống kê'],['b1','Biểu 01'],['cd','Dữ liệu và cài đặt']];
+const V={tab:'con', so:{q:'',ksv:'',loai:'',kq:'',thang:'',giam:true}, con:{q:'',ksv:'',mau:''}, kq:{q:'',ksv:'',kq:'kt'}, td:{q:'',xem:'dang'}, ks:{loai:'',nam:''}};
+const TABS=[['con','Đang giải quyết'],['so','Sổ thụ lý'],['kq','Kết quả'],['td','Tạm đình chỉ'],['ks','Kiểm sát, kiến nghị'],['tk','Thống kê'],['b1','Biểu 01'],['cd','Dữ liệu và cài đặt']];
 const han=t=>tinhHan(t,D.caidat), con=t=>conLai(t,D.caidat,todayISO()), mauT=t=>mau(t,D.caidat,todayISO());
 const viSao=t=>{ const g=hanGoc(t,D.caidat); return g&&g!==han(t)?`hạn gốc ${vn(g)} là ${tenNghi(g,D.caidat.nghi)}`:''; };
 const namThieu=()=>[...new Set(ds().filter(t=>!t.kq&&t.ngay).map(t=>hanGoc(t,D.caidat).slice(0,4)))].filter(y=>!D.caidat.nghi.some(n=>n.tu.startsWith(y)||n.den.startsWith(y)));
@@ -49,13 +52,13 @@ const loc=(t,f)=>(!f.q||fold([t.nd,t.ksv,t.soQd,t.ghichu,vn(t.ngay)].join(' ')).
 const canSaoLuu=()=>D.sua>0&&(!D.saoluu||diffDays(todayISO(),D.saoluu.ngay)>=7&&D.saoluu.sua!==D.sua);
 
 function ve(){
-  const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq};
+  const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq,td:dsTdc().length,ks:(D.ks||[]).length};
   $('#donvi').textContent=D.donvi;
   $('#ky').innerHTML=D.ky.map(k=>`<option value="${k.id}" ${k.id===D.kyId?'selected':''}>${esc(k.ten)}</option>`).join('');
   $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${V.tab===k}" data-tab="${k}">${n}${k in dem?` <b>${dem[k]}</b>`:''}${k==='cd'&&canSaoLuu()?' <i class="cham" title="Nên sao lưu"></i>':''}</button>`).join('');
   for(const [id,a,n,p] of [['#undo',UNDO,'Hoàn tác','Ctrl+Z'],['#redo',REDO,'Làm lại','Ctrl+Y']]){ const b=$(id), m=a.at(-1); b.disabled=!m; b.title=m?`${n}: ${m.ten} (${p})`:`Chưa có gì để ${n.toLowerCase()}`; }
   $('#canhluu').hidden=luuDuoc;
-  ({con:veCon,so:veSo,kq:veKq,tk:veTk,b1:veB01,cd:veCd})[V.tab]();
+  ({con:veCon,so:veSo,kq:veKq,td:veTd,ks:veKs,tk:veTk,b1:veB01,cd:veCd})[V.tab]();
   document.body.dataset.tab=V.tab;
 }
 const chonKSV=(v,all='Tất cả Kiểm sát viên')=>{ const co=thongKeKSV(ds(),D.ksv).filter(k=>k.tong); return `<option value="">${all}</option>`+co.map(k=>`<option ${k.ten===v?'selected':''}>${esc(k.ten)}</option>`).join(''); };
@@ -186,37 +189,42 @@ const chan=(ok,x='')=>`<p class="loi" role="alert"></p><footer>${x}<span></span>
 
 function formTin(t,moi,goc){
   const tk=thongKeKSV(ds(),D.ksv), chon=tk.filter(k=>k.nhan||fold(k.ten)===fold(t.ksv)).filter(k=>k.ten!==KPC).sort((a,b)=>a.con-b.con||a.tong-b.tong);
+  const dsPh=dsTdc(), gocCu=t.goc&&!dsPh.some(x=>x.id===t.goc)&&timTdc(t.goc); if(gocCu) dsPh.unshift(gocCu);
   mo(`<form method="dialog">${dau(moi?(goc?'Phục hồi tin báo':'Thụ lý tin báo'):'Sửa tin báo',moi?`Số thứ tự trong sổ: ${ds().length+1}`:`Số thứ tự trong sổ: ${ds().indexOf(t)+1}`)}
   <label>Nội dung tin báo<textarea name="nd" rows="3" required ${moi&&!goc?'autofocus':''} placeholder="Hành vi, nơi xảy ra, ngày xảy ra">${esc(t.nd)}</textarea></label>
   <div class="dong">${oNgay('ngay',t.ngay,goc?'Ngày phục hồi':'Ngày tiếp nhận',true)}
   <label>Nguồn thụ lý<select name="loai">${Object.entries(LOAI).map(([k,n])=>`<option value="${k}" ${t.loai===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
   <label>Kiểm sát viên<select name="ksv"><option value="">${chon.length?'Chọn Kiểm sát viên (người còn ít tin đứng trước)':'Chưa có tên. Thêm ở Dữ liệu và cài đặt'}</option>${chon.map(k=>`<option value="${esc(k.ten)}" ${fold(k.ten)===fold(t.ksv)?'selected':''}>${esc(k.ten)} – còn ${k.con}, đã nhận ${k.tong}</option>`).join('')}<option ${t.ksv===KPC?'selected':''}>${KPC}</option></select></label>
+  <label class="chonPh" hidden>Phục hồi từ tin tạm đình chỉ nào<select name="gocPh"><option value="">Chưa chọn trong danh sách tạm đình chỉ</option>${dsPh.map(x=>`<option value="${x.id}" ${x.id===(goc?.id||t.goc)?'selected':''}>${esc(x.nd.slice(0,110))}${ngayTdc(x)?` (tạm đình chỉ ${vn(ngayTdc(x))})`:''}</option>`).join('')}</select></label>
   <div class="dong ba"><label>Thời hạn (tháng)<input type="number" name="thang" min="0" max="24" value="${t.thang??macThang(t.loai,D.caidat)}"></label><label>Gia hạn (tháng)<input type="number" name="ghThang" min="0" max="24" value="${t.ghThang||''}"></label><label>Gia hạn (ngày)<input type="number" name="ghNgay" min="0" max="365" value="${t.ghNgay||''}"></label></div>
   <p class="tinh" id="tinh"></p><p class="goiy" id="goiy"></p>
   ${moi?'':`<div class="dong ba"><label>Kết quả<select name="kq"><option value="">Đang giải quyết</option>${Object.entries(KQ).map(([k,n])=>`<option value="${k}" ${t.kq===k?'selected':''}>${n}</option>`).join('')}</select></label>${oNgay('ngayKq',t.ngayKq,'Ngày giải quyết')}<label>Số quyết định<input name="soQd" value="${esc(t.soQd)}"></label></div>`}
-  <div class="dong"><label>Công an xã, phường, Đồn, Trạm Công an chuyển đến<select name="caXa">${Object.entries(XA).map(([k,n])=>`<option value="${k}" ${xaV(t)===k?'selected':''}>${n}</option>`).join('')}</select></label><label>Nhóm tội phạm<select name="nhom">${Object.entries(NHOM).map(([k,n])=>`<option value="${k}" ${(t.nhom||'')===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
-  <details class="them1" ${t.kq==='tdc'?'open':''}><summary>Thông tin khác cho Biểu 01</summary><div class="dong"><label>Thẩm quyền giải quyết<select name="cq">${Object.entries(CQ).map(([k,n])=>`<option value="${k}" ${(t.cq||'')===k?'selected':''}>${n}</option>`).join('')}</select></label>${oNgay('ngayGh',t.ngayGh,'Ngày Viện kiểm sát gia hạn')}</div>
-  ${[['yc','Viện kiểm sát đã ban hành yêu cầu kiểm tra, xác minh',t.yc!==false],['knkt','Kiến nghị khởi tố của cơ quan nhà nước, Thanh tra, Kiểm toán',t.knkt],['tach','Tách ra từ tin báo khác',t.tach],['nhap','Kết quả là nhập vào tin báo khác (chọn kết quả Chuyển đi nơi khác)',t.nhap],['ktVks','Khởi tố theo yêu cầu của Viện kiểm sát',t.ktVks],['thatThoat','Tham nhũng, kinh tế làm thất thoát, chiếm đoạt tài sản Nhà nước',t.thatThoat],['keBien','Đã yêu cầu xác minh để kê biên tài sản, phong tỏa tài khoản',t.keBien],['ycXuLy','Quá hạn, Viện kiểm sát đã yêu cầu ra quyết định giải quyết',t.ycXuLy]].map(([k,n,v])=>`<label class="tich"><input type="checkbox" name="${k}" ${v?'checked':''}> ${n}</label>`).join('')}
-  <label>Lý do tạm đình chỉ<select name="lyDo"><option value="">Không có</option>${Object.entries(LYDO).map(([k,n])=>`<option value="${k}" ${t.lyDo===k?'selected':''}>${n}</option>`).join('')}</select></label></details>
+  <label>Cơ quan thụ lý giải quyết<select name="cqg"><option value="">Chọn cơ quan</option>${Object.entries(CQG).map(([k,n])=>`<option value="${k}" ${t.cqg===k?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>Nhóm tội phạm (Biểu 01)<select name="nhom">${Object.entries(NHOM).map(([k,n])=>`<option value="${k}" ${(t.nhom||'')===k?'selected':''}>${n}</option>`).join('')}</select></label><p class="goiy" id="goiyToi"></p>
+  <div class="chiKq" data-khi="tdc"><label>Căn cứ, lý do tạm đình chỉ<select name="lyDo"><option value="">Chọn căn cứ</option>${Object.entries(LYDO).map(([k,n])=>`<option value="${k}" ${t.lyDo===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <details class="them1"><summary>Thông tin khác cho Biểu 01</summary>${oNgay('ngayGh',t.ngayGh,'Ngày Viện kiểm sát gia hạn')}
+  ${[['knkt','Kiến nghị khởi tố của cơ quan nhà nước, Thanh tra, Kiểm toán',t.knkt],['tach','Tách ra từ tin báo khác',t.tach],['nhap','Kết quả là nhập vào tin báo khác (chọn kết quả Chuyển đi nơi khác)',t.nhap],['ktVks','Khởi tố theo yêu cầu của Viện kiểm sát',t.ktVks],['thatThoat','Tham nhũng, kinh tế làm thất thoát, chiếm đoạt tài sản Nhà nước',t.thatThoat],['keBien','Đã yêu cầu xác minh để kê biên tài sản, phong tỏa tài khoản',t.keBien],['ycXuLy','Quá hạn, Viện kiểm sát đã yêu cầu ra quyết định giải quyết',t.ycXuLy]].map(([k,n,v])=>`<label class="tich"><input type="checkbox" name="${k}" ${v?'checked':''}> ${n}</label>`).join('')}</details>
   <label>Ghi chú<input name="ghichu" value="${esc(t.ghichu)}"></label>
   ${chan(moi?'Thụ lý':'Lưu',moi?'':'<button type="button" class="xoa" data-a="xoatin">Xóa tin báo</button>')}</form>`,
   fd=>{
     const ngay=parseDate(fd.ngay); if(!gon(fd.nd)) return 'Chưa nhập nội dung tin báo.'; if(!ngay) return 'Ngày chưa đúng. Nhập theo dạng ngày/tháng/năm, ví dụ 17/12/2026.';
     if(ngay>todayISO()) return 'Ngày tiếp nhận đang sau ngày hôm nay.'; if(!fd.ksv) return `Chưa chọn Kiểm sát viên. Nếu chưa phân công, chọn “${KPC}”.`;
+    if(moi&&!fd.cqg) return 'Chưa chọn cơ quan thụ lý giải quyết.';
     let ngayKq=''; if(fd.ngayKq){ ngayKq=parseDate(fd.ngayKq); if(!ngayKq) return 'Ngày giải quyết chưa đúng.'; if(ngayKq<ngay) return 'Ngày giải quyết đang trước ngày tiếp nhận.'; }
     if(!fd.kq&&!moi&&(ngayKq||fd.soQd)) return 'Đã nhập ngày giải quyết hoặc số quyết định nhưng chưa chọn kết quả.';
     if(moi&&!H._trung&&ds().some(u=>u.ngay===ngay&&fold(u.nd)===fold(fd.nd))){ H._trung=true; return 'Sổ đã có tin báo cùng nội dung, cùng ngày. Bấm Thụ lý lần nữa nếu vẫn muốn thêm.'; }
     const m={nd:gon(fd.nd),ngay,loai:fd.loai,ksv:fd.ksv,thang:fd.thang===''?macThang(fd.loai,D.caidat):+fd.thang,ghThang:+fd.ghThang||null,ghNgay:+fd.ghNgay||null,ghichu:gon(fd.ghichu)};
     let ngayGh=''; if(fd.ngayGh){ ngayGh=parseDate(fd.ngayGh); if(!ngayGh) return 'Ngày gia hạn chưa đúng.'; if(ngayGh<ngay) return 'Ngày gia hạn đang trước ngày tiếp nhận.'; }
-    Object.assign(m,{caXa:fd.caXa===''?undefined:fd.caXa==='1',nhom:fd.nhom,cq:fd.cq,lyDo:fd.lyDo,ngayGh,yc:!!fd.yc}); for(const k of ['knkt','tach','nhap','ktVks','thatThoat','keBien','ycXuLy']) m[k]=!!fd[k];
-    if(fd.kq==='tdc'&&!fd.lyDo) return 'Chưa chọn lý do tạm đình chỉ (mục Thông tin khác cho Biểu 01).';
+    Object.assign(m,{cqg:fd.cqg,nhom:fd.nhom,lyDo:fd.kq==='tdc'?fd.lyDo:'',ngayGh,goc:fd.loai==='ph'?fd.gocPh||undefined:undefined}); for(const k of ['knkt','tach','nhap','ktVks','thatThoat','keBien','ycXuLy']) m[k]=!!fd[k];
+    if(fd.kq==='tdc'&&!fd.lyDo&&t.kq!=='tdc') return 'Chưa chọn căn cứ, lý do tạm đình chỉ.';
     if(!moi) Object.assign(m,{kq:fd.kq,ngayKq,soQd:gon(fd.soQd)});
-    doi(moi?`Đã thụ lý tin báo số ${ds().length+1}, hết hạn ${vn(tinhHan(m,D.caidat))}.`:'Đã lưu tin báo.',()=>{ if(moi) ds().push({...t,...m,id:uid(),...(goc?{goc:goc.id}:{})}); else Object.assign(tinGoc(t.id),m); });
+    doi(moi?`Đã thụ lý tin báo số ${ds().length+1}, hết hạn ${vn(tinhHan(m,D.caidat))}.`:'Đã lưu tin báo.',()=>{ if(moi) ds().push({...t,...m,id:uid()}); else Object.assign(tinGoc(t.id),m); });
   });
-  H._trung=false; H._id=t.id; H._loai=t.loai; tinhThu();
+  H._trung=false; H._id=t.id; H._loai=t.loai; H.dataset.kq=t.kq||''; tinhThu(); goiyToi();
 }
 function tinhThu(){ const p=$('#tinh',H); if(!p) return; const f=$('form',H).elements;
   if(H._loai!==f.loai.value){ if(+f.thang.value===macThang(H._loai,D.caidat)) f.thang.value=macThang(f.loai.value,D.caidat); H._loai=f.loai.value; }
+  $('.chonPh',H).hidden=f.loai.value!=='ph';
   $('#goiy',H).textContent=f.loai.value==='ph'?'Tin phục hồi: không quá 01 tháng kể từ ngày ra quyết định phục hồi. Từ 01/3/2027, vụ phức tạp được không quá 02 tháng.':'';
   const ngay=parseDate(f.ngay.value); if(!ngay){ p.textContent='Nhập ngày tiếp nhận để tính hạn giải quyết.'; p.className='tinh'; return; }
   const t={ngay,loai:f.loai.value,thang:f.thang.value===''?null:+f.thang.value,ghThang:+f.ghThang.value||0,ghNgay:+f.ghNgay.value||0}, n=con(t); p.className='tinh '+(f.kq&&f.kq.value?'':mauT(t)); p.innerHTML=`Hết hạn giải quyết: <b>${vn(han(t))}</b>${viSao(t)?` (${esc(viSao(t))})`:''}${f.kq&&f.kq.value?'':n<1?`, quá hạn ${1-n} ngày`:`, còn ${n} ngày`}`; }
@@ -225,12 +233,11 @@ function formKq(t,kq=''){
   <fieldset class="chonkq"><legend>Kết quả</legend>${Object.entries(KQ).map(([k,n])=>`<label><input type="radio" name="kq" value="${k}" ${k===kq?'checked':''} required><span>${n}</span></label>`).join('')}</fieldset>
   <div class="dong">${oNgay('ngayKq',todayISO(),'Ngày giải quyết',true)}<label>Số quyết định<input name="soQd" value="${esc(t.soQd)}" placeholder="Không bắt buộc"></label></div>
   <div class="chiKq" data-khi="kt"><label class="tich"><input type="checkbox" name="ktVks" ${t.ktVks?'checked':''}> Khởi tố theo yêu cầu của Viện kiểm sát</label></div>
-  <div class="chiKq" data-khi="tdc"><label>Lý do tạm đình chỉ<select name="lyDo"><option value="">Chọn lý do</option>${Object.entries(LYDO).map(([k,n])=>`<option value="${k}" ${t.lyDo===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <div class="chiKq" data-khi="tdc"><label>Căn cứ, lý do tạm đình chỉ<select name="lyDo"><option value="">Chọn căn cứ</option>${Object.entries(LYDO).map(([k,n])=>`<option value="${k}" ${t.lyDo===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
   <div class="chiKq" data-khi="cd"><label class="tich"><input type="checkbox" name="nhap" ${t.nhap?'checked':''}> Nhập vào tin báo khác, không phải chuyển đi</label></div>
-  <label class="tich"><input type="checkbox" name="yc" ${t.yc!==false?'checked':''}> Viện kiểm sát đã ban hành yêu cầu kiểm tra, xác minh</label>
   <label>Ghi chú<input name="ghichu" value="${esc(t.ghichu)}"></label>${chan('Lưu kết quả')}</form>`,
-  fd=>{ if(!fd.kq) return 'Chưa chọn kết quả.'; const n=parseDate(fd.ngayKq); if(!n) return 'Ngày giải quyết chưa đúng.'; if(n<t.ngay) return 'Ngày giải quyết đang trước ngày tiếp nhận.'; if(n>todayISO()) return 'Ngày giải quyết đang sau ngày hôm nay.'; if(fd.kq==='tdc'&&!fd.lyDo) return 'Chưa chọn lý do tạm đình chỉ.';
-    doi(`Đã chuyển sang mục ${KQ[fd.kq]}.`,()=>Object.assign(ds().find(u=>u.id===t.id),{kq:fd.kq,ngayKq:n,soQd:gon(fd.soQd),ghichu:gon(fd.ghichu),yc:!!fd.yc,lyDo:fd.kq==='tdc'?fd.lyDo:'',kqTk:'',ktVks:fd.kq==='kt'&&!!fd.ktVks,nhap:fd.kq==='cd'&&!!fd.nhap})); H._sau=()=>hoiKq(t.id); });
+  fd=>{ if(!fd.kq) return 'Chưa chọn kết quả.'; const n=parseDate(fd.ngayKq); if(!n) return 'Ngày giải quyết chưa đúng.'; if(n<t.ngay) return 'Ngày giải quyết đang trước ngày tiếp nhận.'; if(n>todayISO()) return 'Ngày giải quyết đang sau ngày hôm nay.'; if(fd.kq==='tdc'&&!fd.lyDo) return 'Chưa chọn căn cứ, lý do tạm đình chỉ.';
+    doi(`Đã chuyển sang mục ${KQ[fd.kq]}.`,()=>Object.assign(ds().find(u=>u.id===t.id),{kq:fd.kq,ngayKq:n,soQd:gon(fd.soQd),ghichu:gon(fd.ghichu),lyDo:fd.kq==='tdc'?fd.lyDo:'',kqTk:'',ktVks:fd.kq==='kt'&&!!fd.ktVks,nhap:fd.kq==='cd'&&!!fd.nhap})); H._sau=()=>hoiKq(t.id); });
 }
 const hoi=(t,p,ok,fn,nguy)=>{ mo(`<form method="dialog">${dau(t,p)}${chan(ok)}</form>`,()=>{ fn(); }); if(nguy) $('.chinh',H).classList.add('nguy'); };
 
@@ -262,14 +269,19 @@ function chuyenKy(){
 }
 
 /* ---------- Sự kiện ---------- */
-const tin=el=>{ const r=el.closest('[data-id]'); return r&&tinGoc(r.dataset.id); };
+const tin=el=>{ const r=el.closest('[data-id]'); return r&&timTdc(r.dataset.id); };
 const A={
   them:()=>formTin({nd:'',ngay:todayISO(),loai:'moi',ksv:'',kq:'',ngayKq:'',soQd:'',ghichu:'',thang:D.caidat.thang,ghNgay:null,ghThang:null},true),
   sua:e=>formTin(tin(e),false), giaiquyet:e=>formKq(tin(e)),
-  phuchoi:e=>{ const t=tin(e); formTin({nd:t.nd,ngay:todayISO(),loai:'ph',ksv:t.ksv,nhom:t.nhom,cq:t.cq,caXa:t.caXa,kq:'',ngayKq:'',soQd:'',ghichu:'',thang:D.caidat.thangPH,ghNgay:null,ghThang:null},true,t); },
+  phuchoi:e=>{ const t=tin(e); formTin({nd:t.nd,ngay:todayISO(),loai:'ph',ksv:t.ksv,nhom:t.nhom,cqg:t.cqg,ngayPt:t.ngayPt,loaiTp:t.loaiTp,kq:'',ngayKq:'',soQd:'',ghichu:'',thang:D.caidat.thangPH,ghNgay:null,ghThang:null},true,t); },
   xoatin:()=>{ const id=H._id, t=ds().find(u=>u.id===id); dong(); hoi('Xóa tin báo',`“${esc(t.nd)}” sẽ bị xóa khỏi sổ, các số thứ tự phía sau dồn lên.`,'Xóa tin báo',()=>doi('Đã xóa tin báo.',()=>{ ky().ds=ds().filter(u=>u.id!==id); }),true); },
   dong, undo:hoantac, redo:lamlai, in:()=>print(), xuat, saoluu:saoLuu,
-  nhap:()=>chonTep('.xlsx',nhapExcel), khoiphuc:()=>chonTep('.json',khoiPhuc), chuyenky:chuyenKy, napB01:()=>chonTep('.xlsx',napB01), xuatB01, sotB01, hethieu:e=>hetHieu(tin(e)),
+  nhap:()=>chonTep('.xlsx',nhapExcel), khoiphuc:()=>chonTep('.json',khoiPhuc), chuyenky:chuyenKy, napB01:()=>chonTep('.xlsx',napB01), xuatB01, sotB01, hethieu:e=>hetHieu(tin(e)), themTdc:()=>formTdc({nd:'',ngay:'',ksv:KPC}), suaTdc:e=>formTdc(tin(e)), thoihieu:e=>formThoiHieu(tin(e)), danTdc,
+  boHet:e=>{ const id=tin2(e); doi('Đã đưa lại vào danh sách tạm đình chỉ.',()=>Object.assign(timTdc(id),{hetHieu:'',hhSo:''})); },
+  xoaTdc:()=>{ const id=H._id; dong(); hoi('Xóa khỏi danh sách','Tin này sẽ bị xóa khỏi danh sách tạm đình chỉ. Nếu tin đã phục hồi hoặc hết thời hiệu thì dùng nút tương ứng, không xóa.','Xóa',()=>doi('Đã xóa khỏi danh sách.',()=>{ D.tdc=D.tdc.filter(t=>t.id!==id); }),true); },
+  themKs:()=>formKs({loai:V.ks.loai||'tt',ngay:todayISO()}), suaKs:e=>formKs(D.ks.find(k=>k.id===e.closest('[data-ks]').dataset.ks)),
+  knTu:e=>{ const k=D.ks.find(x=>x.id===e.closest('[data-ks]').dataset.ks); formKs({loai:'kncq',ngay:todayISO(),coquan:k.coquan,nd:`Từ cuộc trực tiếp kiểm sát ngày ${vn(k.ngay)}${k.klSo?`, kết luận số ${k.klSo}`:''}`}); },
+  xoaKs:()=>{ const id=H._id; dong(); hoi('Xóa hoạt động kiểm sát','Mục này sẽ bị xóa khỏi nhật ký.','Xóa',()=>doi('Đã xóa.',()=>{ D.ks=D.ks.filter(k=>k.id!==id); }),true); },
   chotB01:()=>{ const r=tinhThang(B.thang), f=()=>suaB(`Đã chốt số liệu ${tenThang(B.thang)}.`,x=>{ x.so=r.so; x.ngay=todayISO(); delete x.nhap; }); r.loi.length||r.canhbao.caXa.length||r.canhbao.thieuNgay.length||r.coKyTruoc&&(r.B[60]||0)!==r.dau?hoi('Chốt số liệu','Còn mục cần xem lại. Số liệu chốt sẽ được dùng làm số kỳ trước của tháng sau.','Vẫn chốt',f):f(); },
   boChot:()=>suaB('Đã bỏ chốt.',x=>{ delete x.so; delete x.nhap; delete x.ngay; }),
   xoaky:()=>hoi('Xóa kỳ đang mở',`“${esc(ky().ten)}” và ${ds().length} tin báo trong đó sẽ bị xóa.`,'Xóa kỳ',()=>doi('Đã xóa kỳ.',()=>{ D.ky=D.ky.filter(k=>k.id!==D.kyId); D.kyId=D.ky.at(-1).id; }),true),
@@ -279,6 +291,8 @@ const A={
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
   if(d.a) return A[d.a](b);
+  if(d.tdx){ V.td.xem=d.tdx; return veTd(); }
+  if(d.gan){ const id=tin2(b); return doi('Đã gắn tin phục hồi với tin tạm đình chỉ.',()=>{ tinGoc(d.gan).goc=id; }); }
   if(bamB(d,b)) return;
   if(d.tab){ V.tab=d.tab; ve(); scrollTo(0,0); }
   else if('mau' in d){ V.con.mau=d.mau; veCon(); }
@@ -287,8 +301,12 @@ document.addEventListener('click',ev=>{
   else if(d.ksv){ V.so={...V.so,q:'',loai:'',kq:'',thang:'',ksv:d.ksv}; V.tab='so'; ve(); scrollTo(0,0); }
   else if(d.x){ const t=tin(b); t.kq?formTin(t,false):formKq(t,d.x); }
 });
-const than=()=>({con:thanCon,so:thanSo,kq:thanKq})[V.tab]?.();
-document.addEventListener('input',ev=>{ const e=ev.target; if(e.dataset.f==='q'){ V[V.tab].q=e.value; than(); } else if(H.contains(e)){ if(e.type==='date'){ const a=e.parentNode.firstElementChild; a.value=vn(e.value); } tinhThu(); } });
+const than=()=>({con:thanCon,so:thanSo,kq:thanKq,td:thanTd,ks:veKs})[V.tab]?.();
+document.addEventListener('input',ev=>{ const e=ev.target; if(e.dataset.f==='q'){ V[V.tab].q=e.value; than(); } else if(H.contains(e)){ if(e.type==='date'){ const a=e.parentNode.firstElementChild; a.value=vn(e.value); }
+  if(e.name==='gocPh'&&e.value){ const f=$('form',H).elements, g=timTdc(e.value); if(!gon(f.nd.value)) f.nd.value=g.nd; if(!f.ksv.value&&[...f.ksv.options].some(o=>o.value===g.ksv)) f.ksv.value=g.ksv; if(!f.cqg.value) f.cqg.value=g.cqg||''; if(!f.nhom.value) f.nhom.value=g.nhom||''; }
+  if(e.name==='kq'&&e.tagName==='SELECT') H.dataset.kq=e.value;
+  if(e.name==='ds'){ const n=docDan(e.value); $('#demDan',H).textContent=n.length?`Đọc được ${n.length} tin, ${n.filter(t=>t.ngay).length} tin có ngày, ${n.filter(t=>t.lyDo).length} tin có lý do.`:'Chưa có dòng nào.'; }
+  tinhThu(); tinhTh(); goiyToi(); hienKs(); } });
 document.addEventListener('change',ev=>{
   const e=ev.target, d=e.dataset;
   if(H.contains(e)){ if(e.name==='kq'&&e.type==='radio') H.dataset.kq=e.value; return; }

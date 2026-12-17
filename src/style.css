@@ -145,3 +145,10 @@ details{background:#fff8e2;border-radius:6px;padding:10px 14px}details ul{margin
 @media screen and (min-width:861px) and (max-width:1100px){.b1tin .nd{min-width:150px}.b1tin select{max-width:130px}.ngayo{width:104px;padding:5px 3px}}
 .lk{background:none;border:0;padding:2px 0;color:var(--bia);text-decoration:underline;text-underline-offset:2px}
 .kc{white-space:nowrap}
+
+/* ===== Tạm đình chỉ, nhật ký kiểm sát ===== */
+.toi{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;max-width:230px}.b1tin select{max-width:230px}
+.tdt .g small,.kst td small{display:block;color:var(--mut);white-space:normal}.tdt th:nth-child(4),.tdt th:nth-child(5),.kst th:nth-child(n+4):nth-child(-n+7){text-align:left}.tdt select{border:1px solid #b9c7c0;border-radius:6px;background:#fff;padding:5px 6px;min-height:36px;max-width:230px}.nutd{white-space:nowrap}.nutd .phu+.phu{margin-left:6px}.the.sap{background:#f6d98a;color:#3b2c00;font-size:13px;padding:2px 8px}.tdt .the{font-size:13px;padding:2px 8px;margin-top:3px}.goiyph{background:#fff8e2;border-radius:5px;padding:4px 8px;margin-top:4px;color:var(--ink)!important}
+.thanh select{min-width:0;max-width:100%}.ten0{padding-right:16px;border-right:1px solid var(--line)}.kst .chua{color:#9a6a00}.chiin{display:none}.them1>.ngay,.them1>label:not(.tich){margin-bottom:8px}.goiy#goiyToi{margin-top:-6px}
+@media screen and (min-width:861px) and (max-width:1280px){.nutd .phu{display:block;width:100%}.nutd .phu+.phu{margin:5px 0 0}.tdt select,.b1tin select{max-width:165px}#tabs button{padding:10px 9px}#tabs{gap:2px}}
+@media print{.chiin{display:inline}.the.sap{font-size:10pt}}
