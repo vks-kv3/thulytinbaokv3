@@ -228,17 +228,22 @@ const thu = s => new Date(iso2ms(s)).getUTCDay();
 const tenNghi = (s, nghi) => (nghi||[]).find(n=>s>=n.tu&&s<=n.den)?.ten || ([0,6].includes(thu(s))?THU[thu(s)]:'');
 const macThang = (loai, caidat) => loai==='ph' ? caidat.thangPH : caidat.thang;
 
-/* Hạn gốc: hết vào ngày trùng của tháng cuối (Điều 134 BLTTHS), không cộng thêm 1 ngày */
+const coGh = t => (Number(t.ghThang)||0)+(Number(t.ghNgay)||0)>0;
+/* rơi vào ngày nghỉ thì lấy ngày làm việc đầu tiên tiếp theo */
+const lamViec = (h, caidat) => { for(let i=0;i<60&&tenNghi(h,caidat.nghi);i++) h=addDays(h,1); return h; };
+/* Hết thời hạn ban đầu: ngày trùng của tháng cuối (Điều 134 BLTTHS) */
+const hanDau = (t, caidat) => t.ngay ? lamViec(edate(t.ngay, t.thang??macThang(t.loai,caidat)),caidat) : '';
+/* Gia hạn bắt đầu từ ngày liền sau ngày hết hạn ban đầu: hết hạn ngày 14 thì gia hạn từ ngày 15 */
+const tuGiaHan = (t, caidat) => t.ngay&&coGh(t) ? addDays(hanDau(t,caidat),1) : '';
+/* Hạn gốc (chưa dời ngày nghỉ). Gia hạn theo tháng: từ 15/01, 2 tháng thì hết ngày 15/3. Theo ngày: ngày 15 là ngày thứ nhất, 10 ngày thì hết ngày 24 */
 function hanGoc(t, caidat){
   if(!t.ngay) return '';
-  return addDays(edate(t.ngay, Number(t.thang??macThang(t.loai,caidat))+(Number(t.ghThang)||0)), Number(t.ghNgay)||0);
+  if(!coGh(t)) return edate(t.ngay, t.thang??macThang(t.loai,caidat));
+  const d=hanDau(t,caidat), m=Number(t.ghThang)||0;
+  return addDays(m?edate(addDays(d,1),m):d, Number(t.ghNgay)||0);
 }
-/* Ngày hết hạn: hạn gốc rơi vào ngày nghỉ thì lấy ngày làm việc đầu tiên tiếp theo */
-function tinhHan(t, caidat){
-  let h=hanGoc(t,caidat); if(!h) return '';
-  for(let i=0;i<60&&tenNghi(h,caidat.nghi);i++) h=addDays(h,1);
-  return h;
-}
+/* Ngày hết hạn */
+const tinhHan = (t, caidat) => t.ngay ? lamViec(hanGoc(t,caidat),caidat) : '';
 /* Thời hạn còn lại, tính cả ngày hôm nay */
 const conLai = (t, caidat, homnay) => diffDays(tinhHan(t,caidat), homnay)+1;
 
@@ -246,7 +251,7 @@ const conLai = (t, caidat, homnay) => diffDays(tinhHan(t,caidat), homnay)+1;
 function mau(t, caidat, homnay){
   if(conLai(t,caidat,homnay)<1) return 'den';
   if(diffDays(hanGoc(t,caidat),homnay)+1<=caidat.canhbao) return 'do';
-  if(Number(t.ghThang)||Number(t.ghNgay)) return 'xanh';
+  if(coGh(t)) return 'xanh';
   return '';
 }
 
@@ -370,9 +375,9 @@ function docSoTinBao(sheets, caidat){
     if(typeof r[5]==='number'){ if(t.loai==='ph'&&r[5]>t.thang) luuy.push(`Tin phục hồi “${t.nd}”: file ghi thời hạn ${r[5]} tháng, phần mềm đặt ${t.thang} tháng. Nếu được tính dài hơn thì sửa lại ở mục Đang giải quyết.`); else t.thang=r[5]; }
     t.ghNgay=Number(r[6])||null; t.ghThang=Number(r[7])||null;
   });
-  const dang=new Set(cl.slice(5).map(r=>r&&r[10]).filter(Boolean).map(fold));
+  const dang=new Set(cl.slice(5).map(r=>r&&r[10]).filter(x=>x&&typeof x==='string').map(fold));
   const them=(ten,nhan)=>{ ten=gon(ten); if(!ten||['tong',fold(KPC)].includes(fold(ten))) return; const c=ksv.find(k=>fold(k.ten)===fold(ten)); if(!c) ksv.push({ten,nhan}); };
-  cl.slice(5).forEach(r=>r&&r[11]!=null&&r[10]&&them(r[10],true));
+  cl.slice(5).forEach(r=>r&&r[11]!=null&&typeof r[10]==='string'&&them(r[10],true));
   ds.forEach(t=>them(t.ksv,dang.size?dang.has(fold(t.ksv)):true));
   for(const t of ds){ const k=ksv.find(k=>fold(k.ten)===fold(t.ksv)); if(k) t.ksv=k.ten; }
   return {ds,ksv,luuy};
@@ -424,13 +429,15 @@ function xuatExcel(ds, caidat, dsKSV, homnay, tieude){
   // 2. dsconlai
   const b=mk(), con=ds.filter(t=>!t.kq); b.set('A1',`Bảng theo dõi việc giải quyết tin báo, tố giác tội phạm còn tồn – ${tieude}`,7);
   b.set('I1','Màu đen: Quá hạn',0);b.set('I2',`Màu đỏ: Sắp hết hạn (còn ${caidat.canhbao} ngày trở xuống, tính theo hạn gốc)`,0);b.set('I3','Màu xanh da trời: Đã gia hạn',0);
-  ['STT','Tin báo','Ngày tiếp nhận','Kiểm sát viên','Thời hạn giải quyết (tháng)','Gia hạn giải quyết tin báo (ngày)','Gia hạn giải quyết tin báo (tháng)','Ngày hết hạn giải quyết','Thời hạn giải quyết còn lại'].forEach((h,i)=>b.set(colName(i+1)+4,h,1));
+  ['STT','Tin báo','Ngày tiếp nhận','Kiểm sát viên','Thời hạn giải quyết (tháng)','Gia hạn giải quyết tin báo (ngày)','Gia hạn giải quyết tin báo (tháng)','Ngày hết hạn giải quyết','Thời hạn giải quyết còn lại','Gia hạn từ ngày'].forEach((h,i)=>b.set(colName(i+1)+4,h,1));
+  const nghiF=dsNghi.length?`,ngaynghi!$A$2:$A$${dsNghi.length+1}`:'', hanF=r=>`IF(J${r}="",EDATE(C${r},E${r}),IF(N(G${r})>0,EDATE(J${r},G${r}),J${r}-1)+N(F${r}))`;
   con.forEach((t,i)=>{ const r=i+5,h=t.ngay?tinhHan(t,caidat):'';
     b.set('A'+r,i+1,3);b.set('B'+r,t.nd,2);b.set('C'+r,t.ngay?iso2serial(t.ngay):'',4);b.set('D'+r,t.ksv,2);b.set('E'+r,Number(t.thang??macThang(t.loai,caidat)),3);
     b.set('F'+r,Number(t.ghNgay)||'',3);b.set('G'+r,Number(t.ghThang)||'',3);
-    b.set('H'+r,h?iso2serial(h):'',4,`IF(C${r}="","",WORKDAY(EDATE(C${r},E${r}+N(G${r}))+N(F${r})-1,1${dsNghi.length?`,ngaynghi!$A$2:$A$${dsNghi.length+1}`:''}))`);
+    b.set('H'+r,h?iso2serial(h):'',4,`IF(C${r}="","",WORKDAY(${hanF(r)}-1,1${nghiF}))`);
+    const tu=tuGiaHan(t,caidat); b.set('J'+r,tu?iso2serial(tu):'',4,`IF(OR(C${r}="",N(F${r})+N(G${r})=0),"",WORKDAY(EDATE(C${r},E${r})-1,1${nghiF})+1)`);
     b.set('I'+r,h?conLai(t,caidat,homnay):'',3,`IF(C${r}="","",H${r}-TODAY()+1)`); });
-  const cf=con.length?`<conditionalFormatting sqref="I5:I${con.length+4}"><cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>AND(ISNUMBER(I5),I5&lt;1)</formula></cfRule><cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>AND(ISNUMBER(I5),EDATE(C5,E5+N(G5))+N(F5)-TODAY()+1&lt;=${caidat.canhbao})</formula></cfRule><cfRule type="expression" dxfId="2" priority="3"><formula>N(F5)+N(G5)&gt;0</formula></cfRule></conditionalFormatting>`:'';
+  const cf=con.length?`<conditionalFormatting sqref="I5:I${con.length+4}"><cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>AND(ISNUMBER(I5),I5&lt;1)</formula></cfRule><cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>AND(ISNUMBER(I5),${hanF(5).replace(/>/g,'&gt;')}-TODAY()+1&lt;=${caidat.canhbao})</formula></cfRule><cfRule type="expression" dxfId="2" priority="3"><formula>N(F5)+N(G5)&gt;0</formula></cfRule></conditionalFormatting>`:'';
   // 3. dsgiaiquyet
   const c=mk(), xong=ds.filter(t=>t.kq);
   c.set('A1','Tình trạng giải quyết – '+tieude,7);
@@ -448,7 +455,7 @@ function xuatExcel(ds, caidat, dsKSV, homnay, tieude){
     'xl/_rels/workbook.xml.rels':`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${N.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${O}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId9" Type="${O}/styles" Target="styles.xml"/></Relationships>`,
     'xl/styles.xml':styles,
     'xl/worksheets/sheet1.xml':a.xml([13,7,60,14,21,9,9,9,10,10,30,9,22,8,11,8]),
-    'xl/worksheets/sheet2.xml':b.xml([6,62,14,22,12,12,12,14,14],cf,4),
+    'xl/worksheets/sheet2.xml':b.xml([6,62,14,22,12,12,12,14,14,14],cf,4),
     'xl/worksheets/sheet3.xml':c.xml([6,62,14,22,18,14,20,30],'',2),
     'xl/worksheets/sheet4.xml':g.xml([16,36],'',1,false)
   });
@@ -848,7 +855,7 @@ const hienKs=()=>{ const s=$('[name=loai]',H); if(!$('.kKl',H)) return; const L=
 const goiyToi=()=>{ const p=$('#goiyToi',H); if(!p) return; const e=$('form',H).elements, nd=e.nd.value, r=phanLoai(nd), n=e.nhom.value||r.nhom; p.textContent=!gon(nd)?'':r.toi.length?`Nhận ra: ${tenToi(nd)}. Xếp vào: ${n&&n!=='khac'?NHOM[n]:'Tội phạm khác'}.`:`Chưa nhận ra tội danh, xếp vào: ${n&&n!=='khac'?NHOM[n]:'Tội phạm khác'}.`; };
 
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.7', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='1.8', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
@@ -944,12 +951,12 @@ function thanCon(){
   const f=V.con, c=ds().filter(t=>!t.kq&&loc(t,f)&&(!f.mau||mauT(t)===f.mau)).sort((a,b)=>con(a)-con(b)||a.ngay.localeCompare(b.ngay));
   $('#sl').textContent=c.length;
   $('#than').innerHTML=c.map((t,i)=>{
-    const n=con(t), m=mauT(t), h=han(t), vs=viSao(t), goc=edate(t.ngay,t.thang??macThang(t.loai,D.caidat)), tong=Math.max(1,diffDays(h,t.ngay)), qua=Math.min(100,Math.max(0,diffDays(todayISO(),t.ngay)/tong*100)), moc=Number(t.ghThang)||Number(t.ghNgay)?diffDays(goc,t.ngay)/tong*100:null;
+    const n=con(t), m=mauT(t), h=han(t), vs=viSao(t), goc=hanDau(t,D.caidat), tu=tuGiaHan(t,D.caidat), tong=Math.max(1,diffDays(h,t.ngay)), qua=Math.min(100,Math.max(0,diffDays(todayISO(),t.ngay)/tong*100)), moc=tu?diffDays(goc,t.ngay)/tong*100:null;
     const nhan=m==='den'?`Quá hạn ${1-n} ngày`:n+' ngày';
     return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="sua">${esc(t.nd)}</button>${t.loai!=='moi'?`<em class="nhan">${LOAI[t.loai]}</em>`:''}${t.ghichu?`<small>${esc(t.ghichu)}</small>`:''}</td>
     <td class="g" data-l="Tiếp nhận">${vn(t.ngay)}</td><td data-l="Kiểm sát viên">${esc(t.ksv)}</td>
     ${[['thang','Thời hạn (tháng)',t.thang??macThang(t.loai,D.caidat)],['ghNgay','Gia hạn (ngày)',t.ghNgay||''],['ghThang','Gia hạn (tháng)',t.ghThang||'']].map(([k,l,v])=>`<td class="g" data-l="${l}"><input class="nho" type="number" min="0" max="365" step="1" data-gh="${k}" value="${v}" aria-label="${l}"></td>`).join('')}
-    <td class="g han" data-l="Hết hạn">${vn(h)}${vs?`<small title="${esc(vs)}">gốc ${vn(hanGoc(t,D.caidat))}<br>${esc(tenNghi(hanGoc(t,D.caidat),D.caidat.nghi))}</small>`:''}</td>
+    <td class="g han" data-l="Hết hạn">${vn(h)}${vs?`<small title="${esc(vs)}">gốc ${vn(hanGoc(t,D.caidat))}<br>${esc(tenNghi(hanGoc(t,D.caidat),D.caidat.nghi))}</small>`:''}${tu?`<small>gia hạn từ ${vn(tu)}</small>`:''}</td>
     <td class="cl" data-l="Còn lại"><span class="the ${m}">${nhan}</span><span class="tien ${m}" aria-hidden="true"><i style="width:${qua}%"></i>${moc!=null?`<s style="left:${moc}%"></s>`:''}</span></td>
     <td class="khongin"><button class="chinh nho2" data-a="giaiquyet">Giải quyết</button></td></tr>`; }).join('')
     ||`<tr><td colspan="10">${rong(ds().some(t=>!t.kq)?'Không có tin báo nào khớp bộ lọc.':'Không còn tin báo nào đang giải quyết.')}</td></tr>`;
@@ -1020,7 +1027,7 @@ function veCd(){
   <section class="the2"><h2>Kỳ theo dõi</h2><p>Khi sang năm mới, tin báo đang giải quyết được chuyển sang kỳ mới thành “Số cũ”. Kỳ cũ giữ nguyên để tra cứu.</p><div class="dong"><label>Tên kỳ đang mở<input id="tenky" value="${esc(ky().ten)}"></label></div><div class="nutn"><button class="phu" data-a="chuyenky">Chuyển sang kỳ mới</button>${D.ky.length>1?'<button class="xoa" data-a="xoaky">Xóa kỳ đang mở</button>':''}</div></section>
   <section class="the2"><h2>Cách tính thời hạn</h2>
     <div class="dong ba"><label>Thời hạn (tháng)<input type="number" min="0" max="24" data-cd="thang" value="${c.thang}"></label><label>Tin phục hồi (tháng)<input type="number" min="0" max="24" data-cd="thangPH" value="${c.thangPH}"></label><label>Báo đỏ khi còn (ngày)<input type="number" min="0" max="60" data-cd="canhbao" value="${c.canhbao}"></label></div>
-    <ul class="cach"><li>Hạn gốc = ngày tiếp nhận + thời hạn + gia hạn, hết vào ngày trùng của tháng cuối. Tháng không có ngày trùng thì lấy ngày cuối tháng.</li><li>Hạn gốc rơi vào thứ Bảy, Chủ nhật hoặc ngày nghỉ lễ thì hết hạn vào ngày làm việc đầu tiên tiếp theo.</li><li>Còn lại = ngày hết hạn − hôm nay + 1. Đúng ngày hết hạn là còn 1 ngày, hôm sau chuyển đen.</li><li>Báo đỏ tính theo hạn gốc, nên vẫn báo trước khi vào kỳ nghỉ dài.</li></ul></section>
+    <ul class="cach"><li>Hạn gốc = ngày tiếp nhận + thời hạn, hết vào ngày trùng của tháng cuối. Tháng không có ngày trùng thì lấy ngày cuối tháng.</li><li>Gia hạn bắt đầu từ ngày liền sau ngày hết hạn. Ví dụ hết hạn ngày 14/01 thì gia hạn từ ngày 15/01: thêm 2 tháng hết ngày 15/3, thêm 10 ngày hết ngày 24/01.</li><li>Hạn gốc rơi vào thứ Bảy, Chủ nhật hoặc ngày nghỉ lễ thì hết hạn vào ngày làm việc đầu tiên tiếp theo.</li><li>Còn lại = ngày hết hạn − hôm nay + 1. Đúng ngày hết hạn là còn 1 ngày, hôm sau chuyển đen.</li><li>Báo đỏ tính theo hạn gốc, nên vẫn báo trước khi vào kỳ nghỉ dài.</li></ul></section>
   <section class="the2 rongca"><h2>Ngày nghỉ lễ, Tết</h2><p>Thứ Bảy, Chủ nhật tự tính. Mỗi năm bổ sung lịch nghỉ theo thông báo của cơ quan có thẩm quyền, gồm cả ngày nghỉ bù.</p>
     <ul class="nghi">${c.nghi.map((n,i)=>({n,i})).sort((a,b)=>a.n.tu.localeCompare(b.n.tu)).map(({n,i})=>`<li><b>${vn(n.tu)}${n.den!==n.tu?' – '+vn(n.den):''}</b> <span>${esc(n.ten)}</span><button data-nghi="${i}" aria-label="Xóa ngày nghỉ ${esc(n.ten)} ${vn(n.tu)}">Xóa</button></li>`).join('')}</ul>
     <form class="themksv rong3" data-form="nghi"><input name="tu" placeholder="Từ ngày, ví dụ 01/01/2028" aria-label="Từ ngày" required><input name="den" placeholder="Đến ngày (nếu nhiều ngày)" aria-label="Đến ngày"><input name="ten" placeholder="Dịp nghỉ" aria-label="Dịp nghỉ" required><button class="phu">Thêm</button></form></section>
@@ -1077,7 +1084,7 @@ function tinhThu(){ const p=$('#tinh',H); if(!p) return; const f=$('form',H).ele
   $('.chonPh',H).hidden=f.loai.value!=='ph';
   $('#goiy',H).textContent=f.loai.value==='ph'?'Tin phục hồi: không quá 01 tháng kể từ ngày ra quyết định phục hồi. Từ 01/3/2027, vụ phức tạp được không quá 02 tháng.':'';
   const ngay=parseDate(f.ngay.value); if(!ngay){ p.textContent='Nhập ngày tiếp nhận để tính hạn giải quyết.'; p.className='tinh'; return; }
-  const t={ngay,loai:f.loai.value,thang:f.thang.value===''?null:+f.thang.value,ghThang:+f.ghThang.value||0,ghNgay:+f.ghNgay.value||0}, n=con(t); p.className='tinh '+(f.kq&&f.kq.value?'':mauT(t)); p.innerHTML=`Hết hạn giải quyết: <b>${vn(han(t))}</b>${viSao(t)?` (${esc(viSao(t))})`:''}${f.kq&&f.kq.value?'':n<1?`, quá hạn ${1-n} ngày`:`, còn ${n} ngày`}`; }
+  const t={ngay,loai:f.loai.value,thang:f.thang.value===''?null:+f.thang.value,ghThang:+f.ghThang.value||0,ghNgay:+f.ghNgay.value||0}, n=con(t), tu=tuGiaHan(t,D.caidat); p.className='tinh '+(f.kq&&f.kq.value?'':mauT(t)); p.innerHTML=`${tu?`Hết hạn ban đầu ${vn(hanDau(t,D.caidat))}, gia hạn từ <b>${vn(tu)}</b>.<br>`:''}Hết hạn giải quyết: <b>${vn(han(t))}</b>${viSao(t)?` (${esc(viSao(t))})`:''}${f.kq&&f.kq.value?'':n<1?`, quá hạn ${1-n} ngày`:`, còn ${n} ngày`}`; }
 function formKq(t,kq=''){
   mo(`<form method="dialog">${dau('Kết quả giải quyết',esc(t.nd))}
   <fieldset class="chonkq"><legend>Kết quả</legend>${Object.entries(KQ).map(([k,n])=>`<label><input type="radio" name="kq" value="${k}" ${k===kq?'checked':''} required><span>${n}</span></label>`).join('')}</fieldset>
