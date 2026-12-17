@@ -49,18 +49,24 @@ async function batDongBo(){
     DB.huy=MC.nghe(nhanDoc,()=>datTT('mat'));
   });
 }
-/* có bản mới trên mạng */
-async function nhanDoc(doc){
+/* hai bản có cùng nội dung sổ (bỏ qua kỳ đang xem, ngày sao lưu, số lần sửa) */
+const noiDung=x=>{ const {kyId,saoluu,sua,...r}=chuan(JSON.parse(JSON.stringify(x))); return JSON.stringify(r); };
+/* có bản mới trên mạng; cho: đã chờ xem thẻ khác có đang gửi không */
+async function nhanDoc(doc,cho){
   DB.doc=doc;
   if(!doc){ if(DB.quyen==='chinh') { datTT('khoa'); if(!H.open) hoiMoSo(); } else datTT(chiXem()?'xong':'khoa'); return; }
   if(!DB.khoa||b64(DB.salt)!==doc.salt){ datTT('khoa'); if(!H.open) hoiMatKhau(); return; }
+  if(doc.iv===DB.guiIv){ DB.v=doc.v; return; } /* bản do chính thẻ này vừa gửi */
   let o; try{ o=await giaiMa(doc,DB.khoa); }catch(e){ DB.khoa=null; quenKhoa(); datTT('khoa'); if(!H.open) hoiMatKhau('Mật khẩu đã đổi. Nhập mật khẩu mới.'); return; }
   if(doc!==DB.doc) return;
   if(doc.v===DB.v){ datTT('xong'); return; }
+  if(!chiXem()&&noiDung(o)===noiDung(D)){ DB.v=doc.v; DB.cho=null; ghiMeta({v:doc.v,sua:D.sua,quyen:DB.quyen}); datTT('xong'); return; }
   const m=metaDB();
   if(!chiXem()&&DB.v===0&&m.v===doc.v&&!chuaGui()){ DB.v=doc.v; datTT('xong'); return; }
   if(!chiXem()&&m.v===doc.v&&chuaGui()){ DB.v=doc.v; return guiLen(); }
-  if(!chiXem()&&coDuLieu(D)&&chuaGui()){ DB.cho={o,v:doc.v}; datTT('xd'); return hoiXungDot(); }
+  if(!chiXem()&&coDuLieu(D)&&chuaGui()){
+    if(!cho){ setTimeout(()=>{ if(DB.doc===doc&&DB.v!==doc.v) nhanDoc(doc,true); },3000); return; }
+    DB.cho={o,v:doc.v}; datTT('xd'); return hoiXungDot(); }
   nhanBan(o,doc.v);
 }
 function nhanBan(o,v){
@@ -71,7 +77,7 @@ function nhanBan(o,v){
 function henGui(){ if(!DB.bat||!DB.nguoi||chiXem()||!DB.khoa||DB.tt==='xd') return; datTT('luu'); clearTimeout(DB.hen); DB.hen=setTimeout(guiLen,1200); }
 async function guiLen(){
   if(DB.dangGui){ DB.lai=true; return; } if(!DB.khoa||chiXem()) return; DB.dangGui=true; datTT('luu'); const sua=D.sua, v=DB.v+1;
-  try{ const d={...await maHoa(D,DB.khoa,DB.salt,v),boi:DB.nguoi.email}; const cu=DB.v; await MC.ghi(cu,d); DB.v=v; ghiMeta({v,sua,quyen:DB.quyen}); datTT('xong'); MC.lichSu(todayISO(),d).catch(()=>{}); }
+  try{ const d={...await maHoa(D,DB.khoa,DB.salt,v),boi:DB.nguoi.email}; const cu=DB.v; DB.guiIv=d.iv; await MC.ghi(cu,d); DB.v=v; ghiMeta({v,sua,quyen:DB.quyen}); datTT('xong'); MC.lichSu(todayISO(),d).catch(()=>{}); }
   catch(e){ if(e.message==='xungdot'){ DB.dangGui=false; DB.lai=false; if(DB.doc) nhanDoc(DB.doc); return; } datTT('mat'); clearTimeout(DB.hen); DB.hen=setTimeout(guiLen,20000); }
   DB.dangGui=false; if(DB.lai||D.sua!==sua&&DB.tt==='xong'){ DB.lai=false; henGui(); }
 }
