@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#174a39"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Sổ thụ lý tin báo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23174a39'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h9' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
@@ -173,7 +173,7 @@ body:is([data-quyen=xem],[data-quyen=cam]) #man :is(input:not([type=search]),sel
 <dialog id="hop"></dialog><div id="bao" role="status"></div><input type="file" id="tep" hidden>
 <script type="application/json" id="seed"></script>
 <script>/* Cấu hình Firebase của đơn vị (không phải khóa bí mật; quyền do quy tắc phía Google kiểm soát). Để null thì tắt đồng bộ. */
-const FB = null;
+const FB = {apiKey:'AIzaSyAPbJehTXfHZVWwQdW6_YIQHpTwwK4TgKU',authDomain:'thulytinbaokv3.firebaseapp.com',projectId:'thulytinbaokv3',messagingSenderId:'459928981860',appId:'1:459928981860:web:56643557cd293251912a71'};
 
 /* ===== NGHIỆP VỤ: ngày tháng, thời hạn, thống kê (theo đúng công thức trong file Excel) ===== */
 const KQ = { kt:'Khởi tố', kkt:'Không khởi tố', tdc:'Tạm đình chỉ', cd:'Chuyển đi nơi khác' };
