@@ -645,7 +645,7 @@ function doiB(e,d){
 const tin2=el=>el.closest('[data-id]').dataset.id;
 
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.4', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='1.4.1', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
@@ -842,7 +842,7 @@ function formTin(t,moi,goc){
   <p class="tinh" id="tinh"></p><p class="goiy" id="goiy"></p>
   ${moi?'':`<div class="dong ba"><label>Kết quả<select name="kq"><option value="">Đang giải quyết</option>${Object.entries(KQ).map(([k,n])=>`<option value="${k}" ${t.kq===k?'selected':''}>${n}</option>`).join('')}</select></label>${oNgay('ngayKq',t.ngayKq,'Ngày giải quyết')}<label>Số quyết định<input name="soQd" value="${esc(t.soQd)}"></label></div>`}
   <div class="dong"><label>Công an xã, phường, Đồn, Trạm Công an chuyển đến<select name="caXa">${Object.entries(XA).map(([k,n])=>`<option value="${k}" ${xaV(t)===k?'selected':''}>${n}</option>`).join('')}</select></label><label>Nhóm tội phạm<select name="nhom">${Object.entries(NHOM).map(([k,n])=>`<option value="${k}" ${(t.nhom||'')===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
-  <details class="them1"><summary>Thông tin khác cho Biểu 01</summary><div class="dong"><label>Thẩm quyền giải quyết<select name="cq">${Object.entries(CQ).map(([k,n])=>`<option value="${k}" ${(t.cq||'')===k?'selected':''}>${n}</option>`).join('')}</select></label>${oNgay('ngayGh',t.ngayGh,'Ngày Viện kiểm sát gia hạn')}</div>
+  <details class="them1" ${t.kq==='tdc'?'open':''}><summary>Thông tin khác cho Biểu 01</summary><div class="dong"><label>Thẩm quyền giải quyết<select name="cq">${Object.entries(CQ).map(([k,n])=>`<option value="${k}" ${(t.cq||'')===k?'selected':''}>${n}</option>`).join('')}</select></label>${oNgay('ngayGh',t.ngayGh,'Ngày Viện kiểm sát gia hạn')}</div>
   ${[['yc','Viện kiểm sát đã ban hành yêu cầu kiểm tra, xác minh',t.yc!==false],['knkt','Kiến nghị khởi tố của cơ quan nhà nước, Thanh tra, Kiểm toán',t.knkt],['tach','Tách ra từ tin báo khác',t.tach],['nhap','Kết quả là nhập vào tin báo khác (chọn kết quả Chuyển đi nơi khác)',t.nhap],['ktVks','Khởi tố theo yêu cầu của Viện kiểm sát',t.ktVks],['thatThoat','Tham nhũng, kinh tế làm thất thoát, chiếm đoạt tài sản Nhà nước',t.thatThoat],['keBien','Đã yêu cầu xác minh để kê biên tài sản, phong tỏa tài khoản',t.keBien],['ycXuLy','Quá hạn, Viện kiểm sát đã yêu cầu ra quyết định giải quyết',t.ycXuLy]].map(([k,n,v])=>`<label class="tich"><input type="checkbox" name="${k}" ${v?'checked':''}> ${n}</label>`).join('')}
   <label>Lý do tạm đình chỉ<select name="lyDo"><option value="">Không có</option>${Object.entries(LYDO).map(([k,n])=>`<option value="${k}" ${t.lyDo===k?'selected':''}>${n}</option>`).join('')}</select></label></details>
   <label>Ghi chú<input name="ghichu" value="${esc(t.ghichu)}"></label>
