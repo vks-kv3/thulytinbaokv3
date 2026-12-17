@@ -1,0 +1,7 @@
+const fs=require('fs'),r=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
+const seed=fs.existsSync(__dirname+'/seed.json')?r('seed.json').replace(/</g,'\\u003c'):'';
+const js=['core.js','xlsx.js','app.js'].map(r).join('\n');
+if(js.includes('</script')) throw 1;
+let t=r('index.tpl.html');
+if(process.argv[3]==='web') t=t.replace("img-src data:;","img-src 'self' data:; manifest-src 'self'; worker-src 'self';").replace('<title>','<meta name="robots" content="noindex"><meta name="theme-color" content="#174a39"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">\n<title>');
+fs.writeFileSync(process.argv[2],t.replace('/*CSS*/',()=>r('style.css')).replace('/*SEED*/',()=>process.argv[3]?'':seed).replace('/*JS*/',()=>js));
