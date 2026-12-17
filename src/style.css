@@ -143,3 +143,5 @@ details{background:#fff8e2;border-radius:6px;padding:10px 14px}details ul{margin
  .inb01 .ky2{display:flex;justify-content:space-around;text-align:center;margin-top:14px;min-height:110px;break-inside:avoid}.inb01 .ky2 p{margin:0 0 4px}
 }
 @media screen and (min-width:861px) and (max-width:1100px){.b1tin .nd{min-width:150px}.b1tin select{max-width:130px}.ngayo{width:104px;padding:5px 3px}}
+.lk{background:none;border:0;padding:2px 0;color:var(--bia);text-decoration:underline;text-underline-offset:2px}
+.kc{white-space:nowrap}

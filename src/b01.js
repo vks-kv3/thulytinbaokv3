@@ -14,15 +14,18 @@ const thangTruoc=m=>edate(m+'-01',-1).slice(0,7), thangSau=m=>edate(m+'-01',1).s
 
 /* ds: các tin (loai là nguồn thụ lý gốc); b: số liệu kỳ trước; tay: các dòng gõ tay */
 function tinhB01(ds, tu, den, b, tay, caidat, moc=den){ /* moc: ngày xét quá hạn, kỳ chưa hết thì là hôm nay */
+  /* tin hoặc kết quả bị sót ở biểu đã chốt thì tính vào tháng ghi ở thangTk / kqTk */
+  const day=(d,m)=>d&&m&&d<m+'-01'?m+'-01':d;
+  ds=ds.map(t=>({...t,nTk:day(t.ngay,t.thangTk),kTk:day(t.ngayKq,t.kqTk)}));
   const v={}, nhom={}, them=(d,t)=>{ v[d]=(v[d]||0)+1; (nhom[d]??=[]).push(t.id); };
   const trong=d=>!!d&&d>=tu&&d<=den, canhbao={thieuNgay:[],caXa:[],lyDo:[],ngayGh:[]}, ky=[];
   for(const t of ds){
-    if(!t.ngay||t.ngay>den) continue;
-    const moi=t.ngay>=tu, chuaRoNgay=!!t.kq&&!t.ngayKq;
+    if(!t.ngay||t.nTk>den) continue;
+    const moi=t.nTk>=tu, chuaRoNgay=!!t.kq&&!t.ngayKq;
     if(t.hetHieu&&trong(t.hetHieu)) them(69,t);
     /* đã giải quyết từ trước kỳ, hoặc không rõ ngày mà nhận từ trước kỳ: không thuộc kỳ này */
-    if(!moi&&t.kq&&(chuaRoNgay||t.ngayKq<tu)) continue;
-    const xong=!!t.kq&&(chuaRoNgay||t.ngayKq<=den), ca=!t.cq, k=t.nhom?({tn:0,kt:1,cv:2})[t.nhom]:-1;
+    if(!moi&&t.kq&&(chuaRoNgay||t.kTk<tu)) continue;
+    const xong=!!t.kq&&(chuaRoNgay||t.kTk<=den), ca=!t.cq, k=t.nhom?({tn:0,kt:1,cv:2})[t.nhom]:-1;
     const nh=(goc)=>{ if(k>=0) them(goc+k,t); };
     const vao=!moi?'dau':t.tach?'tach':t.loai==='ph'?'ph':t.loai==='nkcd'?'nkcd':'moi';
     ky.push({t,vao,xong});
@@ -51,7 +54,7 @@ function tinhB01(ds, tu, den, b, tay, caidat, moc=den){ /* moc: ngày xét quá 
   }
   const tuDong={...v}, g=d=>v[d]||0;
   for(const [d,x] of Object.entries(tay||{})) if(!B01_CT.includes(+d)) v[d]=x;
-  const tdcDau=ds.filter(t=>t.kq==='tdc'&&t.ngay<tu&&(!t.ngayKq||t.ngayKq<tu)&&!(t.hetHieu&&t.hetHieu<tu)&&!ds.some(u=>u.goc===t.id&&u.ngay<tu));
+  const tdcDau=ds.filter(t=>t.kq==='tdc'&&t.nTk<tu&&(!t.ngayKq||t.kTk<tu)&&!(t.hetHieu&&t.hetHieu<tu)&&!ds.some(u=>u.goc===t.id&&u.nTk<tu));
   const B=b||{60:g('dau'),61:g('dauN0'),62:g('dauN1'),63:g('dauN2'),64:g('dauCA'),65:g('dauXa'),70:tdcDau.length,71:tdcDau.filter(t=>t.nhom==='tn').length,72:tdcDau.filter(t=>t.nhom==='kt').length,73:tdcDau.filter(t=>t.nhom==='cv').length}, B_=d=>B[d]||0;
   v[1]=B_(60); v[28]=g(1)+g(2)+g(6)+g(12)-g(16)+g(20)-g(24);
   for(const i of [0,1,2]) v[29+i]=B_(61+i)+g(3+i)+g(7+i)+g(13+i)-g(17+i)+g(21+i)-g(25+i);

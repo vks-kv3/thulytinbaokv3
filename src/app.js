@@ -1,14 +1,14 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.4.1', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='1.5', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
-const MACDINH={thang:2,thangPH:1,canhbao:5,ngayChot:26,nghi:NGHI};
+const MACDINH={thang:2,thangPH:1,canhbao:5,nghi:NGHI};
 
 let D, luuDuoc=true, UNDO=[], REDO=[]; /* mỗi mục: {s: dữ liệu, ten: tên việc} */
 /* đưa dữ liệu của bản cũ về quy tắc mới: bỏ cộng thêm 1 ngày, thêm lịch nghỉ, tin phục hồi còn 1 tháng */
 function chuan(o){
-  o.caidat={...JSON.parse(JSON.stringify(MACDINH)),...o.caidat}; delete o.caidat.cong1;
+  o.caidat={...JSON.parse(JSON.stringify(MACDINH)),...o.caidat}; delete o.caidat.cong1; delete o.caidat.ngayChot;
   if((o.ver||1)<2){ for(const k of o.ky) for(const t of k.ds) if(t.loai==='ph'&&!t.kq&&t.thang===2) t.thang=o.caidat.thangPH; o.ver=2; }
   return o;
 }
@@ -167,7 +167,6 @@ function veCd(){
   <section class="the2"><h2>Kỳ theo dõi</h2><p>Khi sang năm mới, tin báo đang giải quyết được chuyển sang kỳ mới thành “Số cũ”. Kỳ cũ giữ nguyên để tra cứu.</p><div class="dong"><label>Tên kỳ đang mở<input id="tenky" value="${esc(ky().ten)}"></label></div><div class="nutn"><button class="phu" data-a="chuyenky">Chuyển sang kỳ mới</button>${D.ky.length>1?'<button class="xoa" data-a="xoaky">Xóa kỳ đang mở</button>':''}</div></section>
   <section class="the2"><h2>Cách tính thời hạn</h2>
     <div class="dong ba"><label>Thời hạn (tháng)<input type="number" min="0" max="24" data-cd="thang" value="${c.thang}"></label><label>Tin phục hồi (tháng)<input type="number" min="0" max="24" data-cd="thangPH" value="${c.thangPH}"></label><label>Báo đỏ khi còn (ngày)<input type="number" min="0" max="60" data-cd="canhbao" value="${c.canhbao}"></label></div>
-    <div class="dong"><label>Ngày chốt số liệu Biểu 01 hằng tháng<input type="number" min="1" max="31" data-cd="ngayChot" value="${c.ngayChot}"></label></div>
     <ul class="cach"><li>Hạn gốc = ngày tiếp nhận + thời hạn + gia hạn, hết vào ngày trùng của tháng cuối. Tháng không có ngày trùng thì lấy ngày cuối tháng.</li><li>Hạn gốc rơi vào thứ Bảy, Chủ nhật hoặc ngày nghỉ lễ thì hết hạn vào ngày làm việc đầu tiên tiếp theo.</li><li>Còn lại = ngày hết hạn − hôm nay + 1. Đúng ngày hết hạn là còn 1 ngày, hôm sau chuyển đen.</li><li>Báo đỏ tính theo hạn gốc, nên vẫn báo trước khi vào kỳ nghỉ dài.</li></ul></section>
   <section class="the2 rongca"><h2>Ngày nghỉ lễ, Tết</h2><p>Thứ Bảy, Chủ nhật tự tính. Mỗi năm bổ sung lịch nghỉ theo thông báo của cơ quan có thẩm quyền, gồm cả ngày nghỉ bù.</p>
     <ul class="nghi">${c.nghi.map((n,i)=>({n,i})).sort((a,b)=>a.n.tu.localeCompare(b.n.tu)).map(({n,i})=>`<li><b>${vn(n.tu)}${n.den!==n.tu?' – '+vn(n.den):''}</b> <span>${esc(n.ten)}</span><button data-nghi="${i}" aria-label="Xóa ngày nghỉ ${esc(n.ten)} ${vn(n.tu)}">Xóa</button></li>`).join('')}</ul>
@@ -179,7 +178,7 @@ function veCd(){
 
 /* ---------- Hộp thoại ---------- */
 const H=$('#hop');
-function mo(html,ok){ H.innerHTML=html; H._ok=ok; H.dataset.kq=$('[name=kq]:checked',H)?.value||''; H.showModal(); const a=$('[autofocus]',H); if(a) a.focus(); }
+function mo(html,ok){ H.innerHTML=html; H._ok=ok; H._sau=null; H.dataset.kq=$('[name=kq]:checked',H)?.value||''; H.showModal(); const a=$('[autofocus]',H); if(a) a.focus(); }
 const dong=()=>H.close();
 const oNgay=(n,v,l,bb)=>`<label>${l}<span class="ngay"><input name="${n}" inputmode="numeric" autocomplete="off" placeholder="ngày/tháng/năm" value="${vn(v)}" ${bb?'required':''}><button type="button" data-a="lich" aria-label="Chọn trên lịch">Lịch</button><input type="date" tabindex="-1" aria-hidden="true" value="${v||''}"></span></label>`;
 const dau=(t,p='')=>`<header><h2>${t}</h2>${p?`<p>${p}</p>`:''}</header>`;
@@ -231,7 +230,7 @@ function formKq(t,kq=''){
   <label class="tich"><input type="checkbox" name="yc" ${t.yc!==false?'checked':''}> Viện kiểm sát đã ban hành yêu cầu kiểm tra, xác minh</label>
   <label>Ghi chú<input name="ghichu" value="${esc(t.ghichu)}"></label>${chan('Lưu kết quả')}</form>`,
   fd=>{ if(!fd.kq) return 'Chưa chọn kết quả.'; const n=parseDate(fd.ngayKq); if(!n) return 'Ngày giải quyết chưa đúng.'; if(n<t.ngay) return 'Ngày giải quyết đang trước ngày tiếp nhận.'; if(n>todayISO()) return 'Ngày giải quyết đang sau ngày hôm nay.'; if(fd.kq==='tdc'&&!fd.lyDo) return 'Chưa chọn lý do tạm đình chỉ.';
-    doi(`Đã chuyển sang mục ${KQ[fd.kq]}.`,()=>Object.assign(ds().find(u=>u.id===t.id),{kq:fd.kq,ngayKq:n,soQd:gon(fd.soQd),ghichu:gon(fd.ghichu),yc:!!fd.yc,lyDo:fd.kq==='tdc'?fd.lyDo:'',ktVks:fd.kq==='kt'&&!!fd.ktVks,nhap:fd.kq==='cd'&&!!fd.nhap})); });
+    doi(`Đã chuyển sang mục ${KQ[fd.kq]}.`,()=>Object.assign(ds().find(u=>u.id===t.id),{kq:fd.kq,ngayKq:n,soQd:gon(fd.soQd),ghichu:gon(fd.ghichu),yc:!!fd.yc,lyDo:fd.kq==='tdc'?fd.lyDo:'',kqTk:'',ktVks:fd.kq==='kt'&&!!fd.ktVks,nhap:fd.kq==='cd'&&!!fd.nhap})); H._sau=()=>hoiKq(t.id); });
 }
 const hoi=(t,p,ok,fn,nguy)=>{ mo(`<form method="dialog">${dau(t,p)}${chan(ok)}</form>`,()=>{ fn(); }); if(nguy) $('.chinh',H).classList.add('nguy'); };
 
@@ -270,8 +269,8 @@ const A={
   phuchoi:e=>{ const t=tin(e); formTin({nd:t.nd,ngay:todayISO(),loai:'ph',ksv:t.ksv,nhom:t.nhom,cq:t.cq,caXa:t.caXa,kq:'',ngayKq:'',soQd:'',ghichu:'',thang:D.caidat.thangPH,ghNgay:null,ghThang:null},true,t); },
   xoatin:()=>{ const id=H._id, t=ds().find(u=>u.id===id); dong(); hoi('Xóa tin báo',`“${esc(t.nd)}” sẽ bị xóa khỏi sổ, các số thứ tự phía sau dồn lên.`,'Xóa tin báo',()=>doi('Đã xóa tin báo.',()=>{ ky().ds=ds().filter(u=>u.id!==id); }),true); },
   dong, undo:hoantac, redo:lamlai, in:()=>print(), xuat, saoluu:saoLuu,
-  nhap:()=>chonTep('.xlsx',nhapExcel), khoiphuc:()=>chonTep('.json',khoiPhuc), chuyenky:chuyenKy, napB01:()=>chonTep('.xlsx',napB01), xuatB01, hethieu:e=>hetHieu(tin(e)),
-  chotB01:()=>{ const r=tinhThang(B.thang), f=()=>suaB(`Đã chốt số liệu ${tenThang(B.thang)}.`,x=>{ x.tu=r.tu; x.den=r.den; x.so=r.so; x.ngay=todayISO(); delete x.nhap; }); r.loi.length||r.canhbao.caXa.length||r.canhbao.thieuNgay.length||r.coKyTruoc&&(r.B[60]||0)!==r.dau?hoi('Chốt số liệu','Còn mục cần xem lại. Số liệu chốt sẽ được dùng làm số kỳ trước của tháng sau.','Vẫn chốt',f):f(); },
+  nhap:()=>chonTep('.xlsx',nhapExcel), khoiphuc:()=>chonTep('.json',khoiPhuc), chuyenky:chuyenKy, napB01:()=>chonTep('.xlsx',napB01), xuatB01, sotB01, hethieu:e=>hetHieu(tin(e)),
+  chotB01:()=>{ const r=tinhThang(B.thang), f=()=>suaB(`Đã chốt số liệu ${tenThang(B.thang)}.`,x=>{ x.so=r.so; x.ngay=todayISO(); delete x.nhap; }); r.loi.length||r.canhbao.caXa.length||r.canhbao.thieuNgay.length||r.coKyTruoc&&(r.B[60]||0)!==r.dau?hoi('Chốt số liệu','Còn mục cần xem lại. Số liệu chốt sẽ được dùng làm số kỳ trước của tháng sau.','Vẫn chốt',f):f(); },
   boChot:()=>suaB('Đã bỏ chốt.',x=>{ delete x.so; delete x.nhap; delete x.ngay; }),
   xoaky:()=>hoi('Xóa kỳ đang mở',`“${esc(ky().ten)}” và ${ds().length} tin báo trong đó sẽ bị xóa.`,'Xóa kỳ',()=>doi('Đã xóa kỳ.',()=>{ D.ky=D.ky.filter(k=>k.id!==D.kyId); D.kyId=D.ky.at(-1).id; }),true),
   chieu:()=>{ V.so.giam=!V.so.giam; veSo(); },
@@ -280,7 +279,7 @@ const A={
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
   if(d.a) return A[d.a](b);
-  if(bamB(d)) return;
+  if(bamB(d,b)) return;
   if(d.tab){ V.tab=d.tab; ve(); scrollTo(0,0); }
   else if('mau' in d){ V.con.mau=d.mau; veCon(); }
   else if(d.kq){ V.kq.kq=d.kq; veKq(); }
@@ -308,7 +307,7 @@ document.addEventListener('submit',ev=>{
   if(f.dataset.form==='nghi'){ const tu=parseDate(f.tu.value), den=f.den.value.trim()?parseDate(f.den.value):tu;
     if(!tu||!den) return bao('Ngày chưa đúng. Nhập theo dạng ngày/tháng/năm.'); if(den<tu) return bao('Đến ngày đang trước Từ ngày.'); if(diffDays(den,tu)>15) return bao('Kỳ nghỉ dài quá 15 ngày, hãy kiểm tra lại.');
     return doi('Đã thêm ngày nghỉ.',()=>D.caidat.nghi.push({tu,den,ten:gon(f.ten.value)})); }
-  const ok=H._ok, loi=ok(Object.fromEntries(new FormData(f))); if(loi) $('.loi',H).textContent=loi; else if(H._ok===ok) dong();
+  const ok=H._ok, loi=ok(Object.fromEntries(new FormData(f))); if(loi) $('.loi',H).textContent=loi; else if(H._ok===ok){ dong(); if(H._sau){ const s=H._sau; H._sau=null; s(); } }
 });
 H.addEventListener('click',e=>{ if(e.target===H&&!$('textarea',H)) dong(); });
 addEventListener('storage',e=>{ if(e.key===KEY&&e.newValue){ D=chuan(JSON.parse(e.newValue)); napLS(); ve(); } });
