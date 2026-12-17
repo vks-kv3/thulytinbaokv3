@@ -1,5 +1,5 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.7', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='1.8', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
@@ -95,12 +95,12 @@ function thanCon(){
   const f=V.con, c=ds().filter(t=>!t.kq&&loc(t,f)&&(!f.mau||mauT(t)===f.mau)).sort((a,b)=>con(a)-con(b)||a.ngay.localeCompare(b.ngay));
   $('#sl').textContent=c.length;
   $('#than').innerHTML=c.map((t,i)=>{
-    const n=con(t), m=mauT(t), h=han(t), vs=viSao(t), goc=edate(t.ngay,t.thang??macThang(t.loai,D.caidat)), tong=Math.max(1,diffDays(h,t.ngay)), qua=Math.min(100,Math.max(0,diffDays(todayISO(),t.ngay)/tong*100)), moc=Number(t.ghThang)||Number(t.ghNgay)?diffDays(goc,t.ngay)/tong*100:null;
+    const n=con(t), m=mauT(t), h=han(t), vs=viSao(t), goc=hanDau(t,D.caidat), tu=tuGiaHan(t,D.caidat), tong=Math.max(1,diffDays(h,t.ngay)), qua=Math.min(100,Math.max(0,diffDays(todayISO(),t.ngay)/tong*100)), moc=tu?diffDays(goc,t.ngay)/tong*100:null;
     const nhan=m==='den'?`Quá hạn ${1-n} ngày`:n+' ngày';
     return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="sua">${esc(t.nd)}</button>${t.loai!=='moi'?`<em class="nhan">${LOAI[t.loai]}</em>`:''}${t.ghichu?`<small>${esc(t.ghichu)}</small>`:''}</td>
     <td class="g" data-l="Tiếp nhận">${vn(t.ngay)}</td><td data-l="Kiểm sát viên">${esc(t.ksv)}</td>
     ${[['thang','Thời hạn (tháng)',t.thang??macThang(t.loai,D.caidat)],['ghNgay','Gia hạn (ngày)',t.ghNgay||''],['ghThang','Gia hạn (tháng)',t.ghThang||'']].map(([k,l,v])=>`<td class="g" data-l="${l}"><input class="nho" type="number" min="0" max="365" step="1" data-gh="${k}" value="${v}" aria-label="${l}"></td>`).join('')}
-    <td class="g han" data-l="Hết hạn">${vn(h)}${vs?`<small title="${esc(vs)}">gốc ${vn(hanGoc(t,D.caidat))}<br>${esc(tenNghi(hanGoc(t,D.caidat),D.caidat.nghi))}</small>`:''}</td>
+    <td class="g han" data-l="Hết hạn">${vn(h)}${vs?`<small title="${esc(vs)}">gốc ${vn(hanGoc(t,D.caidat))}<br>${esc(tenNghi(hanGoc(t,D.caidat),D.caidat.nghi))}</small>`:''}${tu?`<small>gia hạn từ ${vn(tu)}</small>`:''}</td>
     <td class="cl" data-l="Còn lại"><span class="the ${m}">${nhan}</span><span class="tien ${m}" aria-hidden="true"><i style="width:${qua}%"></i>${moc!=null?`<s style="left:${moc}%"></s>`:''}</span></td>
     <td class="khongin"><button class="chinh nho2" data-a="giaiquyet">Giải quyết</button></td></tr>`; }).join('')
     ||`<tr><td colspan="10">${rong(ds().some(t=>!t.kq)?'Không có tin báo nào khớp bộ lọc.':'Không còn tin báo nào đang giải quyết.')}</td></tr>`;
@@ -171,7 +171,7 @@ function veCd(){
   <section class="the2"><h2>Kỳ theo dõi</h2><p>Khi sang năm mới, tin báo đang giải quyết được chuyển sang kỳ mới thành “Số cũ”. Kỳ cũ giữ nguyên để tra cứu.</p><div class="dong"><label>Tên kỳ đang mở<input id="tenky" value="${esc(ky().ten)}"></label></div><div class="nutn"><button class="phu" data-a="chuyenky">Chuyển sang kỳ mới</button>${D.ky.length>1?'<button class="xoa" data-a="xoaky">Xóa kỳ đang mở</button>':''}</div></section>
   <section class="the2"><h2>Cách tính thời hạn</h2>
     <div class="dong ba"><label>Thời hạn (tháng)<input type="number" min="0" max="24" data-cd="thang" value="${c.thang}"></label><label>Tin phục hồi (tháng)<input type="number" min="0" max="24" data-cd="thangPH" value="${c.thangPH}"></label><label>Báo đỏ khi còn (ngày)<input type="number" min="0" max="60" data-cd="canhbao" value="${c.canhbao}"></label></div>
-    <ul class="cach"><li>Hạn gốc = ngày tiếp nhận + thời hạn + gia hạn, hết vào ngày trùng của tháng cuối. Tháng không có ngày trùng thì lấy ngày cuối tháng.</li><li>Hạn gốc rơi vào thứ Bảy, Chủ nhật hoặc ngày nghỉ lễ thì hết hạn vào ngày làm việc đầu tiên tiếp theo.</li><li>Còn lại = ngày hết hạn − hôm nay + 1. Đúng ngày hết hạn là còn 1 ngày, hôm sau chuyển đen.</li><li>Báo đỏ tính theo hạn gốc, nên vẫn báo trước khi vào kỳ nghỉ dài.</li></ul></section>
+    <ul class="cach"><li>Hạn gốc = ngày tiếp nhận + thời hạn, hết vào ngày trùng của tháng cuối. Tháng không có ngày trùng thì lấy ngày cuối tháng.</li><li>Gia hạn bắt đầu từ ngày liền sau ngày hết hạn. Ví dụ hết hạn ngày 14/01 thì gia hạn từ ngày 15/01: thêm 2 tháng hết ngày 15/3, thêm 10 ngày hết ngày 24/01.</li><li>Hạn gốc rơi vào thứ Bảy, Chủ nhật hoặc ngày nghỉ lễ thì hết hạn vào ngày làm việc đầu tiên tiếp theo.</li><li>Còn lại = ngày hết hạn − hôm nay + 1. Đúng ngày hết hạn là còn 1 ngày, hôm sau chuyển đen.</li><li>Báo đỏ tính theo hạn gốc, nên vẫn báo trước khi vào kỳ nghỉ dài.</li></ul></section>
   <section class="the2 rongca"><h2>Ngày nghỉ lễ, Tết</h2><p>Thứ Bảy, Chủ nhật tự tính. Mỗi năm bổ sung lịch nghỉ theo thông báo của cơ quan có thẩm quyền, gồm cả ngày nghỉ bù.</p>
     <ul class="nghi">${c.nghi.map((n,i)=>({n,i})).sort((a,b)=>a.n.tu.localeCompare(b.n.tu)).map(({n,i})=>`<li><b>${vn(n.tu)}${n.den!==n.tu?' – '+vn(n.den):''}</b> <span>${esc(n.ten)}</span><button data-nghi="${i}" aria-label="Xóa ngày nghỉ ${esc(n.ten)} ${vn(n.tu)}">Xóa</button></li>`).join('')}</ul>
     <form class="themksv rong3" data-form="nghi"><input name="tu" placeholder="Từ ngày, ví dụ 01/01/2028" aria-label="Từ ngày" required><input name="den" placeholder="Đến ngày (nếu nhiều ngày)" aria-label="Đến ngày"><input name="ten" placeholder="Dịp nghỉ" aria-label="Dịp nghỉ" required><button class="phu">Thêm</button></form></section>
@@ -228,7 +228,7 @@ function tinhThu(){ const p=$('#tinh',H); if(!p) return; const f=$('form',H).ele
   $('.chonPh',H).hidden=f.loai.value!=='ph';
   $('#goiy',H).textContent=f.loai.value==='ph'?'Tin phục hồi: không quá 01 tháng kể từ ngày ra quyết định phục hồi. Từ 01/3/2027, vụ phức tạp được không quá 02 tháng.':'';
   const ngay=parseDate(f.ngay.value); if(!ngay){ p.textContent='Nhập ngày tiếp nhận để tính hạn giải quyết.'; p.className='tinh'; return; }
-  const t={ngay,loai:f.loai.value,thang:f.thang.value===''?null:+f.thang.value,ghThang:+f.ghThang.value||0,ghNgay:+f.ghNgay.value||0}, n=con(t); p.className='tinh '+(f.kq&&f.kq.value?'':mauT(t)); p.innerHTML=`Hết hạn giải quyết: <b>${vn(han(t))}</b>${viSao(t)?` (${esc(viSao(t))})`:''}${f.kq&&f.kq.value?'':n<1?`, quá hạn ${1-n} ngày`:`, còn ${n} ngày`}`; }
+  const t={ngay,loai:f.loai.value,thang:f.thang.value===''?null:+f.thang.value,ghThang:+f.ghThang.value||0,ghNgay:+f.ghNgay.value||0}, n=con(t), tu=tuGiaHan(t,D.caidat); p.className='tinh '+(f.kq&&f.kq.value?'':mauT(t)); p.innerHTML=`${tu?`Hết hạn ban đầu ${vn(hanDau(t,D.caidat))}, gia hạn từ <b>${vn(tu)}</b>.<br>`:''}Hết hạn giải quyết: <b>${vn(han(t))}</b>${viSao(t)?` (${esc(viSao(t))})`:''}${f.kq&&f.kq.value?'':n<1?`, quá hạn ${1-n} ngày`:`, còn ${n} ngày`}`; }
 function formKq(t,kq=''){
   mo(`<form method="dialog">${dau('Kết quả giải quyết',esc(t.nd))}
   <fieldset class="chonkq"><legend>Kết quả</legend>${Object.entries(KQ).map(([k,n])=>`<label><input type="radio" name="kq" value="${k}" ${k===kq?'checked':''} required><span>${n}</span></label>`).join('')}</fieldset>

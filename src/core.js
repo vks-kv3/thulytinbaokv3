@@ -51,17 +51,22 @@ const thu = s => new Date(iso2ms(s)).getUTCDay();
 const tenNghi = (s, nghi) => (nghi||[]).find(n=>s>=n.tu&&s<=n.den)?.ten || ([0,6].includes(thu(s))?THU[thu(s)]:'');
 const macThang = (loai, caidat) => loai==='ph' ? caidat.thangPH : caidat.thang;
 
-/* Hạn gốc: hết vào ngày trùng của tháng cuối (Điều 134 BLTTHS), không cộng thêm 1 ngày */
+const coGh = t => (Number(t.ghThang)||0)+(Number(t.ghNgay)||0)>0;
+/* rơi vào ngày nghỉ thì lấy ngày làm việc đầu tiên tiếp theo */
+const lamViec = (h, caidat) => { for(let i=0;i<60&&tenNghi(h,caidat.nghi);i++) h=addDays(h,1); return h; };
+/* Hết thời hạn ban đầu: ngày trùng của tháng cuối (Điều 134 BLTTHS) */
+const hanDau = (t, caidat) => t.ngay ? lamViec(edate(t.ngay, t.thang??macThang(t.loai,caidat)),caidat) : '';
+/* Gia hạn bắt đầu từ ngày liền sau ngày hết hạn ban đầu: hết hạn ngày 14 thì gia hạn từ ngày 15 */
+const tuGiaHan = (t, caidat) => t.ngay&&coGh(t) ? addDays(hanDau(t,caidat),1) : '';
+/* Hạn gốc (chưa dời ngày nghỉ). Gia hạn theo tháng: từ 15/01, 2 tháng thì hết ngày 15/3. Theo ngày: ngày 15 là ngày thứ nhất, 10 ngày thì hết ngày 24 */
 function hanGoc(t, caidat){
   if(!t.ngay) return '';
-  return addDays(edate(t.ngay, Number(t.thang??macThang(t.loai,caidat))+(Number(t.ghThang)||0)), Number(t.ghNgay)||0);
+  if(!coGh(t)) return edate(t.ngay, t.thang??macThang(t.loai,caidat));
+  const d=hanDau(t,caidat), m=Number(t.ghThang)||0;
+  return addDays(m?edate(addDays(d,1),m):d, Number(t.ghNgay)||0);
 }
-/* Ngày hết hạn: hạn gốc rơi vào ngày nghỉ thì lấy ngày làm việc đầu tiên tiếp theo */
-function tinhHan(t, caidat){
-  let h=hanGoc(t,caidat); if(!h) return '';
-  for(let i=0;i<60&&tenNghi(h,caidat.nghi);i++) h=addDays(h,1);
-  return h;
-}
+/* Ngày hết hạn */
+const tinhHan = (t, caidat) => t.ngay ? lamViec(hanGoc(t,caidat),caidat) : '';
 /* Thời hạn còn lại, tính cả ngày hôm nay */
 const conLai = (t, caidat, homnay) => diffDays(tinhHan(t,caidat), homnay)+1;
 
@@ -69,7 +74,7 @@ const conLai = (t, caidat, homnay) => diffDays(tinhHan(t,caidat), homnay)+1;
 function mau(t, caidat, homnay){
   if(conLai(t,caidat,homnay)<1) return 'den';
   if(diffDays(hanGoc(t,caidat),homnay)+1<=caidat.canhbao) return 'do';
-  if(Number(t.ghThang)||Number(t.ghNgay)) return 'xanh';
+  if(coGh(t)) return 'xanh';
   return '';
 }
 

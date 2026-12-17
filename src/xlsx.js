@@ -101,9 +101,9 @@ function docSoTinBao(sheets, caidat){
     if(typeof r[5]==='number'){ if(t.loai==='ph'&&r[5]>t.thang) luuy.push(`Tin phục hồi “${t.nd}”: file ghi thời hạn ${r[5]} tháng, phần mềm đặt ${t.thang} tháng. Nếu được tính dài hơn thì sửa lại ở mục Đang giải quyết.`); else t.thang=r[5]; }
     t.ghNgay=Number(r[6])||null; t.ghThang=Number(r[7])||null;
   });
-  const dang=new Set(cl.slice(5).map(r=>r&&r[10]).filter(Boolean).map(fold));
+  const dang=new Set(cl.slice(5).map(r=>r&&r[10]).filter(x=>x&&typeof x==='string').map(fold));
   const them=(ten,nhan)=>{ ten=gon(ten); if(!ten||['tong',fold(KPC)].includes(fold(ten))) return; const c=ksv.find(k=>fold(k.ten)===fold(ten)); if(!c) ksv.push({ten,nhan}); };
-  cl.slice(5).forEach(r=>r&&r[11]!=null&&r[10]&&them(r[10],true));
+  cl.slice(5).forEach(r=>r&&r[11]!=null&&typeof r[10]==='string'&&them(r[10],true));
   ds.forEach(t=>them(t.ksv,dang.size?dang.has(fold(t.ksv)):true));
   for(const t of ds){ const k=ksv.find(k=>fold(k.ten)===fold(t.ksv)); if(k) t.ksv=k.ten; }
   return {ds,ksv,luuy};
@@ -155,13 +155,15 @@ function xuatExcel(ds, caidat, dsKSV, homnay, tieude){
   // 2. dsconlai
   const b=mk(), con=ds.filter(t=>!t.kq); b.set('A1',`Bảng theo dõi việc giải quyết tin báo, tố giác tội phạm còn tồn – ${tieude}`,7);
   b.set('I1','Màu đen: Quá hạn',0);b.set('I2',`Màu đỏ: Sắp hết hạn (còn ${caidat.canhbao} ngày trở xuống, tính theo hạn gốc)`,0);b.set('I3','Màu xanh da trời: Đã gia hạn',0);
-  ['STT','Tin báo','Ngày tiếp nhận','Kiểm sát viên','Thời hạn giải quyết (tháng)','Gia hạn giải quyết tin báo (ngày)','Gia hạn giải quyết tin báo (tháng)','Ngày hết hạn giải quyết','Thời hạn giải quyết còn lại'].forEach((h,i)=>b.set(colName(i+1)+4,h,1));
+  ['STT','Tin báo','Ngày tiếp nhận','Kiểm sát viên','Thời hạn giải quyết (tháng)','Gia hạn giải quyết tin báo (ngày)','Gia hạn giải quyết tin báo (tháng)','Ngày hết hạn giải quyết','Thời hạn giải quyết còn lại','Gia hạn từ ngày'].forEach((h,i)=>b.set(colName(i+1)+4,h,1));
+  const nghiF=dsNghi.length?`,ngaynghi!$A$2:$A$${dsNghi.length+1}`:'', hanF=r=>`IF(J${r}="",EDATE(C${r},E${r}),IF(N(G${r})>0,EDATE(J${r},G${r}),J${r}-1)+N(F${r}))`;
   con.forEach((t,i)=>{ const r=i+5,h=t.ngay?tinhHan(t,caidat):'';
     b.set('A'+r,i+1,3);b.set('B'+r,t.nd,2);b.set('C'+r,t.ngay?iso2serial(t.ngay):'',4);b.set('D'+r,t.ksv,2);b.set('E'+r,Number(t.thang??macThang(t.loai,caidat)),3);
     b.set('F'+r,Number(t.ghNgay)||'',3);b.set('G'+r,Number(t.ghThang)||'',3);
-    b.set('H'+r,h?iso2serial(h):'',4,`IF(C${r}="","",WORKDAY(EDATE(C${r},E${r}+N(G${r}))+N(F${r})-1,1${dsNghi.length?`,ngaynghi!$A$2:$A$${dsNghi.length+1}`:''}))`);
+    b.set('H'+r,h?iso2serial(h):'',4,`IF(C${r}="","",WORKDAY(${hanF(r)}-1,1${nghiF}))`);
+    const tu=tuGiaHan(t,caidat); b.set('J'+r,tu?iso2serial(tu):'',4,`IF(OR(C${r}="",N(F${r})+N(G${r})=0),"",WORKDAY(EDATE(C${r},E${r})-1,1${nghiF})+1)`);
     b.set('I'+r,h?conLai(t,caidat,homnay):'',3,`IF(C${r}="","",H${r}-TODAY()+1)`); });
-  const cf=con.length?`<conditionalFormatting sqref="I5:I${con.length+4}"><cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>AND(ISNUMBER(I5),I5&lt;1)</formula></cfRule><cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>AND(ISNUMBER(I5),EDATE(C5,E5+N(G5))+N(F5)-TODAY()+1&lt;=${caidat.canhbao})</formula></cfRule><cfRule type="expression" dxfId="2" priority="3"><formula>N(F5)+N(G5)&gt;0</formula></cfRule></conditionalFormatting>`:'';
+  const cf=con.length?`<conditionalFormatting sqref="I5:I${con.length+4}"><cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>AND(ISNUMBER(I5),I5&lt;1)</formula></cfRule><cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>AND(ISNUMBER(I5),${hanF(5).replace(/>/g,'&gt;')}-TODAY()+1&lt;=${caidat.canhbao})</formula></cfRule><cfRule type="expression" dxfId="2" priority="3"><formula>N(F5)+N(G5)&gt;0</formula></cfRule></conditionalFormatting>`:'';
   // 3. dsgiaiquyet
   const c=mk(), xong=ds.filter(t=>t.kq);
   c.set('A1','Tình trạng giải quyết – '+tieude,7);
@@ -179,7 +181,7 @@ function xuatExcel(ds, caidat, dsKSV, homnay, tieude){
     'xl/_rels/workbook.xml.rels':`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${N.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${O}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId9" Type="${O}/styles" Target="styles.xml"/></Relationships>`,
     'xl/styles.xml':styles,
     'xl/worksheets/sheet1.xml':a.xml([13,7,60,14,21,9,9,9,10,10,30,9,22,8,11,8]),
-    'xl/worksheets/sheet2.xml':b.xml([6,62,14,22,12,12,12,14,14],cf,4),
+    'xl/worksheets/sheet2.xml':b.xml([6,62,14,22,12,12,12,14,14,14],cf,4),
     'xl/worksheets/sheet3.xml':c.xml([6,62,14,22,18,14,20,30],'',2),
     'xl/worksheets/sheet4.xml':g.xml([16,36],'',1,false)
   });
