@@ -1,5 +1,5 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.6', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='1.7', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
@@ -23,7 +23,7 @@ function nap(){
   chuan(D);
   if(!D.ky.some(k=>k.id===D.kyId)) D.kyId=D.ky.at(-1).id;
 }
-function luu(){ try{ localStorage.setItem(KEY,JSON.stringify(D)); luuDuoc=true; }catch(e){ luuDuoc=false; } }
+function luu(){ if(chiXem()) return; try{ localStorage.setItem(KEY,JSON.stringify(D)); luuDuoc=true; }catch(e){ luuDuoc=false; } }
 const ky=()=>D.ky.find(k=>k.id===D.kyId), ds=()=>ky().ds;
 /* Lịch sử hoàn tác / làm lại được lưu kèm, đóng mở lại phần mềm vẫn dùng được */
 function luuLS(){
@@ -34,11 +34,11 @@ function luuLS(){
 function napLS(){ try{ const o=JSON.parse(localStorage.getItem(KEYLS)); UNDO=o?.UNDO||[]; REDO=o?.REDO||[]; }catch(e){ UNDO=[]; REDO=[]; } }
 const tenViec=s=>{ s=String(s||'thay đổi').replace(/^Đã /,'').replace(/, hết hạn.*$/,'').replace(/\.$/,''); return s[0].toLowerCase()+s.slice(1); };
 /* mọi thay đổi đi qua đây: lưu, vẽ lại, cho hoàn tác */
-function doi(viec,fn,ten){ const s=JSON.stringify(D); fn(); UNDO.push({s,ten:tenViec(ten||viec)}); REDO=[]; D.sua=(D.sua||0)+1; luuLS(); luu(); ve(); if(viec) bao(viec,'undo'); }
+function doi(viec,fn,ten){ if(chiXem()){ ve(); return bao('Tài khoản này chỉ được xem, không sửa được.'); } const s=JSON.stringify(D); fn(); UNDO.push({s,ten:tenViec(ten||viec)}); REDO=[]; D.sua=(D.sua||0)+1; luuLS(); luu(); henGui(); ve(); if(viec) bao(viec,'undo'); }
 function buoc(tu,den,chu,nut){
-  const m=tu.pop(); if(!m) return; const {saoluu,sua}=D;
+  if(chiXem()) return; const m=tu.pop(); if(!m) return; const {saoluu,sua}=D;
   den.push({s:JSON.stringify(D),ten:m.ten}); D=chuan(JSON.parse(m.s)); D.saoluu=saoluu; D.sua=(sua||0)+1;
-  luuLS(); luu(); ve(); bao(`${chu}: ${m.ten}.`,nut);
+  luuLS(); luu(); henGui(); ve(); bao(`${chu}: ${m.ten}.`,nut);
 }
 const hoantac=()=>buoc(UNDO,REDO,'Đã hoàn tác','redo'), lamlai=()=>buoc(REDO,UNDO,'Đã làm lại','undo');
 let hen; function bao(t,undo){ const b=$('#bao'); b.innerHTML=`<span>${esc(t)}</span>${undo?`<button data-a="${undo}">${undo==='redo'?'Làm lại':'Hoàn tác'}</button>`:''}`; b.classList.add('hien'); clearTimeout(hen); hen=setTimeout(()=>b.classList.remove('hien'),undo?8000:4500); }
@@ -68,6 +68,7 @@ const rong=(t,nut='')=>`<div class="rong"><p>${t}</p>${nut}</div>`;
 
 /* ---------- Đang giải quyết (dsconlai) ---------- */
 function veCon(){
+  if(chiXem()&&!ds().length||DB.quyen==='cam'){ $('#man').innerHTML=`<div class="rong dau0"><h2>${DB.quyen==='cam'?'Tài khoản chưa được cấp quyền':DB.khoa?'Sổ chưa có tin báo':'Sổ đang khóa'}</h2><p>${DB.quyen==='cam'?`${esc(DB.nguoi.email)} chưa có trong danh sách được xem. Liên hệ người quản lý sổ.`:DB.khoa?'Khi có tin báo, danh sách sẽ hiện ở đây.':'Nhập mật khẩu đơn vị để xem.'}</p><div class="nutn">${DB.quyen!=='cam'&&!DB.khoa&&DB.doc?'<button class="chinh" data-a="moKhoa">Nhập mật khẩu</button>':''}<button class="phu" data-a="dxGoogle">Đăng xuất</button></div></div>`; return; }
   if(!ds().length){ $('#man').innerHTML=batDau(); return; }
   const tk=thongKe(ds()), c=ds().filter(t=>!t.kq), d=m=>c.filter(t=>mauT(t)===m).length, f=V.con;
   $('#man').innerHTML=`
@@ -89,7 +90,7 @@ function veCon(){
   <div class="bang"><table class="con"><thead><tr><th>STT</th><th>Tin báo</th><th>Tiếp nhận</th><th>Kiểm sát viên</th><th title="Thời hạn giải quyết">Thời hạn<br><small>tháng</small></th><th>Gia hạn<br><small>ngày</small></th><th>Gia hạn<br><small>tháng</small></th><th>Hết hạn</th><th>Còn lại</th><th class="khongin"></th></tr></thead><tbody id="than"></tbody></table></div>`;
   thanCon();
 }
-const batDau=()=>`<div class="rong dau0"><h2>Bắt đầu sổ thụ lý</h2><p>Đưa dữ liệu đang có vào, hoặc thụ lý tin báo đầu tiên. Dữ liệu chỉ lưu trong trình duyệt của máy này, không gửi lên mạng.</p><div class="nutn"><button class="chinh" data-a="nhap">Nhập từ Excel</button><button class="phu" data-a="khoiphuc">Khôi phục từ tệp sao lưu</button><button class="phu" data-a="them">Thụ lý tin báo</button></div></div>`;
+const batDau=()=>`<div class="rong dau0"><h2>Bắt đầu sổ thụ lý</h2><p>Đưa dữ liệu đang có vào, hoặc thụ lý tin báo đầu tiên. Dữ liệu chỉ lưu trong trình duyệt của máy này, không gửi lên mạng.</p><div class="nutn"><button class="chinh" data-a="nhap">Nhập từ Excel</button><button class="phu" data-a="khoiphuc">Khôi phục từ tệp sao lưu</button><button class="phu" data-a="them">Thụ lý tin báo</button></div>${DB.bat&&!DB.nguoi?'<p class="dnn">Cán bộ của đơn vị: <button class="lk" data-a="dnGoogle">Đăng nhập Google để mở sổ chung</button></p>':''}</div>`;
 function thanCon(){
   const f=V.con, c=ds().filter(t=>!t.kq&&loc(t,f)&&(!f.mau||mauT(t)===f.mau)).sort((a,b)=>con(a)-con(b)||a.ngay.localeCompare(b.ngay));
   $('#sl').textContent=c.length;
@@ -164,9 +165,9 @@ function veTk(){
 /* ---------- Dữ liệu và cài đặt ---------- */
 function veCd(){
   const c=D.caidat, sl=D.saoluu;
-  $('#man').innerHTML=`<div class="hai">
-  <section class="the2"><h2>Sao lưu</h2><p>Dữ liệu chỉ nằm trong trình duyệt của máy này, mở ở máy khác sẽ không thấy. Xóa dữ liệu duyệt web sẽ mất sổ, nên hãy sao lưu thường xuyên. Muốn dùng ở máy khác thì sao lưu rồi khôi phục ở máy đó.</p><p class="${canSaoLuu()?'nhac':''}">Lần sao lưu gần nhất: <b>${sl?vn(sl.ngay):'chưa có'}</b></p><div class="nutn"><button class="chinh" data-a="saoluu">Sao lưu ra tệp</button><button class="phu" data-a="khoiphuc">Khôi phục từ tệp</button></div></section>
-  <section class="the2"><h2>Excel</h2><p>Nhập đọc sheet <code>dstinbao</code> và phần gia hạn ở <code>dsconlai</code>. Xuất ra 3 sheet như file gốc, thêm sheet <code>ngaynghi</code> để công thức tính đúng hạn.</p><div class="nutn"><button class="phu" data-a="nhap">Nhập từ Excel</button><button class="phu" data-a="xuat">Xuất Excel</button></div></section>
+  $('#man').innerHTML=`<div class="hai">${mucDongBo()}
+  <section class="the2 chiSua"><h2>Sao lưu</h2><p>${DB.nguoi&&DB.khoa?'Sổ đang được đồng bộ, nhưng vẫn nên sao lưu ra tệp hằng tuần để phòng khi quên mật khẩu đơn vị hoặc xóa nhầm.':'Dữ liệu chỉ nằm trong trình duyệt của máy này, mở ở máy khác sẽ không thấy. Xóa dữ liệu duyệt web sẽ mất sổ, nên hãy sao lưu thường xuyên. Muốn dùng ở máy khác thì sao lưu rồi khôi phục ở máy đó.'}</p><p class="${canSaoLuu()?'nhac':''}">Lần sao lưu gần nhất: <b>${sl?vn(sl.ngay):'chưa có'}</b></p><div class="nutn"><button class="chinh" data-a="saoluu">Sao lưu ra tệp</button><button class="phu" data-a="khoiphuc">Khôi phục từ tệp</button></div></section>
+  <section class="the2 chiSua"><h2>Excel</h2><p>Nhập đọc sheet <code>dstinbao</code> và phần gia hạn ở <code>dsconlai</code>. Xuất ra 3 sheet như file gốc, thêm sheet <code>ngaynghi</code> để công thức tính đúng hạn.</p><div class="nutn"><button class="phu" data-a="nhap">Nhập từ Excel</button><button class="phu" data-a="xuat">Xuất Excel</button></div></section>
   <section class="the2"><h2>Kỳ theo dõi</h2><p>Khi sang năm mới, tin báo đang giải quyết được chuyển sang kỳ mới thành “Số cũ”. Kỳ cũ giữ nguyên để tra cứu.</p><div class="dong"><label>Tên kỳ đang mở<input id="tenky" value="${esc(ky().ten)}"></label></div><div class="nutn"><button class="phu" data-a="chuyenky">Chuyển sang kỳ mới</button>${D.ky.length>1?'<button class="xoa" data-a="xoaky">Xóa kỳ đang mở</button>':''}</div></section>
   <section class="the2"><h2>Cách tính thời hạn</h2>
     <div class="dong ba"><label>Thời hạn (tháng)<input type="number" min="0" max="24" data-cd="thang" value="${c.thang}"></label><label>Tin phục hồi (tháng)<input type="number" min="0" max="24" data-cd="thangPH" value="${c.thangPH}"></label><label>Báo đỏ khi còn (ngày)<input type="number" min="0" max="60" data-cd="canhbao" value="${c.canhbao}"></label></div>
@@ -176,12 +177,12 @@ function veCd(){
     <form class="themksv rong3" data-form="nghi"><input name="tu" placeholder="Từ ngày, ví dụ 01/01/2028" aria-label="Từ ngày" required><input name="den" placeholder="Đến ngày (nếu nhiều ngày)" aria-label="Đến ngày"><input name="ten" placeholder="Dịp nghỉ" aria-label="Dịp nghỉ" required><button class="phu">Thêm</button></form></section>
   <section class="the2 rongca"><h2>Kiểm sát viên</h2><p>Người được tích sẽ hiện trong ô phân công. Bỏ tích khi người đó thôi nhận tin báo, số liệu cũ vẫn giữ.</p><div class="dsksv">${D.ksv.map((k,i)=>`<label class="tich"><input type="checkbox" data-nhan="${i}" ${k.nhan?'checked':''}> ${esc(k.ten)}</label>`).join('')}</div><form class="themksv" data-form="ksv"><input name="ten" placeholder="Họ và tên Kiểm sát viên" aria-label="Họ và tên Kiểm sát viên" required><button class="phu">Thêm</button></form></section>
   <section class="the2"><h2>Đơn vị</h2><div class="dong"><label>Tên đơn vị<input id="tendv" value="${esc(D.donvi)}"></label></div></section>
-  </div><p class="phienban">Sổ thụ lý tin báo ${VER}. ${WEB?'Dữ liệu không rời khỏi máy này.':'Phần mềm không kết nối mạng.'}</p>`;
+  </div><p class="phienban">Sổ thụ lý tin báo ${VER}. ${!WEB?'Phần mềm không kết nối mạng.':DB.nguoi?'Dữ liệu được mã hóa trước khi gửi lên mạng.':'Dữ liệu không rời khỏi máy này.'}</p>`;
 }
 
 /* ---------- Hộp thoại ---------- */
 const H=$('#hop');
-function mo(html,ok){ H.innerHTML=html; H._ok=ok; H._sau=null; H.dataset.kq=$('[name=kq]:checked',H)?.value||''; H.showModal(); const a=$('[autofocus]',H); if(a) a.focus(); }
+function mo(html,ok){ H.innerHTML=html; if(chiXem()&&H.querySelector('[name=nd],[name=kq]')) H.querySelectorAll('input,select,textarea,.chinh,.xoa').forEach(e=>e.matches('button')?e.hidden=true:e.disabled=true); H._ok=ok; H._sau=null; H.dataset.kq=$('[name=kq]:checked',H)?.value||''; H.showModal(); const a=$('[autofocus]',H); if(a) a.focus(); }
 const dong=()=>H.close();
 const oNgay=(n,v,l,bb)=>`<label>${l}<span class="ngay"><input name="${n}" inputmode="numeric" autocomplete="off" placeholder="ngày/tháng/năm" value="${vn(v)}" ${bb?'required':''}><button type="button" data-a="lich" aria-label="Chọn trên lịch">Lịch</button><input type="date" tabindex="-1" aria-hidden="true" value="${v||''}"></span></label>`;
 const dau=(t,p='')=>`<header><h2>${t}</h2>${p?`<p>${p}</p>`:''}</header>`;
@@ -290,7 +291,8 @@ const A={
 };
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
-  if(d.a) return A[d.a](b);
+  if(d.a) return (A[d.a]||AD[d.a])(b);
+  if('quyen' in d&&d.mail) return suaQuyen(m=>{ m.sua=m.sua.filter(x=>x!==d.mail); m.xem=m.xem.filter(x=>x!==d.mail); if(d.quyen) m[d.quyen].push(d.mail); },d.quyen?`Đã đổi quyền của ${d.mail}.`:`Đã bỏ quyền của ${d.mail}. Nên đổi mật khẩu đơn vị.`);
   if(d.tdx){ V.td.xem=d.tdx; return veTd(); }
   if(d.gan){ const id=tin2(b); return doi('Đã gắn tin phục hồi với tin tạm đình chỉ.',()=>{ tinGoc(d.gan).goc=id; }); }
   if(bamB(d,b)) return;
@@ -322,13 +324,14 @@ document.addEventListener('change',ev=>{
 document.addEventListener('submit',ev=>{
   ev.preventDefault(); const f=ev.target;
   if(f.dataset.form==='ksv'){ const ten=gon(f.ten.value); if(!ten) return; if(D.ksv.some(k=>fold(k.ten)===fold(ten))) return bao('Kiểm sát viên này đã có trong danh sách.'); return doi(`Đã thêm ${ten}.`,()=>D.ksv.push({ten,nhan:true})); }
+  if(f.dataset.form==='quyen') return themNguoi(f);
   if(f.dataset.form==='nghi'){ const tu=parseDate(f.tu.value), den=f.den.value.trim()?parseDate(f.den.value):tu;
     if(!tu||!den) return bao('Ngày chưa đúng. Nhập theo dạng ngày/tháng/năm.'); if(den<tu) return bao('Đến ngày đang trước Từ ngày.'); if(diffDays(den,tu)>15) return bao('Kỳ nghỉ dài quá 15 ngày, hãy kiểm tra lại.');
     return doi('Đã thêm ngày nghỉ.',()=>D.caidat.nghi.push({tu,den,ten:gon(f.ten.value)})); }
   const ok=H._ok, loi=ok(Object.fromEntries(new FormData(f))); if(loi) $('.loi',H).textContent=loi; else if(H._ok===ok){ dong(); if(H._sau){ const s=H._sau; H._sau=null; s(); } }
 });
 H.addEventListener('click',e=>{ if(e.target===H&&!$('textarea',H)) dong(); });
-addEventListener('storage',e=>{ if(e.key===KEY&&e.newValue){ D=chuan(JSON.parse(e.newValue)); napLS(); ve(); } });
+addEventListener('storage',e=>{ if(e.key===KEY&&e.newValue&&!chiXem()){ D=chuan(JSON.parse(e.newValue)); napLS(); ve(); } });
 /* sang ngày mới thì tính lại số ngày còn lại */
 let ngayVe=todayISO(); const kiemNgay=()=>{ if(todayISO()!==ngayVe&&!H.open){ ngayVe=todayISO(); ve(); } }; setInterval(kiemNgay,60000); document.addEventListener('visibilitychange',kiemNgay);
 
@@ -337,5 +340,3 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(); if(k==='z'&&!e.shiftKey){ e.preventDefault(); hoantac(); } else if(k==='y'||(k==='z'&&e.shiftKey)){ e.preventDefault(); lamlai(); }
 });
 
-nap(); napLS(); ve();
-if(WEB){ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); if(D.sua) navigator.storage?.persist?.(); }

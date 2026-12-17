@@ -152,3 +152,10 @@ details{background:#fff8e2;border-radius:6px;padding:10px 14px}details ul{margin
 .thanh select{min-width:0;max-width:100%}.ten0{padding-right:16px;border-right:1px solid var(--line)}.kst .chua{color:#9a6a00}.chiin{display:none}.them1>.ngay,.them1>label:not(.tich){margin-bottom:8px}.goiy#goiyToi{margin-top:-6px}
 @media screen and (min-width:861px) and (max-width:1280px){.nutd .phu{display:block;width:100%}.nutd .phu+.phu{margin:5px 0 0}.tdt select,.b1tin select{max-width:165px}#tabs button{padding:10px 9px}#tabs{gap:2px}}
 @media print{.chiin{display:inline}.the.sap{font-size:10pt}}
+
+/* ===== Đồng bộ ===== */
+#dongbo{display:flex;align-items:center;gap:7px;font-size:13px}#dongbo[hidden]{display:none}.cham2{width:9px;height:9px;border-radius:50%;background:#f0b429}.cham2.xong{background:#5fd39b}.cham2.mat,.cham2.cam,.cham2.xd{background:#ff8a80}
+.quyen button+button{margin-left:4px}.quyen button:first-of-type:not(:last-of-type){color:var(--bia)}.themksv select{border:1px solid #b9c7c0;border-radius:6px;background:#fff;padding:8px 10px;min-height:40px}.dnn{margin:22px auto 0!important}#man .quyen{grid-template-columns:1fr;max-width:760px}
+body:is([data-quyen=xem],[data-quyen=cam]) :is(.them,.lui,.chiSua,.vl .nho2,[data-a=giaiquyet],[data-a=phuchoi],[data-a=hethieu],[data-a=boHet],[data-a=themTdc],[data-a=danTdc],[data-a=themKs],[data-a=knTu],[data-a=napB01],[data-a=chotB01],[data-a=boChot],[data-a=saoluu],[data-a=khoiphuc],[data-a=chuyenky],[data-a=xoaky],[data-bm],[data-gan],[data-nghi],.ve,[data-form=ksv],[data-form=nghi]){display:none!important}
+body:is([data-quyen=xem],[data-quyen=cam]) #man :is(input:not([type=search]),select:not([data-f])),body:is([data-quyen=xem],[data-quyen=cam]) .x button,body:is([data-quyen=xem],[data-quyen=cam]) [data-a=thoihieu]{pointer-events:none;border-color:transparent;background:none;appearance:none}
+.nutn.cach{margin-top:14px}
