@@ -1,5 +1,5 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='2.3', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='2.4', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let PHAN=(()=>{ try{ return localStorage.getItem('thulytinbao.phan')==='an'?'an':'tin'; }catch(e){ return 'tin'; } })();
@@ -307,6 +307,7 @@ document.addEventListener('click',ev=>{
   if('quyen' in d&&d.mail) return suaQuyen(m=>{ m.sua=m.sua.filter(x=>x!==d.mail); m.xem=m.xem.filter(x=>x!==d.mail); if(d.quyen) m[d.quyen].push(d.mail); },d.quyen?`Đã đổi quyền của ${d.mail}.`:`Đã bỏ quyền của ${d.mail}. Nên đổi mật khẩu đơn vị.`);
   if(d.tdx){ V.td.xem=d.tdx; return veTd(); }
   if('th' in d){ V.td.xem='dang'; V.td.th=d.th; return veTd(); }
+  if(d.bogan) return doi('Đã bỏ gắn tin phục hồi khỏi tin tạm đình chỉ.',()=>{ delete tinGoc(d.bogan).goc; });
   if(d.gan){ const id=tin2(b); return doi('Đã gắn tin phục hồi với tin tạm đình chỉ.',()=>{ tinGoc(d.gan).goc=id; }); }
   if(bamB(d,b)) return;
   if(d.tab){ V.tab=d.tab; ve(); scrollTo(0,0); }
@@ -326,6 +327,8 @@ document.addEventListener('change',ev=>{
   const e=ev.target, d=e.dataset; if(trongAn(e)) return;
   if(H.contains(e)){ if(e.name==='kq'&&e.type==='radio') H.dataset.kq=e.value; return; }
   if(doiB(e,d)) return;
+  if('tdthang' in d){ if(/^\d{4}-\d{2}$/.test(e.value)){ V.td.thang=e.value; veTd(); } return; }
+  if(d.gangoc){ if(e.value) doi('Đã gắn tin phục hồi với tin tạm đình chỉ gốc.',()=>{ tinGoc(d.gangoc).goc=e.value; }); return; }
   if(e.id==='ky'){ D.kyId=e.value; luu(); ve(); }
   else if(d.f&&d.f!=='q'){ V[V.tab][d.f]=e.value; than(); }
   else if(d.gh){ const t=tin(e), v=e.value===''?null:Math.max(0,Math.trunc(+e.value)); doi(null,()=>{ t[d.gh]=d.gh==='thang'?(v??macThang(t.loai,D.caidat)):(v||null); if(d.gh!=='thang'){ if(Number(t.ghThang)||Number(t.ghNgay)) t.ngayGh=t.ngayGh||todayISO(); else t.ngayGh=''; } },d.gh==='thang'?'sửa thời hạn giải quyết':'sửa gia hạn'); bao(`Hết hạn ${vn(han(t))}${viSao(t)?`, ${viSao(t)}`:''}.`,'undo'); }

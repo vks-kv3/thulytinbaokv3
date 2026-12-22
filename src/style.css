@@ -248,3 +248,6 @@ tr.hetth td:first-child{box-shadow:inset 3px 0 0 var(--do)}
 em.tabdo{font-style:normal;font-size:12px;font-weight:600;background:var(--do);color:#fff;border-radius:9px;padding:1px 7px;margin-left:5px}
 .nhom .vang u{background:#d99a0b}
 @media print{.baodo{display:none}tr.hetth td{background:none}}
+.chuagoc{color:var(--do)!important}
+.gangoc{display:block;margin-top:6px;font-size:13px;color:var(--mut)}
+.gangoc select{display:block;max-width:100%;margin-top:3px}
