@@ -106,12 +106,13 @@ const tieuDeB01=thang=>{ const [y,m]=thang.split('-').map(Number), c=new Date(Da
 
 /* Đọc Biểu 01 đã kết xuất (dùng làm số liệu kỳ trước) */
 function docB01(sheets){
-  const r=Object.values(sheets).find(s=>s.some(x=>x&&fold(x[2])==='ma dong'&&fold(x[3])==='so lieu'));
-  const chu=r&&r.flat().filter(x=>typeof x==='string').join(' '), k=chu&&chu.match(/Từ ngày 0?1 tháng (\d+) năm (\d{4}) đến ngày \d+ tháng (\d+) năm (\d{4})/i);
+  /* tìm cột "Mã dòng" ở bất kỳ vị trí nào (biểu kết xuất từ hệ thống hoặc biểu tự lập) */
+  let c=-1; const r=Object.values(sheets).find(s=>s.some(x=>{ if(!x) return false; const i=x.findIndex(v=>fold(v)==='ma dong'); if(i>=0&&fold(x[i+1])==='so lieu'){ c=i; return true; } return false; }));
+  const chu=r&&r.flat().filter(x=>typeof x==='string').join(' ').replace(/\s+/g,' '), k=chu&&chu.match(/Từ ngày 0?1 tháng 0?(\d+) năm (\d{4}) đến ngày \d+ tháng 0?(\d+) năm (\d{4})/i);
   if(!r||!/tố giác, tin báo/i.test(chu)) throw Error('Đây không phải Biểu 01 (QĐ 358).');
   if(!k) throw Error('Không đọc được kỳ thống kê trong biểu.');
   if(k[1]!==k[3]||k[2]!==k[4]) throw Error('Biểu này là kỳ nhiều tháng. Hãy dùng biểu của một tháng.');
-  const so={}; r.forEach(x=>{ if(x&&typeof x[2]!=='undefined'&&+x[2]>=1&&+x[2]<=96&&Number(x[3])) so[+x[2]]=Number(x[3]); });
+  const so={}; r.forEach(x=>{ if(x&&typeof x[c]!=='undefined'&&+x[c]>=1&&+x[c]<=96&&Number(x[c+1])) so[+x[c]]=Number(x[c+1]); });
   if(!so[28]&&!so[60]) throw Error('Biểu chưa có số liệu.');
   return {thang:k[2]+'-'+pad(k[1]),so};
 }

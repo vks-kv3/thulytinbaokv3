@@ -1,5 +1,5 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='2.2', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='2.3', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let PHAN=(()=>{ try{ return localStorage.getItem('thulytinbao.phan')==='an'?'an':'tin'; }catch(e){ return 'tin'; } })();
