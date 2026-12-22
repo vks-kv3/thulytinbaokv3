@@ -1,5 +1,5 @@
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='2.1', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='2.2', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let PHAN=(()=>{ try{ return localStorage.getItem('thulytinbao.phan')==='an'?'an':'tin'; }catch(e){ return 'tin'; } })();
@@ -48,7 +48,7 @@ function buoc(tu,den,chu,nut){
 const hoantac=()=>buoc(UNDO,REDO,'Đã hoàn tác','redo'), lamlai=()=>buoc(REDO,UNDO,'Đã làm lại','undo');
 let hen; function bao(t,undo){ const b=$('#bao'); b.innerHTML=`<span>${esc(t)}</span>${undo?`<button data-a="${undo}">${undo==='redo'?'Làm lại':'Hoàn tác'}</button>`:''}`; b.classList.add('hien'); clearTimeout(hen); hen=setTimeout(()=>b.classList.remove('hien'),undo?8000:4500); }
 
-const V={tab:'con', so:{q:'',ksv:'',loai:'',kq:'',thang:'',giam:true}, con:{q:'',ksv:'',mau:''}, kq:{q:'',ksv:'',kq:'kt'}, td:{q:'',xem:'dang'}, ks:{loai:'',nam:''}};
+const V={tab:'con', so:{q:'',ksv:'',loai:'',kq:'',thang:'',giam:true}, con:{q:'',ksv:'',mau:''}, kq:{q:'',ksv:'',kq:'kt'}, td:{q:'',xem:'dang',th:''}, ks:{loai:'',nam:''}};
 const TABS=[['con','Đang giải quyết'],['so','Sổ thụ lý'],['kq','Kết quả'],['td','Tạm đình chỉ'],['ks','Kiểm sát, kiến nghị'],['tk','Thống kê'],['b1','Biểu 01'],['cd','Dữ liệu và cài đặt']];
 const han=t=>tinhHan(t,D.caidat), con=t=>conLai(t,D.caidat,todayISO()), mauT=t=>mau(t,D.caidat,todayISO());
 const viSao=t=>{ const g=hanGoc(t,D.caidat); return g&&g!==han(t)?`hạn gốc ${vn(g)} là ${tenNghi(g,D.caidat.nghi)}`:''; };
@@ -60,13 +60,14 @@ function ve(){
   document.body.classList.toggle('phan-an',PHAN==='an'); $$('[data-phan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.phan===PHAN));
   $('h1').textContent=PHAN==='an'?'Sổ thụ lý án hình sự':'Sổ thụ lý tin báo'; document.title=$('h1').textContent;
   if(PHAN==='an'){ $('#donvi').textContent=D.donvi; $('#canhluu').hidden=luuDuoc; return AN.ve(); }
-  const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq,td:dsTdc().length,ks:(D.ks||[]).length};
+  const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq,td:dsTdc().length,ks:(D.ks||[]).length}, hetTH=demTH().het.length;
   $('#donvi').textContent=D.donvi;
   $('#ky').innerHTML=D.ky.map(k=>`<option value="${k.id}" ${k.id===D.kyId?'selected':''}>${esc(k.ten)}</option>`).join('');
-  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${V.tab===k}" data-tab="${k}">${n}${k in dem?` <b>${dem[k]}</b>`:''}${k==='cd'&&canSaoLuu()?' <i class="cham" title="Nên sao lưu"></i>':''}</button>`).join('');
+  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${V.tab===k}" data-tab="${k}">${n}${k in dem?` <b>${dem[k]}</b>`:''}${k==='td'&&hetTH?` <em class="tabdo" title="${hetTH} tin đã hết thời hiệu">${hetTH} hết thời hiệu</em>`:''}${k==='cd'&&canSaoLuu()?' <i class="cham" title="Nên sao lưu"></i>':''}</button>`).join('');
   for(const [id,a,n,p] of [['#undo',UNDO,'Hoàn tác','Ctrl+Z'],['#redo',REDO,'Làm lại','Ctrl+Y']]){ const b=$(id), m=a.at(-1); b.disabled=!m; b.title=m?`${n}: ${m.ten} (${p})`:`Chưa có gì để ${n.toLowerCase()}`; }
   $('#canhluu').hidden=luuDuoc;
   ({con:veCon,so:veSo,kq:veKq,td:veTd,ks:veKs,tk:veTk,b1:veB01,cd:veCd})[V.tab]();
+  if(hetTH&&V.tab!=='td') $('#man').insertAdjacentHTML('afterbegin',baoHetTH(hetTH));
   document.body.dataset.tab=V.tab;
 }
 const chonKSV=(v,all='Tất cả Kiểm sát viên')=>{ const co=thongKeKSV(ds(),D.ksv).filter(k=>k.tong); return `<option value="">${all}</option>`+co.map(k=>`<option ${k.ten===v?'selected':''}>${esc(k.ten)}</option>`).join(''); };
@@ -301,9 +302,11 @@ document.addEventListener('click',ev=>{
   if(trongAn(ev.target)) return; const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
   if(d.phan){ if(H.open) return; datPhan(d.phan); ve(); scrollTo(0,0); return; }
   if(d.a==='sangVu'){ datPhan('an'); ve(); AN.moVuTin(d.tin); return; }
+  if(d.a==='xemHetTH'){ V.tab='td'; V.td.xem='dang'; V.td.th='het'; V.td.q=''; ve(); scrollTo(0,0); return; }
   if(d.a) return (A[d.a]||AD[d.a])(b);
   if('quyen' in d&&d.mail) return suaQuyen(m=>{ m.sua=m.sua.filter(x=>x!==d.mail); m.xem=m.xem.filter(x=>x!==d.mail); if(d.quyen) m[d.quyen].push(d.mail); },d.quyen?`Đã đổi quyền của ${d.mail}.`:`Đã bỏ quyền của ${d.mail}. Nên đổi mật khẩu đơn vị.`);
   if(d.tdx){ V.td.xem=d.tdx; return veTd(); }
+  if('th' in d){ V.td.xem='dang'; V.td.th=d.th; return veTd(); }
   if(d.gan){ const id=tin2(b); return doi('Đã gắn tin phục hồi với tin tạm đình chỉ.',()=>{ tinGoc(d.gan).goc=id; }); }
   if(bamB(d,b)) return;
   if(d.tab){ V.tab=d.tab; ve(); scrollTo(0,0); }

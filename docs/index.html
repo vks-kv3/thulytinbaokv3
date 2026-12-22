@@ -241,6 +241,19 @@ em.nhan.do2{background:var(--don);color:var(--do)}
 input[type=checkbox],input[type=radio]{accent-color:var(--bia)}
 dialog{box-shadow:0 1px 0 rgba(28,35,33,.08),0 24px 64px rgba(28,35,33,.28)}
 dialog::backdrop{background:rgba(28,35,33,.45)}
+/* ---- báo hết thời hiệu ---- */
+.baodo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--do);color:#fff;border-radius:10px;padding:12px 18px;margin-bottom:14px}
+.baodo svg{width:22px;height:22px;flex-shrink:0}
+.baodo span{flex:1 1 320px}
+.baodo .phu{background:#fff;color:var(--do);border-color:#fff;font-weight:600}
+.baodo .phu:hover{background:#fdecea}
+.the.dodam{background:var(--do);color:#fff;box-shadow:none}
+.the.sap{background:#fff3d6;color:#8a5a00;box-shadow:inset 0 0 0 1px #f0d48a}
+tr.hetth td{background:#fdf1f0}
+tr.hetth td:first-child{box-shadow:inset 3px 0 0 var(--do)}
+em.tabdo{font-style:normal;font-size:12px;font-weight:600;background:var(--do);color:#fff;border-radius:9px;padding:1px 7px;margin-left:5px}
+.nhom .vang u{background:#d99a0b}
+@media print{.baodo{display:none}tr.hetth td{background:none}}
 </style></head><body>
 <header class="bia"><div class="trong tren"><div><h1>Sổ thụ lý tin báo</h1><p id="donvi"></p><div class="phan" role="group" aria-label="Chọn sổ"><button data-phan="tin" aria-pressed="true">Tin báo</button><button data-phan="an" aria-pressed="false">Án hình sự</button></div><p id="dongbo" role="status" hidden></p></div><div class="ben" id="tinBen"><div class="lui" role="group" aria-label="Hoàn tác và làm lại"><button id="undo" data-a="undo" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Hoàn tác</span></button><button id="redo" data-a="redo" disabled><span>Làm lại</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><label><span class="an">Kỳ theo dõi</span><select id="ky"></select></label><button class="them" data-a="them">Thụ lý tin báo</button></div><div class="ben" id="anBen"><div class="lui" role="group" aria-label="Hoàn tác và làm lại sổ án"><button id="anUndo" data-a="undo" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Hoàn tác</span></button><button id="anRedo" data-a="redo" disabled><span>Làm lại</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><button class="them" data-a="them">Thụ lý vụ án</button></div></div>
 <nav class="trong" id="tabs" role="tablist" aria-label="Các mục"></nav><nav class="trong" id="anTabs" role="tablist" aria-label="Các mục sổ án"></nav></header>
@@ -836,15 +849,21 @@ const tin2=el=>el.closest('[data-id]').dataset.id;
 const timTdc=id=>tinGoc(id)||(D.tdc||[]).find(t=>t.id===id);
 const dsTdc=(ngay=todayISO())=>tdcTai(dsChuoi(),D.tdc,ngay);
 const ngayTdc=t=>t.cu?t.ngay:t.ngayKq||'';
+/* báo thời hiệu: hết (đỏ), còn dưới 6 tháng (vàng), chưa tính được */
+const loaiTH=(t,h=todayISO())=>{ const th=hanThoiHieu(t); return !th?'chua':th<=h?'het':th<=edate(h,6)?'sap':'con'; };
+const demTH=()=>{ const r={het:[],sap:[],chua:[],con:[]}; for(const t of dsTdc()) r[loaiTH(t)].push(t); return r; };
+const baoHetTH=n=>`<div class="baodo khongin" role="alert"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 1 18h18L10 2Zm0 5v5m0 2.5v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${n} tin báo tạm đình chỉ đã hết thời hiệu truy cứu trách nhiệm hình sự.</b> Cần yêu cầu Cơ quan điều tra ra quyết định không khởi tố vụ án (dòng 69 Biểu 01).</span><button class="phu nho2" data-a="xemHetTH">Xem các tin này</button></div>`;
 const tuKhoa=s=>new Set(fold(s).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(tai|xay|vao|ngay|tinh|quang|tri|thang|nam|phuong)$/.test(w)));
 const giong=(a,b)=>{ const x=tuKhoa(a), y=tuKhoa(b); return Math.min(x.size,y.size)>3?[...x].filter(w=>y.has(w)).length/Math.max(x.size,y.size):0; };
 
 function veTd(){
   const f=V.td, m=thangMD(), r=tinhThang(m), dang=dsTdc(), ch=dsChuoi(), ph=ch.filter(t=>t.loai==='ph'&&t.goc), hh=[...ch,...(D.tdc||[])].filter(t=>t.hetHieu), so=r.so;
-  const dau=(so[70]||0)+(so[2]||0)+(so[69]||0)-(so[51]||0), lech=(so[70]||0)-r.dsCuoi.length;
+  const dau=(so[70]||0)+(so[2]||0)+(so[69]||0)-(so[51]||0), lech=(so[70]||0)-r.dsCuoi.length, th=demTH();
   $('#man').innerHTML=`<section class="phep khongin" aria-label="Cân đối tin tạm đình chỉ ${tenThang(m)}"><div class="so ten0"><strong>Tháng ${+m.slice(5)}</strong><span>theo Biểu 01</span></div>
    ${[[dau,'Kỳ trước chuyển sang'],['+'],[so[51]||0,'Tạm đình chỉ trong kỳ'],['−'],[so[2]||0,'Phục hồi trong kỳ'],['−'],[so[69]||0,'Hết thời hiệu, không khởi tố'],['='],[so[70]||0,'Còn cuối kỳ','con']].map(([v,n,c])=>n?`<div class="so ${c||''}"><strong>${v}</strong><span>${n}</span></div>`:`<i>${v}</i>`).join('')}</section>
   ${lech?`<div class="vl khongin"><ul><li><span>${lech>0?`Biểu 01 tính còn <b>${so[70]||0}</b> tin, danh sách mới có <b>${r.dsCuoi.length}</b>. Cần bổ sung <b>${lech}</b> tin tạm đình chỉ từ trước.`:`Danh sách có <b>${r.dsCuoi.length}</b> tin, nhiều hơn Biểu 01 (<b>${so[70]||0}</b>). Kiểm tra tin đã phục hồi hoặc hết thời hiệu mà chưa ghi.`}</span></li></ul></div>`:''}
+  ${th.het.length?baoHetTH(th.het.length).replace(' data-a="xemHetTH">Xem các tin này',' data-th="het">Chỉ xem các tin này'):''}${th.sap.length?`<div class="vl khongin"><span><b>${th.sap.length} tin</b> còn dưới 6 tháng là hết thời hiệu.</span></div>`:''}
+  ${f.xem==='dang'?`<div class="thanh khongin"><div class="nhom" role="group" aria-label="Lọc theo thời hiệu">${[['','Tất cả',dang.length],['het','Hết thời hiệu',th.het.length],['sap','Còn dưới 6 tháng',th.sap.length],['chua','Chưa tính thời hiệu',th.chua.length]].map(([k,n,c])=>`<button data-th="${k}" aria-pressed="${(f.th||'')===k}" class="${k==='het'?'do':k==='sap'?'vang':''}">${k&&k!=='chua'?'<u></u>':''}${n} <b>${c}</b></button>`).join('')}</div></div>`:''}
   <div class="thanh"><div class="nhom" role="group">${[['dang','Đang tạm đình chỉ',dang.length],['ph','Đã phục hồi',ph.length],['hh','Hết thời hiệu, không khởi tố',hh.length]].map(([k,n,c])=>`<button data-tdx="${k}" aria-pressed="${f.xem===k}">${n} <b>${c}</b></button>`).join('')}</div>${oTim(f.q,'Tìm nội dung, Kiểm sát viên…')}
    <button class="chinh" data-a="themTdc">Thêm tin tạm đình chỉ cũ</button><button class="phu" data-a="danTdc">Dán từ Excel</button><button class="phu" data-a="in">In danh sách</button></div>
   ${inDau({dang:'Danh sách tin báo, tố giác về tội phạm đang tạm đình chỉ giải quyết',ph:'Danh sách tin báo tạm đình chỉ đã phục hồi giải quyết',hh:'Danh sách tin báo tạm đình chỉ không khởi tố do hết thời hiệu'}[f.xem],0)}
@@ -853,13 +872,13 @@ function veTd(){
 }
 function thanTd(){
   const f=V.td, ch=dsChuoi(), h=todayISO(), phLe=ch.filter(t=>t.loai==='ph'&&!t.goc);
-  const a=(f.xem==='dang'?dsTdc():f.xem==='hh'?[...ch,...(D.tdc||[])].filter(t=>t.hetHieu):ch.filter(t=>t.loai==='ph'&&t.goc).map(p=>{ const g=ch.find(t=>t.id===p.goc)||(D.tdc||[]).find(t=>t.id===p.goc); return g&&{...g,_ph:p}; }).filter(Boolean)).filter(t=>loc({...t,ngay:ngayTdc(t)},f)).sort((x,y)=>(ngayTdc(x)||'').localeCompare(ngayTdc(y)||''));
+  const a=(f.xem==='dang'?dsTdc().filter(t=>!f.th||loaiTH(t)===f.th):f.xem==='hh'?[...ch,...(D.tdc||[])].filter(t=>t.hetHieu):ch.filter(t=>t.loai==='ph'&&t.goc).map(p=>{ const g=ch.find(t=>t.id===p.goc)||(D.tdc||[]).find(t=>t.id===p.goc); return g&&{...g,_ph:p}; }).filter(Boolean)).filter(t=>loc({...t,ngay:ngayTdc(t)},f)).sort((x,y)=>{ if(f.xem==='dang'){ const o={het:0,sap:1,chua:2,con:3}, d=o[loaiTH(x)]-o[loaiTH(y)]; if(d) return d; if(d===0&&loaiTH(x)!=='chua'&&loaiTH(x)!=='con') return hanThoiHieu(x).localeCompare(hanThoiHieu(y)); } return (ngayTdc(x)||'').localeCompare(ngayTdc(y)||''); });
   $('#sl').textContent=a.length;
   $('#than').innerHTML=a.map((t,i)=>{ const th=hanThoiHieu(t), het=th&&th<=h, gan=f.xem==='dang'&&phLe.filter(p=>p.ngay>=(ngayTdc(t)||t.ngay)).map(p=>[giong(p.nd,t.nd),p]).filter(x=>x[0]>=.65).sort((a,b)=>b[0]-a[0])[0]?.[1], so=t.cu?t.soQd:t.soQd;
-   return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="${t.cu?'suaTdc':'sua'}">${esc(t.nd)}</button><small>${esc(tenToi(t.nd)||'')}${nhomCua(t)?` <em class="nhan">${NHOM[nhomCua(t)]}</em>`:''}</small>${gan?`<small class="khongin goiyph">Sổ có tin phục hồi ngày ${vn(gan.ngay)} giống tin này. <button class="lk" data-gan="${gan.id}">Đúng, gắn lại</button></small>`:''}</td>
+   return `<tr data-id="${t.id}" class="${f.xem==='dang'&&het?'hetth':''}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="${t.cu?'suaTdc':'sua'}">${esc(t.nd)}</button><small>${esc(tenToi(t.nd)||'')}${nhomCua(t)?` <em class="nhan">${NHOM[nhomCua(t)]}</em>`:''}</small>${gan?`<small class="khongin goiyph">Sổ có tin phục hồi ngày ${vn(gan.ngay)} giống tin này. <button class="lk" data-gan="${gan.id}">Đúng, gắn lại</button></small>`:''}</td>
    <td class="g" data-l="Ngày tạm đình chỉ">${vn(ngayTdc(t))||'–'}${so?`<small>số ${esc(so)}</small>`:''}</td><td data-l="Kiểm sát viên">${esc(t.ksv)}</td>
    <td data-l="Căn cứ, lý do" class="${t.lyDo?'':'thieu'}">${f.xem==='dang'?`<span class="khongin">${chonO('lyDo',{'':'Chưa ghi',...LYDO_N},t.lyDo)}</span><span class="chiin">${esc(LYDO_N[t.lyDo]||'')}</span>`:esc(LYDO_N[t.lyDo]||'–')}</td>
-   <td class="g" data-l="Thời hiệu">${f.xem==='ph'?vn(t._ph.ngay):f.xem==='hh'?`${vn(t.hetHieu)}${t.hhSo?`<small>số ${esc(t.hhSo)}</small>`:''}`:`<button class="lk" data-a="thoihieu">${th?vn(th):'Tính thời hiệu'}</button>${het?'<br><span class="the do">Đã hết</span>':th&&th<=edate(h,6)?'<br><span class="the sap">Còn dưới 6 tháng</span>':''}`}</td>
+   <td class="g" data-l="Thời hiệu">${f.xem==='ph'?vn(t._ph.ngay):f.xem==='hh'?`${vn(t.hetHieu)}${t.hhSo?`<small>số ${esc(t.hhSo)}</small>`:''}`:`<button class="lk" data-a="thoihieu">${th?vn(th):'Tính thời hiệu'}</button>${het?`<br><span class="the dodam">Đã hết ${diffDays(h,th)?diffDays(h,th)+' ngày':'hôm nay'}</span>`:th&&th<=edate(h,6)?`<br><span class="the sap">Còn ${diffDays(th,h)} ngày</span>`:''}`}</td>
    <td class="khongin nutd">${f.xem==='dang'?'<button class="phu nho2" data-a="phuchoi">Phục hồi</button><button class="phu nho2" data-a="hethieu" title="Ra quyết định không khởi tố do hết thời hiệu, không phục hồi">Hết thời hiệu</button>':f.xem==='hh'?'<button class="phu nho2" data-a="boHet">Bỏ ghi nhận</button>':''}</td></tr>`; }).join('')
    ||`<tr><td colspan="7">${rong(f.q?'Không có tin nào khớp.':{dang:'Danh sách đang trống. Tin được ghi kết quả Tạm đình chỉ sẽ tự vào đây; tin tạm đình chỉ từ trước thì bấm Thêm hoặc Dán từ Excel.',ph:'Chưa có tin phục hồi nào gắn với danh sách.',hh:'Chưa có tin nào.'}[f.xem])}</td></tr>`;
 }
@@ -931,7 +950,7 @@ const hienKs=()=>{ const s=$('[name=loai]',H); if(!$('.kKl',H)) return; const L=
 const goiyToi=()=>{ const p=$('#goiyToi',H); if(!p) return; const e=$('form',H).elements, nd=e.nd.value, r=phanLoai(nd), n=e.nhom.value||r.nhom; p.textContent=!gon(nd)?'':r.toi.length?`Nhận ra: ${tenToi(nd)}. Xếp vào: ${n&&n!=='khac'?NHOM[n]:'Tội phạm khác'}.`:`Chưa nhận ra tội danh, xếp vào: ${n&&n!=='khac'?NHOM[n]:'Tội phạm khác'}.`; };
 
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='2.1', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='2.2', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let PHAN=(()=>{ try{ return localStorage.getItem('thulytinbao.phan')==='an'?'an':'tin'; }catch(e){ return 'tin'; } })();
@@ -980,7 +999,7 @@ function buoc(tu,den,chu,nut){
 const hoantac=()=>buoc(UNDO,REDO,'Đã hoàn tác','redo'), lamlai=()=>buoc(REDO,UNDO,'Đã làm lại','undo');
 let hen; function bao(t,undo){ const b=$('#bao'); b.innerHTML=`<span>${esc(t)}</span>${undo?`<button data-a="${undo}">${undo==='redo'?'Làm lại':'Hoàn tác'}</button>`:''}`; b.classList.add('hien'); clearTimeout(hen); hen=setTimeout(()=>b.classList.remove('hien'),undo?8000:4500); }
 
-const V={tab:'con', so:{q:'',ksv:'',loai:'',kq:'',thang:'',giam:true}, con:{q:'',ksv:'',mau:''}, kq:{q:'',ksv:'',kq:'kt'}, td:{q:'',xem:'dang'}, ks:{loai:'',nam:''}};
+const V={tab:'con', so:{q:'',ksv:'',loai:'',kq:'',thang:'',giam:true}, con:{q:'',ksv:'',mau:''}, kq:{q:'',ksv:'',kq:'kt'}, td:{q:'',xem:'dang',th:''}, ks:{loai:'',nam:''}};
 const TABS=[['con','Đang giải quyết'],['so','Sổ thụ lý'],['kq','Kết quả'],['td','Tạm đình chỉ'],['ks','Kiểm sát, kiến nghị'],['tk','Thống kê'],['b1','Biểu 01'],['cd','Dữ liệu và cài đặt']];
 const han=t=>tinhHan(t,D.caidat), con=t=>conLai(t,D.caidat,todayISO()), mauT=t=>mau(t,D.caidat,todayISO());
 const viSao=t=>{ const g=hanGoc(t,D.caidat); return g&&g!==han(t)?`hạn gốc ${vn(g)} là ${tenNghi(g,D.caidat.nghi)}`:''; };
@@ -992,13 +1011,14 @@ function ve(){
   document.body.classList.toggle('phan-an',PHAN==='an'); $$('[data-phan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.phan===PHAN));
   $('h1').textContent=PHAN==='an'?'Sổ thụ lý án hình sự':'Sổ thụ lý tin báo'; document.title=$('h1').textContent;
   if(PHAN==='an'){ $('#donvi').textContent=D.donvi; $('#canhluu').hidden=luuDuoc; return AN.ve(); }
-  const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq,td:dsTdc().length,ks:(D.ks||[]).length};
+  const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq,td:dsTdc().length,ks:(D.ks||[]).length}, hetTH=demTH().het.length;
   $('#donvi').textContent=D.donvi;
   $('#ky').innerHTML=D.ky.map(k=>`<option value="${k.id}" ${k.id===D.kyId?'selected':''}>${esc(k.ten)}</option>`).join('');
-  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${V.tab===k}" data-tab="${k}">${n}${k in dem?` <b>${dem[k]}</b>`:''}${k==='cd'&&canSaoLuu()?' <i class="cham" title="Nên sao lưu"></i>':''}</button>`).join('');
+  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${V.tab===k}" data-tab="${k}">${n}${k in dem?` <b>${dem[k]}</b>`:''}${k==='td'&&hetTH?` <em class="tabdo" title="${hetTH} tin đã hết thời hiệu">${hetTH} hết thời hiệu</em>`:''}${k==='cd'&&canSaoLuu()?' <i class="cham" title="Nên sao lưu"></i>':''}</button>`).join('');
   for(const [id,a,n,p] of [['#undo',UNDO,'Hoàn tác','Ctrl+Z'],['#redo',REDO,'Làm lại','Ctrl+Y']]){ const b=$(id), m=a.at(-1); b.disabled=!m; b.title=m?`${n}: ${m.ten} (${p})`:`Chưa có gì để ${n.toLowerCase()}`; }
   $('#canhluu').hidden=luuDuoc;
   ({con:veCon,so:veSo,kq:veKq,td:veTd,ks:veKs,tk:veTk,b1:veB01,cd:veCd})[V.tab]();
+  if(hetTH&&V.tab!=='td') $('#man').insertAdjacentHTML('afterbegin',baoHetTH(hetTH));
   document.body.dataset.tab=V.tab;
 }
 const chonKSV=(v,all='Tất cả Kiểm sát viên')=>{ const co=thongKeKSV(ds(),D.ksv).filter(k=>k.tong); return `<option value="">${all}</option>`+co.map(k=>`<option ${k.ten===v?'selected':''}>${esc(k.ten)}</option>`).join(''); };
@@ -1233,9 +1253,11 @@ document.addEventListener('click',ev=>{
   if(trongAn(ev.target)) return; const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
   if(d.phan){ if(H.open) return; datPhan(d.phan); ve(); scrollTo(0,0); return; }
   if(d.a==='sangVu'){ datPhan('an'); ve(); AN.moVuTin(d.tin); return; }
+  if(d.a==='xemHetTH'){ V.tab='td'; V.td.xem='dang'; V.td.th='het'; V.td.q=''; ve(); scrollTo(0,0); return; }
   if(d.a) return (A[d.a]||AD[d.a])(b);
   if('quyen' in d&&d.mail) return suaQuyen(m=>{ m.sua=m.sua.filter(x=>x!==d.mail); m.xem=m.xem.filter(x=>x!==d.mail); if(d.quyen) m[d.quyen].push(d.mail); },d.quyen?`Đã đổi quyền của ${d.mail}.`:`Đã bỏ quyền của ${d.mail}. Nên đổi mật khẩu đơn vị.`);
   if(d.tdx){ V.td.xem=d.tdx; return veTd(); }
+  if('th' in d){ V.td.xem='dang'; V.td.th=d.th; return veTd(); }
   if(d.gan){ const id=tin2(b); return doi('Đã gắn tin phục hồi với tin tạm đình chỉ.',()=>{ tinGoc(d.gan).goc=id; }); }
   if(bamB(d,b)) return;
   if(d.tab){ V.tab=d.tab; ve(); scrollTo(0,0); }
