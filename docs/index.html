@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#174a39"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Sổ thụ lý tin báo</title>
+<title>Sổ thụ lý tin báo, án hình sự</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23174a39'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h9' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <style>:root{--ink:#17231e;--mut:#55655e;--line:#d3ddd8;--nen:#edf2ef;--giay:#fff;--bia:#174a39;--bia2:#0f382b;--nhat:#e3eee8;--do:#c4161c;--xanh:#0a76ad;--xanhn:#d9eef9;--den:#131614;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -20,11 +20,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .lui{display:flex;border:1px solid #4c7a69;border-radius:6px;overflow:hidden}.lui button{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--bia2);color:#fff;border:0;padding:8px 13px;min-height:40px;white-space:nowrap}.lui button+button{border-left:1px solid #4c7a69}.lui button:hover:not(:disabled){background:#1f5f4a}.lui button:disabled{color:#7fa294;cursor:default}.lui button:focus-visible{outline-offset:-3px}
 .bia .them{background:#fff;color:var(--bia);border:0;border-radius:6px;padding:9px 18px;font-weight:650}
 .bia .them:hover{background:#e6f1ec}
-#tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-#tabs button{background:none;border:0;color:#d5e5dd;padding:10px 16px;border-radius:8px 8px 0 0;white-space:nowrap}
-#tabs button:hover{background:var(--bia2)}
-#tabs button[aria-selected=true]{background:var(--nen);color:var(--ink);font-weight:650}
-#tabs b{font-weight:600;font-size:13px;margin-left:3px;opacity:.8;font-variant-numeric:tabular-nums}
+:is(#tabs,#anTabs){display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+:is(#tabs,#anTabs) button{background:none;border:0;color:#d5e5dd;padding:10px 16px;border-radius:8px 8px 0 0;white-space:nowrap}
+:is(#tabs,#anTabs) button:hover{background:var(--bia2)}
+:is(#tabs,#anTabs) button[aria-selected=true]{background:var(--nen);color:var(--ink);font-weight:650}
+:is(#tabs,#anTabs) b{font-weight:600;font-size:13px;margin-left:3px;opacity:.8;font-variant-numeric:tabular-nums}
 .cham{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f0b429;vertical-align:middle}
 main.trong{padding-top:22px;padding-bottom:90px}
 #canhluu{background:#fff3cd;border-bottom:1px solid #e5cf80;padding:10px 28px;text-align:center}
@@ -101,10 +101,10 @@ dialog textarea{resize:vertical}dialog footer{display:flex;gap:10px;align-items:
 .chonkq{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.chonkq.doc{grid-template-columns:1fr}.chonkq legend{font-size:14px;color:var(--mut);padding:0 0 6px}
 .chonkq label{display:flex;align-items:center;gap:10px;border:1px solid #b9c7c0;border-radius:8px;padding:11px 14px;cursor:pointer}.chonkq input{width:18px;height:18px;accent-color:var(--bia);flex:none}.chonkq label:has(:checked){border-color:var(--bia);background:var(--nhat);font-weight:600}
 details{background:#fff8e2;border-radius:6px;padding:10px 14px}details ul{margin:6px 0 0;padding-left:18px;max-height:180px;overflow:auto}
-#bao{position:fixed;width:max-content;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;border-radius:8px;padding:10px 18px;display:flex;gap:16px;align-items:center;transition:transform .2s;z-index:9;max-width:calc(100vw - 24px);visibility:hidden}
-#bao.hien{transform:translate(-50%,0);visibility:visible}#bao button{background:none;border:0;color:#9fe0c4;font-weight:650;padding:6px;white-space:nowrap}
+:is(#bao,#anBao){position:fixed;width:max-content;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;border-radius:8px;padding:10px 18px;display:flex;gap:16px;align-items:center;transition:transform .2s;z-index:9;max-width:calc(100vw - 24px);visibility:hidden}
+:is(#bao,#anBao).hien{transform:translate(-50%,0);visibility:visible}:is(#bao,#anBao) button{background:none;border:0;color:#9fe0c4;font-weight:650;padding:6px;white-space:nowrap}
 .indau{display:none}
-@media (prefers-reduced-motion:reduce){#bao{transition:none}}
+@media (prefers-reduced-motion:reduce){:is(#bao,#anBao){transition:none}}
 @media screen and (max-width:1100px){.kqh{width:auto}.so.tyle{margin-left:0}.thanhk{display:none}.ksvt th.khongin{display:none}.ksvt tfoot .khongin{display:none}}
 @media screen and (max-width:860px){
  .trong{padding:0 14px}.bia .ben{margin-left:0;width:100%}.bia .ben{flex-wrap:wrap}.bia .ben>*{flex:1}.bia .ben .lui{flex:1 0 100%}.lui button{flex:1}.bia .ben label select{width:100%;max-width:none}.hai{grid-template-columns:1fr}
@@ -120,7 +120,7 @@ details{background:#fff8e2;border-radius:6px;padding:10px 14px}details ul{margin
 }
 @media print{
  @page{size:A4 landscape;margin:12mm}
- body{background:#fff;font:12pt/1.35 "Times New Roman",serif;color:#000}.bia,.thanh,.phep,.khongin,#bao,.dem,#canhluu{display:none!important}
+ body{background:#fff;font:12pt/1.35 "Times New Roman",serif;color:#000}.bia,.thanh,.phep,.khongin,:is(#bao,#anBao),.dem,#canhluu{display:none!important}
  .trong{max-width:none;padding:0}main.trong{padding:0}.indau{display:block;margin-bottom:10px}.indau h2{text-align:center;font-size:14pt;margin:12px 0 2px;text-transform:uppercase}.indau p:first-child{text-align:center;width:40%;margin:0}.indau p:last-child{text-align:center;font-style:italic;margin:0}
  .bang,.the2{border:0;border-radius:0;padding:0;overflow:visible}.bang th{position:static;background:none!important}.bang th,.bang td{border:1px solid #000!important;padding:4px 5px;font-size:11pt}
  .nho{border:0;width:auto;max-width:40px;appearance:textfield}.nho::-webkit-inner-spin-button{display:none}.tien{display:none}.the{background:none!important;color:#000!important;padding:0}.the.do,.the.den{font-weight:700}.nhan{background:none;border:0;padding:0;font-style:italic;color:#000}.nhan::before{content:"("}.nhan::after{content:")"}
@@ -156,21 +156,76 @@ details{background:#fff8e2;border-radius:6px;padding:10px 14px}details ul{margin
 .toi{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;max-width:230px}.b1tin select{max-width:230px}
 .tdt .g small,.kst td small{display:block;color:var(--mut);white-space:normal}.tdt th:nth-child(4),.tdt th:nth-child(5),.kst th:nth-child(n+4):nth-child(-n+7){text-align:left}.tdt select{border:1px solid #b9c7c0;border-radius:6px;background:#fff;padding:5px 6px;min-height:36px;max-width:230px}.nutd{white-space:nowrap}.nutd .phu+.phu{margin-left:6px}.the.sap{background:#f6d98a;color:#3b2c00;font-size:13px;padding:2px 8px}.tdt .the{font-size:13px;padding:2px 8px;margin-top:3px}.goiyph{background:#fff8e2;border-radius:5px;padding:4px 8px;margin-top:4px;color:var(--ink)!important}
 .thanh select{min-width:0;max-width:100%}.ten0{padding-right:16px;border-right:1px solid var(--line)}.kst .chua{color:#9a6a00}.chiin{display:none}.them1>.ngay,.them1>label:not(.tich){margin-bottom:8px}.goiy#goiyToi{margin-top:-6px}
-@media screen and (min-width:861px) and (max-width:1280px){.nutd .phu{display:block;width:100%}.nutd .phu+.phu{margin:5px 0 0}.tdt select,.b1tin select{max-width:165px}#tabs button{padding:10px 9px}#tabs{gap:2px}}
+@media screen and (min-width:861px) and (max-width:1280px){.nutd .phu{display:block;width:100%}.nutd .phu+.phu{margin:5px 0 0}.tdt select,.b1tin select{max-width:165px}:is(#tabs,#anTabs) button{padding:10px 9px}:is(#tabs,#anTabs){gap:2px}}
 @media print{.chiin{display:inline}.the.sap{font-size:10pt}}
 
 /* ===== Đồng bộ ===== */
 #dongbo{display:flex;align-items:center;gap:7px;font-size:13px}#dongbo[hidden]{display:none}.cham2{width:9px;height:9px;border-radius:50%;background:#f0b429}.cham2.xong{background:#5fd39b}.cham2.mat,.cham2.cam,.cham2.xd{background:#ff8a80}
-.quyen button+button{margin-left:4px}.quyen button:first-of-type:not(:last-of-type){color:var(--bia)}.themksv select{border:1px solid #b9c7c0;border-radius:6px;background:#fff;padding:8px 10px;min-height:40px}.dnn{margin:22px auto 0!important}#man .quyen{grid-template-columns:1fr;max-width:760px}
+.quyen button+button{margin-left:4px}.quyen button:first-of-type:not(:last-of-type){color:var(--bia)}.themksv select{border:1px solid #b9c7c0;border-radius:6px;background:#fff;padding:8px 10px;min-height:40px}.dnn{margin:22px auto 0!important}:is(#man,#anMan) .quyen{grid-template-columns:1fr;max-width:760px}
 body:is([data-quyen=xem],[data-quyen=cam]) :is(.them,.lui,.chiSua,.vl .nho2,[data-a=giaiquyet],[data-a=phuchoi],[data-a=hethieu],[data-a=boHet],[data-a=themTdc],[data-a=danTdc],[data-a=themKs],[data-a=knTu],[data-a=napB01],[data-a=chotB01],[data-a=boChot],[data-a=saoluu],[data-a=khoiphuc],[data-a=chuyenky],[data-a=xoaky],[data-bm],[data-gan],[data-nghi],.ve,[data-form=ksv],[data-form=nghi]){display:none!important}
-body:is([data-quyen=xem],[data-quyen=cam]) #man :is(input:not([type=search]),select:not([data-f])),body:is([data-quyen=xem],[data-quyen=cam]) .x button,body:is([data-quyen=xem],[data-quyen=cam]) [data-a=thoihieu]{pointer-events:none;border-color:transparent;background:none;appearance:none}
+body:is([data-quyen=xem],[data-quyen=cam]) :is(#man,#anMan) :is(input:not([type=search]),select:not([data-f])),body:is([data-quyen=xem],[data-quyen=cam]) .x button,body:is([data-quyen=xem],[data-quyen=cam]) [data-a=thoihieu]{pointer-events:none;border-color:transparent;background:none;appearance:none}
 .nutn.cach{margin-top:14px}
+
+/* ---- sổ thụ lý án hình sự ---- */
+#anHop form.rong2{width:min(860px,94vw)}
+#anHop fieldset{border:1px solid var(--vien,#d5ddd9);border-radius:8px;padding:10px 12px;margin:10px 0}
+#anHop legend{font-weight:600;padding:0 4px}
+.dong.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tichs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}
+.tichs .tich{font-weight:400}
+.xoa1{margin-top:4px;color:#a12a2a}
+.chonbc{display:flex;flex-wrap:wrap;gap:6px 16px}
+.chonkq{display:flex;flex-wrap:wrap;gap:6px}
+.chonkq label{display:flex;align-items:center;gap:6px;border:1px solid #cfd8d3;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:400}
+.chonkq label:has(input:checked){background:#e5efe9;border-color:#174a39}
+.nho3{margin:6px 0 2px;font-size:.92em;color:#4a5a53}
+.tt3 p{margin:4px 0}.tt3 small{display:block;color:#5d6b65}
+.dsbc,.dsk{margin:4px 0 10px;padding-left:20px}.dsbc li,.dsk li{margin:4px 0}
+.dsk small{display:block;color:#56645e}
+.dsbc .nhan{font-style:normal;font-size:.85em;background:#eef2f0;border-radius:4px;padding:1px 6px;margin-left:4px}
+.kqbc{background:#fafcfb}
+table.b1 td.nd{white-space:normal}
+table.b1 tr.ct input{background:#e8f1ec}
+table.b1 input.tay{background:#fff4d6;outline:1px solid #d3a740}
+table.b1 input.nho{width:70px;text-align:center}
+.bang.cuon{overflow:auto;max-height:75vh}
+table.bd{border-collapse:collapse;font-size:12px}
+table.bd th,table.bd td{border:1px solid #b9c4bf;padding:3px 4px;min-width:30px}
+table.bd thead th{background:#eef3f0;position:sticky;top:0;font-weight:600;vertical-align:middle}
+table.bd thead tr.so0 th{font-weight:400;font-size:11px}
+table.bd td.nd{min-width:180px;text-align:left}
+table.bd tfoot td{font-weight:700;background:#f4f7f5}
+.nhac2{color:#4a5a53;font-size:.93em}
+.inbieu{display:none}
+.vl ul{margin:6px 0 0;padding-left:18px}.vl li{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:4px 0}
+@media (max-width:700px){.dong.ba{grid-template-columns:1fr}}
+@media print{.inbieu{display:block;text-align:center}.inbieu .dau1{display:flex;justify-content:space-between;text-align:center}.bang.cuon{max-height:none;overflow:visible}table.bd{font-size:9px}table.bd thead th{position:static}table.b1 input{border:0;background:none!important;outline:0!important}}
+table.ds td.g small{display:block;color:var(--mut);font-size:12px}
+#anHop:has(form.rong2){max-width:min(900px,96vw);width:min(900px,96vw)}
+#anHop form.rong2{width:auto}
+.tt3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---- chuyển giữa hai sổ ---- */
+body.phan-an :is(#tinBen,#tabs,#man){display:none!important}
+body:not(.phan-an) :is(#anBen,#anTabs,#anMan){display:none!important}
+.phan{display:inline-flex;margin-top:8px;border:1px solid #ffffff40;border-radius:8px;overflow:hidden}
+.phan button{background:none;border:0;color:#d5e5dd;padding:6px 14px;font-weight:600}
+.phan button+button{border-left:1px solid #ffffff40}
+.phan button[aria-pressed=true]{background:#fff;color:var(--bia)}
+.vl.cho{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.cho2 li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #e3e9e6}
+.cho2 .nutd{display:flex;gap:6px;flex-shrink:0}
+.nguon{background:#f2f6f4;border-radius:6px;padding:8px 10px;font-size:14px}
+em.nhan{font-style:normal;font-size:12px;background:#e5efe9;color:#174a39;border-radius:4px;padding:0 6px}
+em.nhan.do2{background:#fbe3e3;color:#8a1f1f}
+small.an1{display:block}
+@media print{small.an1{display:none}}
 </style></head><body>
-<header class="bia"><div class="trong tren"><div><h1>Sổ thụ lý tin báo</h1><p id="donvi"></p><p id="dongbo" role="status" hidden></p></div><div class="ben"><div class="lui" role="group" aria-label="Hoàn tác và làm lại"><button id="undo" data-a="undo" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Hoàn tác</span></button><button id="redo" data-a="redo" disabled><span>Làm lại</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><label><span class="an">Kỳ theo dõi</span><select id="ky"></select></label><button class="them" data-a="them">Thụ lý tin báo</button></div></div>
-<nav class="trong" id="tabs" role="tablist" aria-label="Các mục"></nav></header>
+<header class="bia"><div class="trong tren"><div><h1>Sổ thụ lý tin báo</h1><p id="donvi"></p><div class="phan" role="group" aria-label="Chọn sổ"><button data-phan="tin" aria-pressed="true">Tin báo</button><button data-phan="an" aria-pressed="false">Án hình sự</button></div><p id="dongbo" role="status" hidden></p></div><div class="ben" id="tinBen"><div class="lui" role="group" aria-label="Hoàn tác và làm lại"><button id="undo" data-a="undo" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Hoàn tác</span></button><button id="redo" data-a="redo" disabled><span>Làm lại</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><label><span class="an">Kỳ theo dõi</span><select id="ky"></select></label><button class="them" data-a="them">Thụ lý tin báo</button></div><div class="ben" id="anBen"><div class="lui" role="group" aria-label="Hoàn tác và làm lại sổ án"><button id="anUndo" data-a="undo" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Hoàn tác</span></button><button id="anRedo" data-a="redo" disabled><span>Làm lại</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><button class="them" data-a="them">Thụ lý vụ án</button></div></div>
+<nav class="trong" id="tabs" role="tablist" aria-label="Các mục"></nav><nav class="trong" id="anTabs" role="tablist" aria-label="Các mục sổ án"></nav></header>
 <div id="canhluu" hidden>Trình duyệt này không cho lưu dữ liệu. Hãy mở bằng Chrome hoặc Edge ở chế độ thường, nếu không thay đổi sẽ mất khi đóng trang.</div>
-<main class="trong" id="man"></main>
-<dialog id="hop"></dialog><div id="bao" role="status"></div><input type="file" id="tep" hidden>
+<main class="trong" id="man"></main><main class="trong" id="anMan"></main>
+<dialog id="hop"></dialog><dialog id="anHop"></dialog><div id="anBao" role="status"></div><input type="file" id="anTep" hidden><datalist id="dsToi"></datalist><datalist id="dsDieu"></datalist><datalist id="dsKsv"></datalist><datalist id="dsCq"></datalist><div id="bao" role="status"></div><input type="file" id="tep" hidden>
 <script type="application/json" id="seed"></script>
 <script>/* Cấu hình Firebase của đơn vị (không phải khóa bí mật; quyền do quy tắc phía Google kiểm soát). Để null thì tắt đồng bộ. */
 const FB = {apiKey:'AIzaSyAPbJehTXfHZVWwQdW6_YIQHpTwwK4TgKU',authDomain:'thulytinbaokv3.firebaseapp.com',projectId:'thulytinbaokv3',messagingSenderId:'459928981860',appId:'1:459928981860:web:56643557cd293251912a71'};
@@ -855,9 +910,12 @@ const hienKs=()=>{ const s=$('[name=loai]',H); if(!$('.kKl',H)) return; const L=
 const goiyToi=()=>{ const p=$('#goiyToi',H); if(!p) return; const e=$('form',H).elements, nd=e.nd.value, r=phanLoai(nd), n=e.nhom.value||r.nhom; p.textContent=!gon(nd)?'':r.toi.length?`Nhận ra: ${tenToi(nd)}. Xếp vào: ${n&&n!=='khac'?NHOM[n]:'Tội phạm khác'}.`:`Chưa nhận ra tội danh, xếp vào: ${n&&n!=='khac'?NHOM[n]:'Tội phạm khác'}.`; };
 
 /* ===== GIAO DIỆN ===== */
-const KEY='thulytinbao.v1', VER='1.8.1', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
+const KEY='thulytinbao.v1', VER='2.0', WEB=location.protocol.startsWith('http'), KEYLS=KEY+'.lichsu';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PHAN=(()=>{ try{ return localStorage.getItem('thulytinbao.phan')==='an'?'an':'tin'; }catch(e){ return 'tin'; } })();
+const datPhan=p=>{ PHAN=p; try{ localStorage.setItem('thulytinbao.phan',p); }catch(e){} };
+const trongAn=e=>!!e?.closest?.('#anMan,#anTabs,#anBen,#anHop,#anBao');
 const fmtPct=x=>(x*100).toFixed(2).replace('.',',')+'%';
 const MACDINH={thang:2,thangPH:1,canhbao:5,nghi:NGHI};
 
@@ -879,7 +937,7 @@ function nap(){
   chuan(D);
   if(!D.ky.some(k=>k.id===D.kyId)) D.kyId=D.ky.at(-1).id;
 }
-function luu(){ if(chiXem()) return; try{ localStorage.setItem(KEY,JSON.stringify(D)); luuDuoc=true; }catch(e){ luuDuoc=false; } }
+function luu(){ if(chiXem()) return; AN.khop(); try{ localStorage.setItem(KEY,JSON.stringify(D)); luuDuoc=true; }catch(e){ luuDuoc=false; } }
 const ky=()=>D.ky.find(k=>k.id===D.kyId), ds=()=>ky().ds;
 /* Lịch sử hoàn tác / làm lại được lưu kèm, đóng mở lại phần mềm vẫn dùng được */
 function luuLS(){
@@ -890,10 +948,12 @@ function luuLS(){
 function napLS(){ try{ const o=JSON.parse(localStorage.getItem(KEYLS)); UNDO=o?.UNDO||[]; REDO=o?.REDO||[]; }catch(e){ UNDO=[]; REDO=[]; } }
 const tenViec=s=>{ s=String(s||'thay đổi').replace(/^Đã /,'').replace(/, hết hạn.*$/,'').replace(/\.$/,''); return s[0].toLowerCase()+s.slice(1); };
 /* mọi thay đổi đi qua đây: lưu, vẽ lại, cho hoàn tác */
-function doi(viec,fn,ten){ if(chiXem()){ ve(); return bao('Tài khoản này chỉ được xem, không sửa được.'); } const s=JSON.stringify(D); fn(); UNDO.push({s,ten:tenViec(ten||viec)}); REDO=[]; D.sua=(D.sua||0)+1; luuLS(); luu(); henGui(); ve(); if(viec) bao(viec,'undo'); }
+/* sổ án (D.an) có lịch sử hoàn tác riêng, không nằm trong lịch sử của sổ tin báo */
+const chup=()=>JSON.stringify({...D,an:undefined});
+function doi(viec,fn,ten){ if(chiXem()){ ve(); return bao('Tài khoản này chỉ được xem, không sửa được.'); } const s=chup(); AN.vuaTao(); fn(); UNDO.push({s,ten:tenViec(ten||viec)}); REDO=[]; D.sua=(D.sua||0)+1; luuLS(); luu(); henGui(); ve(); const n=AN.vuaTao(); if(viec||n) bao(((viec||'')+(n?` Đã chuyển ${n>1?n+' vụ án':'vụ án'} sang Sổ thụ lý án hình sự (Điều tra).`:'')).trim(),'undo'); }
 function buoc(tu,den,chu,nut){
   if(chiXem()) return; const m=tu.pop(); if(!m) return; const {saoluu,sua}=D;
-  den.push({s:JSON.stringify(D),ten:m.ten}); D=chuan(JSON.parse(m.s)); D.saoluu=saoluu; D.sua=(sua||0)+1;
+  den.push({s:chup(),ten:m.ten}); const an=D.an; D=chuan(JSON.parse(m.s)); if(an) D.an=an; D.saoluu=saoluu; D.sua=(sua||0)+1;
   luuLS(); luu(); henGui(); ve(); bao(`${chu}: ${m.ten}.`,nut);
 }
 const hoantac=()=>buoc(UNDO,REDO,'Đã hoàn tác','redo'), lamlai=()=>buoc(REDO,UNDO,'Đã làm lại','undo');
@@ -908,6 +968,9 @@ const loc=(t,f)=>(!f.q||fold([t.nd,t.ksv,t.soQd,t.ghichu,vn(t.ngay)].join(' ')).
 const canSaoLuu=()=>D.sua>0&&(!D.saoluu||diffDays(todayISO(),D.saoluu.ngay)>=7&&D.saoluu.sua!==D.sua);
 
 function ve(){
+  document.body.classList.toggle('phan-an',PHAN==='an'); $$('[data-phan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.phan===PHAN));
+  $('h1').textContent=PHAN==='an'?'Sổ thụ lý án hình sự':'Sổ thụ lý tin báo'; document.title=$('h1').textContent;
+  if(PHAN==='an'){ $('#donvi').textContent=D.donvi; $('#canhluu').hidden=luuDuoc; return AN.ve(); }
   const tk=thongKe(ds()), dem={con:tk.con,so:tk.tong,kq:tk.gq,td:dsTdc().length,ks:(D.ks||[]).length};
   $('#donvi').textContent=D.donvi;
   $('#ky').innerHTML=D.ky.map(k=>`<option value="${k.id}" ${k.id===D.kyId?'selected':''}>${esc(k.ten)}</option>`).join('');
@@ -1001,7 +1064,7 @@ function thanKq(){
   const f=V.kq, a=ds().filter(t=>t.kq===f.kq&&loc(t,f));
   $('#sl').textContent=a.length;
   $('#than').innerHTML=a.map((t,i)=>{ const ph=t.kq==='tdc'&&ds().some(u=>u.goc===t.id);
-    return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="sua">${esc(t.nd)}</button></td><td class="g" data-l="Tiếp nhận">${vn(t.ngay)}</td><td data-l="Kiểm sát viên">${esc(t.ksv)}</td><td class="g" data-l="Ngày giải quyết">${vn(t.ngayKq)||'–'}</td><td data-l="Số quyết định">${esc(t.soQd)||'–'}</td><td data-l="Ghi chú">${esc(t.ghichu)||'–'}</td><td class="khongin">${t.kq==='tdc'?(ph?'<em class="nhan">Đã phục hồi</em>':t.hetHieu?`<em class="nhan">Hết thời hiệu ${vn(t.hetHieu)}</em>`:'<button class="phu nho2" data-a="phuchoi">Phục hồi</button> <button class="phu nho2" data-a="hethieu" title="Hết thời hiệu, ra quyết định không khởi tố mà không phục hồi">Hết thời hiệu</button>'):''}</td></tr>`; }).join('')
+    return `<tr data-id="${t.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="sua">${esc(t.nd)}</button>${t.kq==='kt'?AN.nhanTin(t.id):''}</td><td class="g" data-l="Tiếp nhận">${vn(t.ngay)}</td><td data-l="Kiểm sát viên">${esc(t.ksv)}</td><td class="g" data-l="Ngày giải quyết">${vn(t.ngayKq)||'–'}</td><td data-l="Số quyết định">${esc(t.soQd)||'–'}</td><td data-l="Ghi chú">${esc(t.ghichu)||'–'}</td><td class="khongin">${t.kq==='tdc'?(ph?'<em class="nhan">Đã phục hồi</em>':t.hetHieu?`<em class="nhan">Hết thời hiệu ${vn(t.hetHieu)}</em>`:'<button class="phu nho2" data-a="phuchoi">Phục hồi</button> <button class="phu nho2" data-a="hethieu" title="Hết thời hiệu, ra quyết định không khởi tố mà không phục hồi">Hết thời hiệu</button>'):''}</td></tr>`; }).join('')
     ||`<tr><td colspan="8">${rong(`Không có tin báo nào ở mục “${KQ[f.kq]}”${f.q||f.ksv?' khớp bộ lọc':''}.`)}</td></tr>`;
 }
 
@@ -1116,7 +1179,7 @@ async function nhapExcel(file){
 }
 async function khoiPhuc(file){
   let o; try{ o=JSON.parse(await file.text()); if(o.app!=='thulytinbao'||!Array.isArray(o.ky)||!o.ky.length||!o.ky.every(k=>Array.isArray(k.ds))) throw 0; }catch(e){ return bao('Tệp này không phải bản sao lưu của phần mềm.'); }
-  delete o.app; hoi('Khôi phục dữ liệu',`Bản sao lưu có ${o.ky.length} kỳ, ${o.ky.reduce((a,k)=>a+k.ds.length,0)} tin báo. Toàn bộ dữ liệu hiện tại sẽ được thay bằng bản này.`,'Khôi phục',()=>doi('Đã khôi phục dữ liệu.',()=>{ D=chuan({...trong(),...o,ver:o.ver||1}); if(!D.ky.some(k=>k.id===D.kyId)) D.kyId=D.ky.at(-1).id; }),true);
+  delete o.app; hoi('Khôi phục dữ liệu',`Bản sao lưu có ${o.ky.length} kỳ, ${o.ky.reduce((a,k)=>a+k.ds.length,0)} tin báo${o.an?`, ${o.an.vu.length} vụ án`:''}. Toàn bộ dữ liệu ${o.an?'':'tin báo '}hiện tại sẽ được thay bằng bản này${o.an?'':' (bản sao lưu cũ, chưa có sổ án: sổ án hiện tại được giữ nguyên)'}.`,'Khôi phục',()=>doi('Đã khôi phục dữ liệu.',()=>{ const an=D.an; D=chuan({...trong(),...o,ver:o.ver||1}); if(!o.an&&an) D.an=an; if(!D.ky.some(k=>k.id===D.kyId)) D.kyId=D.ky.at(-1).id; }),true);
 }
 function chonTep(accept,fn){ const i=$('#tep'); i.accept=accept; i.value=''; i.onchange=()=>i.files[0]&&fn(i.files[0]); i.click(); }
 function chuyenKy(){
@@ -1146,7 +1209,9 @@ const A={
   lich:e=>{ const i=e.nextElementSibling; i.value=parseDate(e.previousElementSibling.value)||todayISO(); try{ i.showPicker(); }catch(_){ i.focus(); } }
 };
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(trongAn(ev.target)) return; const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.phan){ if(H.open) return; datPhan(d.phan); ve(); scrollTo(0,0); return; }
+  if(d.a==='sangVu'){ datPhan('an'); ve(); AN.moVuTin(d.tin); return; }
   if(d.a) return (A[d.a]||AD[d.a])(b);
   if('quyen' in d&&d.mail) return suaQuyen(m=>{ m.sua=m.sua.filter(x=>x!==d.mail); m.xem=m.xem.filter(x=>x!==d.mail); if(d.quyen) m[d.quyen].push(d.mail); },d.quyen?`Đã đổi quyền của ${d.mail}.`:`Đã bỏ quyền của ${d.mail}. Nên đổi mật khẩu đơn vị.`);
   if(d.tdx){ V.td.xem=d.tdx; return veTd(); }
@@ -1160,13 +1225,13 @@ document.addEventListener('click',ev=>{
   else if(d.x){ const t=tin(b); t.kq?formTin(t,false):formKq(t,d.x); }
 });
 const than=()=>({con:thanCon,so:thanSo,kq:thanKq,td:thanTd,ks:veKs})[V.tab]?.();
-document.addEventListener('input',ev=>{ const e=ev.target; if(e.dataset.f==='q'){ V[V.tab].q=e.value; than(); } else if(H.contains(e)){ if(e.type==='date'){ const a=e.parentNode.firstElementChild; a.value=vn(e.value); }
+document.addEventListener('input',ev=>{ const e=ev.target; if(trongAn(e)) return; if(e.dataset.f==='q'){ V[V.tab].q=e.value; than(); } else if(H.contains(e)){ if(e.type==='date'){ const a=e.parentNode.firstElementChild; a.value=vn(e.value); }
   if(e.name==='gocPh'&&e.value){ const f=$('form',H).elements, g=timTdc(e.value); if(!gon(f.nd.value)) f.nd.value=g.nd; if(!f.ksv.value&&[...f.ksv.options].some(o=>o.value===g.ksv)) f.ksv.value=g.ksv; if(!f.cqg.value) f.cqg.value=g.cqg||''; if(!f.nhom.value) f.nhom.value=g.nhom||''; }
   if(e.name==='kq'&&e.tagName==='SELECT') H.dataset.kq=e.value;
   if(e.name==='ds'){ const n=docDan(e.value); $('#demDan',H).textContent=n.length?`Đọc được ${n.length} tin, ${n.filter(t=>t.ngay).length} tin có ngày, ${n.filter(t=>t.lyDo).length} tin có lý do.`:'Chưa có dòng nào.'; }
   tinhThu(); tinhTh(); goiyToi(); hienKs(); } });
 document.addEventListener('change',ev=>{
-  const e=ev.target, d=e.dataset;
+  const e=ev.target, d=e.dataset; if(trongAn(e)) return;
   if(H.contains(e)){ if(e.name==='kq'&&e.type==='radio') H.dataset.kq=e.value; return; }
   if(doiB(e,d)) return;
   if(e.id==='ky'){ D.kyId=e.value; luu(); ve(); }
@@ -1178,7 +1243,7 @@ document.addEventListener('change',ev=>{
   else if(e.id==='tendv'&&gon(e.value)) doi('Đã đổi tên đơn vị.',()=>{ D.donvi=gon(e.value); });
 });
 document.addEventListener('submit',ev=>{
-  ev.preventDefault(); const f=ev.target;
+  if(trongAn(ev.target)) return; ev.preventDefault(); const f=ev.target;
   if(f.dataset.form==='ksv'){ const ten=gon(f.ten.value); if(!ten) return; if(D.ksv.some(k=>fold(k.ten)===fold(ten))) return bao('Kiểm sát viên này đã có trong danh sách.'); return doi(`Đã thêm ${ten}.`,()=>D.ksv.push({ten,nhan:true})); }
   if(f.dataset.form==='quyen') return themNguoi(f);
   if(f.dataset.form==='nghi'){ const tu=parseDate(f.tu.value), den=f.den.value.trim()?parseDate(f.den.value):tu;
@@ -1189,11 +1254,11 @@ document.addEventListener('submit',ev=>{
 H.addEventListener('click',e=>{ if(e.target===H&&!$('textarea',H)) dong(); });
 addEventListener('storage',e=>{ if(e.key===KEY&&e.newValue&&!chiXem()){ D=chuan(JSON.parse(e.newValue)); napLS(); ve(); } });
 /* sang ngày mới thì tính lại số ngày còn lại */
-let ngayVe=todayISO(); const kiemNgay=()=>{ if(todayISO()!==ngayVe&&!H.open){ ngayVe=todayISO(); ve(); } }; setInterval(kiemNgay,60000); document.addEventListener('visibilitychange',kiemNgay);
+let ngayVe=todayISO(); const kiemNgay=()=>{ if(todayISO()!==ngayVe&&!H.open&&!AN.mo()){ ngayVe=todayISO(); ve(); } }; setInterval(kiemNgay,60000); document.addEventListener('visibilitychange',kiemNgay);
 
 document.addEventListener('keydown',e=>{
-  if(!(e.ctrlKey||e.metaKey)||e.altKey||H.open||e.target.matches('input:not([type=checkbox]),textarea')) return;
-  const k=e.key.toLowerCase(); if(k==='z'&&!e.shiftKey){ e.preventDefault(); hoantac(); } else if(k==='y'||(k==='z'&&e.shiftKey)){ e.preventDefault(); lamlai(); }
+  if(!(e.ctrlKey||e.metaKey)||e.altKey||H.open||AN.mo()||e.target.matches('input:not([type=checkbox]),textarea')) return;
+  const k=e.key.toLowerCase(), u=PHAN==='an'?AN.hoantac:hoantac, r=PHAN==='an'?AN.lamlai:lamlai; if(k==='z'&&!e.shiftKey){ e.preventDefault(); u(); } else if(k==='y'||(k==='z'&&e.shiftKey)){ e.preventDefault(); r(); }
 });
 
 
@@ -1270,7 +1335,7 @@ async function nhanDoc(doc,cho){
 }
 function nhanBan(o,v){
   const ky0=D.kyId, moi=DB.v!==0; D=chuan(o); if(D.ky.some(k=>k.id===ky0)) D.kyId=ky0; else if(!D.ky.some(k=>k.id===D.kyId)) D.kyId=D.ky.at(-1).id;
-  UNDO=[]; REDO=[]; DB.v=v; DB.cho=null; if(!chiXem()){ luuLS(); luu(); ghiMeta({v,sua:D.sua,quyen:DB.quyen}); } datTT('xong'); if(!H.open) ve(); else H.addEventListener('close',()=>ve(),{once:true}); if(moi) bao('Đã cập nhật dữ liệu mới từ máy khác.');
+  UNDO=[]; REDO=[]; DB.v=v; DB.cho=null; if(!chiXem()){ luuLS(); luu(); ghiMeta({v,sua:D.sua,quyen:DB.quyen}); } datTT('xong'); if(!H.open&&!AN.mo()) ve(); else (H.open?H:$('#anHop')).addEventListener('close',()=>ve(),{once:true}); if(moi) bao('Đã cập nhật dữ liệu mới từ máy khác.');
 }
 /* gửi thay đổi lên, gom các lần sửa liền nhau */
 function henGui(){ if(!DB.bat||!DB.nguoi||chiXem()||!DB.khoa||DB.tt==='xd') return; datTT('luu'); clearTimeout(DB.hen); DB.hen=setTimeout(guiLen,1200); }
@@ -1323,6 +1388,889 @@ const AD={
 };
 addEventListener('online',()=>{ if(DB.tt==='mat'&&DB.khoa) guiLen(); });
 
-nap(); napLS(); ve(); batDongBo().then(()=>{ veTT(); if(['cd','con'].includes(V.tab)&&!H.open) ve(); });
+const AN=(function(G){ 'use strict';
+const DAY = 86400000;
+
+const pad = n => String(n).padStart(2,'0');
+const iso2ms = s => { const [y,m,d]=s.split('-').map(Number); return Date.UTC(y,m-1,d); };
+const ms2iso = t => { const d=new Date(t); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); };
+const vn = s => s ? s.split('-').reverse().join('/') : '';
+const todayISO = () => { const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const addDays = (s,n) => ms2iso(iso2ms(s)+n*DAY);
+const diffDays = (a,b) => Math.round((iso2ms(a)-iso2ms(b))/DAY);
+const iso2serial = s => iso2ms(s)/DAY+25569;
+const serial2iso = n => ms2iso((Math.floor(n)-25569)*DAY);
+
+/* EDATE của Excel: cộng tháng, nếu tháng đích thiếu ngày thì lấy ngày cuối tháng */
+function edate(s, m){
+  const [y,mo,d]=s.split('-').map(Number);
+  const t=y*12+mo-1+Number(m||0), ny=Math.floor(t/12), nm=t-ny*12;
+  const last=new Date(Date.UTC(ny,nm+1,0)).getUTCDate();
+  return ny+'-'+pad(nm+1)+'-'+pad(Math.min(d,last));
+}
+function parseDate(v){
+  if(v==null) return null;
+  v=String(v).trim(); if(!v) return null;
+  let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/), y,mo,d;
+  if(m){ [,y,mo,d]=m.map(Number); }
+  else if((m=v.match(/^(\d{1,2})[\/\-. ](\d{1,2})(?:[\/\-. ](\d{2}|\d{4}))?$/))){ d=+m[1]; mo=+m[2]; y=m[3]?+m[3]:new Date().getFullYear(); if(y<100) y+=2000; }
+  else if((m=v.match(/^(\d{2})(\d{2})(\d{4})$/))){ d=+m[1]; mo=+m[2]; y=+m[3]; }
+  else return null;
+  const t=new Date(Date.UTC(y,mo-1,d));
+  if(y<1990||y>2100||t.getUTCMonth()!==mo-1||t.getUTCDate()!==d) return null;
+  return ms2iso(t.getTime());
+}
+
+/* Ngày nghỉ: thứ Bảy, Chủ nhật và danh sách nghỉ lễ, Tết (sửa được trong Cài đặt) */
+const NGHI = [
+  {tu:'2026-11-24',den:'2026-11-24',ten:'Ngày Văn hóa Việt Nam'},
+  {tu:'2027-01-01',den:'2027-01-01',ten:'Tết Dương lịch'},
+  {tu:'2027-02-04',den:'2027-02-10',ten:'Tết Nguyên đán'},
+  {tu:'2027-04-16',den:'2027-04-16',ten:'Giỗ Tổ Hùng Vương'},
+  {tu:'2027-04-30',den:'2027-04-30',ten:'Ngày Chiến thắng 30/4'},
+  {tu:'2027-05-01',den:'2027-05-03',ten:'Quốc tế Lao động (nghỉ bù)'},
+  {tu:'2027-07-27',den:'2027-07-27',ten:'Ngày Thương binh, liệt sĩ'},
+  {tu:'2027-09-02',den:'2027-09-03',ten:'Quốc khánh'},
+  {tu:'2027-11-24',den:'2027-11-24',ten:'Ngày Văn hóa Việt Nam'}
+];
+const fold = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/\s+/g,' ').trim();
+const gon = s => String(s??'').replace(/\s+/g,' ').trim().normalize('NFC');
+
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const THU=['Chủ nhật','thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy'];
+const thu = s => new Date(iso2ms(s)).getUTCDay();
+const tenNghi = (s, nghi) => (nghi||[]).find(n=>s>=n.tu&&s<=n.den)?.ten || ([0,6].includes(thu(s))?THU[thu(s)]:'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== ĐỌC / GHI EXCEL (.xlsx) – tự viết, không dùng thư viện, không cần mạng ===== */
+const Zip = (()=>{
+  const T=new Uint32Array(256).map((_,n)=>{ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; return c>>>0; });
+  const crc=b=>{ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=T[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+  async function read(buf){
+    const dv=new DataView(buf), u8=new Uint8Array(buf); let e=-1;
+    for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--) if(dv.getUint32(i,true)===0x06054b50){ e=i; break; }
+    if(e<0) throw Error('Đây không phải tệp Excel .xlsx.');
+    const n=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true); const out={};
+    for(let i=0;i<n;i++){
+      const method=dv.getUint16(p+10,true), cs=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+      const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));
+      out[name]={method,start:off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),cs};
+      p+=46+nl+xl+cl;
+    }
+    return async name=>{
+      const f=out[name]; if(!f) return null;
+      const raw=u8.subarray(f.start,f.start+f.cs);
+      if(f.method===0) return new TextDecoder().decode(raw);
+      return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    };
+  }
+  function write(files){
+    const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+    for(const [name,txt] of Object.entries(files)){
+      const nb=enc.encode(name), d=enc.encode(txt), c=crc(d);
+      const h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,0x21,true);
+      h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);
+      parts.push(h.buffer,nb,d);
+      const z=new DataView(new ArrayBuffer(46));
+      z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);z.setUint16(6,20,true);z.setUint16(8,0x800,true);z.setUint16(14,0x21,true);
+      z.setUint32(16,c,true);z.setUint32(20,d.length,true);z.setUint32(24,d.length,true);z.setUint16(28,nb.length,true);z.setUint32(42,off,true);
+      cen.push(z.buffer,nb); off+=30+nb.length+d.length;
+    }
+    const cs=cen.reduce((a,b)=>a+b.byteLength,0), e=new DataView(new ArrayBuffer(22)), n=Object.keys(files).length;
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+    return new Blob([...parts,...cen,e.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  return {read,write};
+})();
+const colNum = s => [...s].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0);
+const colName = n => { let s=''; while(n){ s=String.fromCharCode(65+(n-1)%26)+s; n=Math.floor((n-1)/26); } return s; };
+
+const TOIDANH = [
+ ['tn',353,'Tham ô tài sản',/tham o\b/],['tn',354,'Nhận hối lộ',/nhan hoi lo/],['tn',355,'Lạm dụng chức vụ, quyền hạn chiếm đoạt tài sản',/lam dung chuc vu/],
+ ['tn',358,'Lợi dụng chức vụ, quyền hạn gây ảnh hưởng để trục lợi',/loi dung chuc vu.{0,20}gay anh huong/],['tn',356,'Lợi dụng chức vụ, quyền hạn trong khi thi hành công vụ',/loi dung chuc vu(?!.{0,20}gay anh huong)/],
+ ['tn',357,'Lạm quyền trong khi thi hành công vụ',/lam quyen/],['tn',359,'Giả mạo trong công tác',/gia mao trong cong tac/],
+ ['cv',360,'Thiếu trách nhiệm gây hậu quả nghiêm trọng',/thieu trach nhiem gay hau qua/],['cv',361,'Làm lộ bí mật công tác',/lo bi mat cong tac|chiem doat.{0,20}bi mat cong tac/],['cv',363,'Đào nhiệm',/\bdao nhiem/],
+ ['cv',364,'Đưa hối lộ',/dua (va nhan )?hoi lo/],['cv',365,'Môi giới hối lộ',/moi gioi hoi lo/],['cv',366,'Lợi dụng ảnh hưởng đối với người có chức vụ để trục lợi',/loi dung anh huong/],
+ ['kt',188,'Buôn lậu',/buon lau/],['kt',189,'Vận chuyển trái phép hàng hóa, tiền tệ qua biên giới',/van chuyen trai phep (hang hoa|tien te)/],
+ ['kt',190,'Sản xuất, buôn bán hàng cấm',/(san xuat|buon ban|mua ban)[^.]{0,25}hang cam/],['kt',191,'Tàng trữ, vận chuyển hàng cấm',/(tang tru|van chuyen)[^.]{0,25}hang cam/],
+ ['kt',193,'Sản xuất, buôn bán hàng giả là lương thực, thực phẩm',/hang gia la (luong thuc|thuc pham|phu gia)/],['kt',194,'Sản xuất, buôn bán hàng giả là thuốc',/hang gia la thuoc|thuoc (chua benh )?gia\b/],['kt',192,'Sản xuất, buôn bán hàng giả',/hang gia(?! la (luong|thuc|phu|thuoc))/],
+ ['kt',196,'Đầu cơ',/\bdau co\b/],['kt',197,'Quảng cáo gian dối',/quang cao gian doi/],['kt',198,'Lừa dối khách hàng',/lua doi khach hang/],['kt',199,'Vi phạm quy định về cung ứng điện',/cung ung dien/],
+ ['kt',200,'Trốn thuế',/tron thue/],['kt',201,'Cho vay lãi nặng trong giao dịch dân sự',/lai nang/],['kt',202,'Làm, buôn bán tem giả, vé giả',/tem gia|buon ban ve gia/],['kt',203,'In, phát hành, mua bán trái phép hóa đơn, chứng từ',/(phat hanh|mua ban|in trai phep)[^.]{0,25}(hoa don|chung tu thu nop)/],
+ ['kt',205,'Lập quỹ trái phép',/lap quy trai phep/],['kt',206,'Vi phạm quy định trong hoạt động ngân hàng',/hoat dong ngan hang/],['kt',207,'Làm, tàng trữ, vận chuyển, lưu hành tiền giả',/tien gia\b/],['kt',210,'Vi phạm trong lĩnh vực chứng khoán',/chung khoan/],
+ ['kt',213,'Gian lận trong kinh doanh bảo hiểm',/gian lan trong kinh doanh bao hiem/],['kt',214,'Gian lận bảo hiểm xã hội, bảo hiểm y tế',/gian lan bao hiem/],['kt',216,'Trốn đóng bảo hiểm',/tron dong bao hiem/],['kt',217,'Vi phạm quy định về cạnh tranh',/quy dinh ve canh tranh/],['kt',217,'Vi phạm quy định về kinh doanh đa cấp',/\bda cap\b/],
+ ['kt',218,'Vi phạm quy định về đấu giá tài sản',/dau gia tai san/],['kt',219,'Vi phạm quy định về quản lý, sử dụng tài sản nhà nước',/su dung tai san nha nuoc/],['kt',220,'Vi phạm quy định về quản lý, sử dụng vốn đầu tư công',/von dau tu cong/],['kt',221,'Vi phạm quy định về kế toán',/quy dinh.{0,30}ke toan/],['kt',222,'Vi phạm quy định về đấu thầu',/dau thau/],['kt',224,'Vi phạm quy định về đầu tư công trình xây dựng',/dau tu cong trinh xay dung/],
+ ['kt',225,'Xâm phạm quyền tác giả, quyền liên quan',/quyen tac gia/],['kt',226,'Xâm phạm quyền sở hữu công nghiệp',/so huu cong nghiep/],['kt',227,'Vi phạm quy định về nghiên cứu, thăm dò, khai thác tài nguyên',/khai thac[^.]{0,20}(tai nguyen|khoang san|\bcat\b|dat trai phep)/],
+ ['kt',228,'Vi phạm quy định về sử dụng, quản lý đất đai',/quy dinh[^.]{0,25}dat dai/],['kt',230,'Vi phạm quy định về bồi thường khi Nhà nước thu hồi đất',/boi thuong[^.]{0,40}thu hoi dat/],['kt',232,'Vi phạm quy định về khai thác, bảo vệ rừng và lâm sản',/khai thac[^.]{0,20}(rung|lam san|\bgo\b)|lam san trai phep/],['kt',233,'Vi phạm quy định về quản lý rừng',/quy dinh ve quan ly rung/],['kt',234,'Vi phạm quy định về quản lý, bảo vệ động vật hoang dã',/dong vat hoang da(?!.*nguy cap)/],
+ ['',123,'Giết người',/giet nguoi/],['',128,'Vô ý làm chết người',/vo y lam chet/],['',134,'Cố ý gây thương tích',/gay thuong tich/],['',141,'Hiếp dâm',/hiep dam/],['',143,'Cưỡng dâm',/cuong dam/],['',145,'Giao cấu với người từ đủ 13 đến dưới 16 tuổi',/giao cau|quan he tinh duc khac/],['',146,'Dâm ô đối với người dưới 16 tuổi',/\bdam o\b/],['',155,'Làm nhục người khác',/lam nhuc/],['',156,'Vu khống',/vu khong/],['',157,'Bắt, giữ người trái pháp luật',/(bat|giu|giam)[^.]{0,12} nguoi trai (phap luat|phep)/],
+ ['',168,'Cướp tài sản',/cuop tai san/],['',170,'Cưỡng đoạt tài sản',/cuong doat/],['',171,'Cướp giật tài sản',/cuop giat/],['',172,'Công nhiên chiếm đoạt tài sản',/cong nhien/],['',173,'Trộm cắp tài sản',/trom cap/],['',174,'Lừa đảo chiếm đoạt tài sản',/lua dao/],['',175,'Lạm dụng tín nhiệm chiếm đoạt tài sản',/lam dung tin nhiem/],['',176,'Chiếm giữ trái phép tài sản',/chiem giu trai phep/],['',178,'Hủy hoại hoặc cố ý làm hư hỏng tài sản',/huy hoai tai san|lam hu hong/],
+ ['',243,'Hủy hoại rừng',/huy hoai rung|pha rung/],['',244,'Vi phạm quy định về bảo vệ động vật nguy cấp, quý, hiếm',/nguy cap/],['',235,'Gây ô nhiễm môi trường',/o nhiem moi truong/],
+ ['',248,'Sản xuất trái phép chất ma túy',/san xuat trai phep chat ma tuy/],['',249,'Tàng trữ trái phép chất ma túy',/tang tru[^.]{0,25}ma tuy/],['',250,'Vận chuyển trái phép chất ma túy',/van chuyen[^.]{0,25}ma tuy/],['',251,'Mua bán trái phép chất ma túy',/mua ban[^.]{0,60}ma tuy/],['',255,'Tổ chức sử dụng trái phép chất ma túy',/to chuc su dung/],['',256,'Chứa chấp việc sử dụng trái phép chất ma túy',/chua chap[^.]{0,20}ma tuy/],
+ ['',260,'Vi phạm quy định về tham gia giao thông đường bộ',/giao thong(?! duong (thuy|sat))/],['',272,'Vi phạm quy định về tham gia giao thông đường thủy',/giao thong duong thuy/],['',267,'Vi phạm quy định về giao thông đường sắt',/giao thong duong sat/],['',290,'Sử dụng mạng máy tính, phương tiện điện tử chiếm đoạt tài sản',/(mang may tinh|phuong tien dien tu)[^.]{0,40}chiem doat/],['',295,'Vi phạm quy định về an toàn lao động',/an toan lao dong|tai nan lao dong/],
+ ['',304,'Tàng trữ, sử dụng trái phép vũ khí quân dụng',/vu khi quan dung/],['',305,'Tàng trữ, sử dụng trái phép vật liệu nổ',/vat lieu no/],['',313,'Vi phạm quy định về phòng cháy, chữa cháy',/quy dinh ve phong chay/],['',318,'Gây rối trật tự công cộng',/gay roi/],['',321,'Đánh bạc',/danh bac/],['',322,'Tổ chức đánh bạc, gá bạc',/ga bac/],['',323,'Chứa chấp, tiêu thụ tài sản do người khác phạm tội mà có',/tieu thu tai san/],['',324,'Rửa tiền',/rua tien/],['',327,'Chứa mại dâm, môi giới mại dâm',/mai dam/],
+ ['',330,'Chống người thi hành công vụ',/chong nguoi thi hanh cong vu/],['',341,'Làm giả, sử dụng con dấu, tài liệu giả của cơ quan, tổ chức',/(tai lieu|giay to|con dau)[^.]{0,12} gia\b|lam gia[^.]{0,20}(tai lieu|giay to|con dau|bang cap)/],['',348,'Tổ chức, môi giới xuất cảnh, nhập cảnh trái phép',/(xuat canh|nhap canh|o lai viet nam) trai phep/]
+];
+
+/* ===== MẪU BIỂU 04, 10, 13, 13.2, 14 (QĐ 358): cây tiêu đề, mỗi lá là một cột số liệu =====
+   [tên, mã cột] hoặc [tên, [con…]] */
+const BP=[['Khiển trách','kt'],['Xin lỗi bị hại','xl'],['Bồi thường thiệt hại','bt'],['Giáo dục tại xã, phường','gdx'],['Quản thúc tại gia đình','qt'],['Hạn chế khung giờ đi lại','gio'],['Cấm tiếp xúc với người có nguy cơ dẫn đến người chưa thành niên phạm tội mới','tx'],['Cấm đến địa điểm có nguy cơ dẫn đến người chưa thành niên phạm tội mới','dd'],['Tham gia chương trình học tập, dạy nghề','hoc'],['Tham gia điều trị hoặc tư vấn tâm lý','tv'],['Thực hiện công việc phục vụ cộng đồng','cd'],['Giáo dục tại trường giáo dưỡng','tgd']];
+const _vb=(p,bc='Bị can')=>[['Vụ án',p+'v'],[bc,p+'b'],['Tr.đó: Pháp nhân',p+'p']], _v2=(p,bc='Bị can')=>_vb(p,bc).slice(0,2);
+const _tuoi=p=>['Độ tuổi',[['Từ 14 tuổi đến dưới 16 tuổi',p+'1'],['Từ 16 tuổi đến dưới 18 tuổi',p+'2'],['Từ 18 tuổi đến 30 tuổi',p+'3'],['Trên 30 tuổi đến 70 tuổi',p+'4'],['Trên 70 tuổi',p+'5']]];
+const _dacdiem=p=>[['Giới tính nữ',p+'nu'],['Là dân tộc thiểu số',p+'dt'],['Khi phạm tội là đảng viên',p+'dv'],['Tr/đó: Số bị can là đảng viên đang giữ chức danh quản lý',p+'ql'],['Số bị can là người nước ngoài, người không quốc tịch',p+'nn']];
+const MAU={
+ '04':{ten:'THỐNG KÊ KẾT QUẢ XÉT XỬ SƠ THẨM HÌNH SỰ ĐỐI VỚI CÁC BỊ CÁO',cot:[['Tổng số bị cáo đã xét xử','tong'],['Tr/đó: Số bị cáo là pháp nhân','pn'],
+  ['Quyết định khác (Chung cho cá nhân và pháp nhân)',[['Tòa án tuyên không phạm tội','KPT'],['Miễn trách nhiệm hình sự','MTNHS'],['Miễn hình phạt','MHP'],['Đưa vào trường giáo dưỡng','TGD']]],
+  ['Bị cáo là cá nhân',[['Hình phạt chính',[['Cảnh cáo','CC'],['Phạt tiền','PT'],['Cải tạo không giam giữ','CTKGG'],['Trục xuất','TX'],['Phạt tù cho hưởng án treo','TREO'],['3 năm tù trở xuống','T3'],['Trên 3 năm đến 7 năm tù','T7'],['Trên 7 năm đến 15 năm tù','T15'],['Trên 15 năm tù','T15P'],['Tù chung thân','CT'],['Tử hình','TH']]],
+   ['Hình phạt bổ sung',[['Cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định','+CAM'],['Cấm cư trú','+CUTRU'],['Quản chế','+QC'],['Tước một số quyền công dân','+TUOC'],['Tịch thu tài sản','+TT'],['Phạt tiền','+PT'],['Trục xuất','+TX']]]]],
+  ['Bị cáo là pháp nhân',[['Hình phạt chính',[['Phạt tiền','PNPT'],['Đình chỉ hoạt động có thời hạn','PNDC'],['Đình chỉ hoạt động vĩnh viễn','PNDV']]],['Hình phạt bổ sung',[['Cấm kinh doanh, cấm hoạt động trong một số lĩnh vực nhất định','+PNCAM'],['Cấm huy động vốn','+PNHDV'],['Phạt tiền','+PNPT']]]]]]},
+ '10':{ten:'THỐNG KÊ KẾT QUẢ ĐIỀU TRA, TRUY TỐ, XÉT XỬ SƠ THẨM CÁC VỤ ÁN HÌNH SỰ',cot:[
+  ['Giai đoạn điều tra',[['Tổng thụ lý',_vb('Dts')],['Khởi tố mới',_vb('Dm')],['Phân tích số bị can là cá nhân mới khởi tố',[_tuoi('Dt'),['Trình độ',[['Không biết chữ','Dh0'],['Tiểu học','Dh1'],['Trung học cơ sở','Dh2'],['Trung học phổ thông','Dh3'],['Đại học và trên Đại học','Dh4']]],..._dacdiem('D_'),['Tái phạm, tái phạm nguy hiểm','Dtp']]],['Đề nghị truy tố',_vb('Dk')],['Đình chỉ',_vb('Dd')],['Tạm đình chỉ',_v2('Dc')]]],
+  ['Giai đoạn truy tố',[['Tổng thụ lý',_vb('Tts')],['Truy tố',_vb('Tt')],['Phân loại tội phạm',[['Ít nghiêm trọng','Tl1'],['Nghiêm trọng','Tl2'],['Rất nghiêm trọng','Tl3'],['Đặc biệt nghiêm trọng','Tl4']]],['Phân tích số bị can là cá nhân đã truy tố',[_tuoi('Tu'),..._dacdiem('T_')]],['Đình chỉ',_vb('Td')],['Tạm đình chỉ',_v2('Tc')],['VKS trả hồ sơ để ĐTBS (CQĐT chấp nhận)',_v2('Tr')]]],
+  ['Giai đoạn xét xử sơ thẩm',[['Tổng thụ lý',_vb('Xts','Bị cáo')],['Xét xử',_vb('Xx','Bị cáo')],['Đình chỉ',_vb('Xd','Bị cáo')],['Tạm đình chỉ',_v2('Xc','Bị cáo')],['Tòa án trả hồ sơ để ĐTBS (VKS chấp nhận)',_v2('Xr')]]]]},
+ '13':{ten:'THỐNG KÊ NGƯỜI DƯỚI 18 TUỔI PHẠM TỘI',cot:[
+  ['Giai đoạn điều tra',[['Tổng số bị can đã khởi tố','Dts'],['Tr.đó: Bị can bị tạm giam','Dtg'],['Số bị can mới khởi tố','Dm'],['Phân tích số bị can mới khởi tố',[['Độ tuổi từ đủ 14 tuổi đến dưới 16 tuổi','D14'],['Giới tính Nữ','Dnu'],['Người nước ngoài, người không quốc tịch','Dnn'],['Người dân tộc thiểu số','Ddt'],['Đi lang thang','Dlt'],['Bố mẹ đã ly hôn','Dlh'],['Mồ côi bố, mẹ hoặc cả bố và mẹ','Dmc'],['Người khuyết tật, tàn tật','Dkt'],['Nghiện ma túy','Dng'],['Đồng phạm với người đã đủ 18 tuổi trở lên','Ddp'],['Tr.đó: Phạm tội do người từ đủ 18 tuổi trở lên xúi giục','Dxg'],['Không biết chữ','Dh0'],['Tiểu học','Dh1'],['Trung học cơ sở','Dh2'],['Trung học phổ thông','Dh3']]],['Số bị can CQĐT đề nghị truy tố','Dk'],['Số bị can CQĐT đình chỉ','Dd'],['Trong đó:',[['Đình chỉ Miễn TNHS','Ddm'],['Đình chỉ do không phạm tội','Ddk'],['Đình chỉ sau đó chuyển xử lý hành chính','Ddh']]]]],
+  ['Giai đoạn truy tố',[['Tổng số bị can VKS đã thụ lý','Tts'],['Tr.đó: Số Bị can bị tạm giam','Ttg'],['Số bị can VKS đã truy tố','Tt'],['Phân tích số bị can đã truy tố',[['Độ tuổi từ đủ 14 tuổi đến dưới 16 tuổi','T14'],['Giới tính nữ','Tnu'],['Người nước ngoài, người không quốc tịch','Tnn'],['Người dân tộc thiểu số','Tdt'],['Không biết chữ','Th0'],['Tiểu học','Th1'],['Trung học cơ sở','Th2'],['Trung học phổ thông','Th3']]],['Số bị can VKS đình chỉ','Td'],['Trong đó:',[['Miễn TNHS','Tdm'],['Đình chỉ do không phạm tội','Tdk'],['Đình chỉ sau đó chuyển xử lý hành chính','Tdh']]],['Viện kiểm sát áp dụng biện pháp bắt buộc chữa bệnh','Tcb']]],
+  ['Giai đoạn xét xử',[['Tổng số bị can, bị cáo Tòa án đã thụ lý','Xts'],['Tr.đó: Bị can, bị cáo bị tạm giam','Xtg'],['Số bị cáo Tòa án đã xét xử','Xx'],['Phân tích số bị cáo đã xét xử',[['Bị cáo từ đủ 16 tuổi đến dưới 18 tuổi','X16'],['Phạm tội lần đầu','Xld'],['Tái phạm','Xtp'],['Tái phạm nguy hiểm','Xtn']]],['Kết quả xét xử sơ thẩm',[['Tòa án tuyên không phạm tội','XKPT'],['Miễn hình phạt','XMHP'],['Cảnh cáo','XCC'],['Phạt tiền','XPT'],['Cải tạo không giam giữ','XCTKGG'],['Phạt tù cho hưởng án treo','XTREO'],['3 năm tù trở xuống','XT3'],['Trên 3 năm tù đến dưới 7 năm tù','XT7'],['Từ đủ 7 năm tù đến dưới 9 năm','XT9']]],['Tòa án đình chỉ xét xử','Xd'],['Trong đó',[['Miễn TNHS','Xdm'],['Tòa án ra quyết định đình chỉ do VKS rút quyết định truy tố vì có căn cứ được miễn TNHS','Xdr']]],['Tòa án áp dụng biện pháp giáo dục tại xã, phường, thị trấn','Xgdx'],['Tòa án áp dụng biện pháp tư pháp giáo dục tại trường giáo dưỡng','XTGD'],['Tòa án áp dụng biện pháp bắt buộc chữa bệnh','Xcb']]]]},
+ '13.2':{ten:'THỐNG KÊ ÁP DỤNG XỬ LÝ CHUYỂN HƯỚNG ĐỐI VỚI NGƯỜI CHƯA THÀNH NIÊN PHẠM TỘI (Phần 2)',cot:[['Tổng số bị can, bị cáo áp dụng xử lý chuyển hướng trong kỳ (C3=C4+C17+C30)','tong'],...[['Giai đoạn điều tra','Số bị can','D'],['Giai đoạn truy tố','Số bị can','T'],['Giai đoạn xét xử sơ thẩm','Số bị cáo','X']].map(([g,n,p])=>[g,[[n+' áp dụng xử lý chuyển hướng trong kỳ',p+'n'],['Phân tích việc áp dụng xử lý chuyển hướng đối với người chưa thành niên',BP.map(([t,m])=>[t,p+m])]]])]},
+ '14':{ten:'THỐNG KÊ NGƯỜI DƯỚI 18 TUỔI LÀ BỊ HẠI TRONG CÁC VỤ ÁN HÌNH SỰ',cot:[['Số bị hại dưới 18 tuổi','tong'],['Giới tính',[['Nam','nam'],['Nữ','nu']]],['Độ tuổi',[['Dưới 6 tuổi','t1'],['Từ đủ 6 tuổi đến dưới 10 tuổi','t2'],['Từ đủ 10 tuổi đến dưới 13 tuổi','t3'],['Từ đủ 13 tuổi đến dưới 16 tuổi','t4'],['Từ đủ 16 tuổi đến dưới 18 tuổi','t5']]],['Dân tộc',[['Kinh','kinh'],['Thiểu số','dtts']]],['Tình trạng',[['Bị hại là người khuyết tật','kt'],['Bị hại là người sống lang thang','lt']]],['Quan hệ giữa bị hại với bị can',[['Người thân thích','q1'],['Người lệ thuộc','q2'],['Người quen biết','q3'],['Người quen biết qua mạng','q4'],['Người không quen biết','q5']]],['Hậu quả',[['Làm bị hại chết','h1'],['Làm bị hại tự sát','h2'],['Làm bị hại có thai','h3']]]]}
+};
+/* trải cây tiêu đề thành các ô [hàng, cột, số hàng gộp, số cột gộp, tên] và danh sách mã cột */
+function traiMau(m){
+  const la=c=>Array.isArray(c[1])?c[1].reduce((a,x)=>a+la(x),0):1, sau=c=>Array.isArray(c[1])?1+Math.max(...c[1].map(sau)):1;
+  const H=Math.max(...m.cot.map(sau)), o=[[0,0,H,1,'Điều luật'],[0,1,H,1,'Tội danh']], ma=[]; let c=2;
+  const di=(x,h)=>{ if(Array.isArray(x[1])){ o.push([h,c,1,la(x),x[0]]); x[1].forEach(y=>di(y,h+1)); } else { o.push([h,c,H-h,1,x[0]]); ma.push(x[1]); c++; } };
+  m.cot.forEach(x=>di(x,0)); return {H,o,ma};
+}
+
+/* ===== NGHIỆP VỤ ÁN HÌNH SỰ =====
+   Mỗi vụ án là một chuỗi sự kiện theo ngày. Trạng thái hiện tại và mọi số liệu thống kê đều tính lại từ chuỗi này. */
+const GD={DT:'Điều tra',TT:'Truy tố',XX:'Xét xử'}, LTP={1:'Ít nghiêm trọng',2:'Nghiêm trọng',3:'Rất nghiêm trọng',4:'Đặc biệt nghiêm trọng'};
+/* cách vụ án vào sổ: [tên, giai đoạn được chọn, nhóm thống kê] */
+const VAO={M:['Mới khởi tố',['DT']],CD:['Nơi khác chuyển đến',['DT','TT']],DTL:['Hủy án để điều tra lại',['DT']],TC:['Viện kiểm sát cấp trên phân công xét xử',['XX']],HX:['Hủy án để xét xử lại',['XX']],TON:['Đang có từ trước khi dùng phần mềm',['DT','TT','XX']]};
+/* căn cứ đình chỉ: mã → [tên, dòng B02 điều tra vụ/bị can, dòng B02 truy tố vụ/bị can, dòng B03 vụ/bị cáo] */
+const DCC={
+ '155K2':['Bị hại rút yêu cầu (khoản 2 Điều 155 BLTTHS)',102,119,302,312,53,62],
+ '157K12':['Không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm (khoản 1, 2 Điều 157)',103,120,303,313,0,0],
+ '157K3':['Chưa đến tuổi chịu trách nhiệm hình sự (khoản 3 Điều 157)',104,121,304,314,54,63],
+ '157K4':['Đã có bản án hoặc quyết định đình chỉ có hiệu lực (khoản 4 Điều 157)',0,0,0,322,55,64],
+ '157K5':['Hết thời hiệu truy cứu trách nhiệm hình sự (khoản 5 Điều 157)',105,122,0,315,56,65],
+ '157K6':['Tội phạm đã được đại xá (khoản 6 Điều 157)',0,0,0,322,57,66],
+ '157K7':['Bị can chết (khoản 7 Điều 157)',106,123,0,316,58,67],
+ 'TT':['Bị can mắc bệnh tâm thần',107,125,0,317,0,0],
+ '230B':['Hết thời hạn điều tra, không chứng minh được (điểm b khoản 1 Điều 230)',108,124,0,322,0,0],
+ '91K2':['Người dưới 18 tuổi, xử lý chuyển hướng (khoản 2 Điều 91 BLHS)',109,126,0,318,0,0],
+ '29K1':['Miễn trách nhiệm hình sự (khoản 1 Điều 29 BLHS)',110,127,305,319,0,0],
+ '29K2':['Miễn trách nhiệm hình sự (khoản 2 Điều 29 BLHS)',112,129,306,320,0,0],
+ '29K3':['Miễn trách nhiệm hình sự (khoản 3 Điều 29 BLHS)',114,131,307,321,0,0],
+ 'NQ':['Theo nghị quyết của Quốc hội (NQ 29, 37, 54/2026/QH16)',0,0,0,322,0,0],
+ 'RUT':['Viện kiểm sát rút toàn bộ quyết định truy tố',0,0,0,322,59,68],
+ 'KHAC':['Lý do khác',0,0,0,322,59,68]};
+const DC_GD={DT:['155K2','157K12','157K3','157K5','157K7','TT','230B','91K2','29K1','29K2','29K3','NQ','KHAC'],TT:['155K2','157K12','157K3','157K4','157K5','157K6','157K7','TT','91K2','29K1','29K2','29K3','NQ','KHAC'],XX:['155K2','157K3','157K4','157K5','157K6','157K7','91K2','RUT','KHAC']};
+const MIEN=['91K2','29K1','29K2','29K3','NQ'];
+/* lý do tạm đình chỉ: [tên, DT vụ/bc, TT vụ/bc, XX vụ/bc] */
+const TDL={
+ 'CXD':['Chưa xác định được bị can',135,0,0,0,0,0],
+ 'A':['Không biết rõ bị can đang ở đâu, đã hết thời hạn',136,142,327,333,71,77],
+ 'B':['Bị can bị tâm thần hoặc bệnh hiểm nghèo, có kết luận giám định',137,143,328,334,72,78],
+ 'C':['Chờ kết quả giám định, định giá, tương trợ tư pháp',138,144,329,335,73,79],
+ 'BKK':['Bất khả kháng do thiên tai, dịch bệnh',139,145,330,336,75,81],
+ 'VB':['Chờ kết quả xử lý văn bản pháp luật Tòa án kiến nghị',140,146,331,337,74,80],
+ 'KHAC':['Lý do khác',140,146,331,337,75,81]};
+const TDL_GD={DT:['CXD','A','B','C','BKK','KHAC'],TT:['A','B','C','BKK','KHAC'],XX:['A','B','C','VB','KHAC']};
+/* lý do trả hồ sơ: [tên, B02 VKS trả, B02 CQĐT chấp nhận, B03 Tòa trả, B03 VKS chấp nhận] */
+const TRL={CC:['Thiếu chứng cứ',354,362,89,99],TK:['Có căn cứ bị can phạm tội khác',355,363,90,100],DP:['Có đồng phạm hoặc người phạm tội khác chưa khởi tố',356,364,91,101],TTG:['Vi phạm nghiêm trọng thủ tục tố tụng',357,365,92,102],NH:['Phạm tội khác nặng hơn tội danh đã truy tố (khoản 3 Điều 298)',358,366,93,103],KHAC:['Tình tiết mới hoặc lý do khác',358,366,94,104]};
+const HP={TGD:'Đưa vào trường giáo dưỡng',CC:'Cảnh cáo',PT:'Phạt tiền',CTKGG:'Cải tạo không giam giữ',TX:'Trục xuất',TREO:'Phạt tù cho hưởng án treo',TU:'Phạt tù',CT:'Tù chung thân',TH:'Tử hình',MHP:'Miễn hình phạt',MTNHS:'Miễn trách nhiệm hình sự',KPT:'Tuyên không phạm tội',PNPT:'Pháp nhân: phạt tiền',PNDC:'Pháp nhân: đình chỉ hoạt động có thời hạn',PNDV:'Pháp nhân: đình chỉ hoạt động vĩnh viễn'};
+const HPBS={'+CAM':'Cấm đảm nhiệm chức vụ, hành nghề','+CUTRU':'Cấm cư trú','+QC':'Quản chế','+TUOC':'Tước một số quyền công dân','+TT':'Tịch thu tài sản','+PT':'Phạt tiền','+TX':'Trục xuất','+PNCAM':'Pháp nhân: cấm kinh doanh, hoạt động','+PNHDV':'Pháp nhân: cấm huy động vốn','+PNPT':'Pháp nhân: phạt tiền'};
+/* sự kiện được phép theo giai đoạn khi vụ án đang giải quyết */
+const SK={
+ KTBC:'Khởi tố bổ sung bị can',GH:'Gia hạn',KTDT:'Kết thúc điều tra, đề nghị truy tố',TT:'Truy tố, chuyển Tòa án',XX:'Xét xử sơ thẩm',TRA:'Trả hồ sơ để điều tra bổ sung',DC:'Đình chỉ',TDC:'Tạm đình chỉ',PH:'Phục hồi',DCT:'Đình chỉ khi đang tạm đình chỉ',TACH:'Tách vụ án',NHAP:'Nhập vào vụ án khác',CDI:'Chuyển đi nơi khác',NHAN:'Nhận nhập vụ án khác',DI:'Tách bị can sang vụ án mới',HOAN:'Hoãn phiên tòa',NGUNG:'Tạm ngừng phiên tòa',KHAC:'Xử lý khác'};
+const SK_GD={DT:['KTDT','GH','KTBC','DC','TDC','TACH','NHAP','CDI'],TT:['TT','GH','TRA','DC','TDC','TACH','NHAP','CDI'],XX:['XX','GH','TRA','HOAN','NGUNG','DC','TDC','CDI']};
+const tenSk=(s,g)=>s==='TRA'?(g==='XX'?'Tòa án trả hồ sơ để điều tra bổ sung':'Viện kiểm sát trả hồ sơ để điều tra bổ sung'):s==='GH'?{DT:'Gia hạn điều tra',TT:'Gia hạn thời hạn truy tố',XX:'Gia hạn chuẩn bị xét xử'}[g]:s==='KTBC'&&g!=='DT'?'Khởi tố bổ sung bị can':VAO[s]?.[0]||SK[s]||s;
+
+/* Chạy lại chuỗi sự kiện tới hết ngày `den`.
+   r.v: vị trí vụ án {st, tt}; r.b[id]: vị trí từng bị can; tt: dang | tdc | xong | di
+   r.dong: các dòng thống kê {ngay, st, nhom, vu (0/1), bc:[id], sk} */
+function chayVu(V,den){
+  const r={v:null,b:{},dong:[],vaoGd:{},gh:[],traTT:0,traXX:0,daKT:false,daTT:false,nguonTra:''};
+  const them=(s,st,nhom,vu,bc,x={})=>r.dong.push({ngay:s.ngay,st,nhom,vu,bc,sk:s,V,...x});
+  const dang=st=>V.bc.filter(b=>r.b[b.id]?.tt==='dang'&&r.b[b.id].st===st).map(b=>b.id);
+  const datHan=(ngay,k)=>{ r.vaoGd={ngay,st:r.v.st,k}; r.gh=[]; };
+  const dat=(ids,x)=>ids.forEach(i=>r.b[i]={...r.b[i],...x});
+  const bcCua=s=>V.bc.filter(b=>b.sk===s.id).map(b=>b.id);
+  for(const s of V.sk){
+    if(den&&s.ngay>den) break;
+    if(!r.v){ /* sự kiện vào sổ */
+      const st=s.st, tt=s.tt||'dang', bc=bcCua(s);
+      r.v={st,tt}; bc.forEach(i=>r.b[i]={st,tt}); if(st!=='DT') r.daKT=true; if(st==='XX') r.daTT=true;
+      const nhom=s.loai==='TON'?(tt==='tdc'?'TONTDC':'TON'):s.loai;
+      them(s,st,nhom,1,s.loai==='TACH'?[]:bc);
+      datHan(s.ngayGd||(s.loai==='CD'&&st==='DT'?V.ngayKt:'')||s.ngay,s.loai==='PHT'?'PH':s.loai);
+      continue; }
+    const st=r.v.st, hang=dang(st), ca=s.ca!==false, chon=(s.bc||hang).filter(i=>r.b[i]?.tt==='dang');
+    switch(s.loai){
+      case 'KTBC': { const bc=bcCua(s); bc.forEach(i=>r.b[i]={st,tt:'dang'}); them(s,st,'M_BC',0,bc); break; }
+      case 'GH': r.gh.push(s); them(s,st,'GH',0,[],{lan:r.gh.length}); break;
+      case 'KTDT': them(s,'DT',r.daKT?'KTDT_L':'KTDT',1,hang,{qua:quaHan(V,r,s.ngay)}); r.v={st:'TT',tt:'dang'}; dat(hang,{st:'TT'}); them(s,'TT',r.daKT?'HL':'M',1,hang); r.daKT=true; datHan(s.ngay,'M'); break;
+      case 'TT': them(s,'TT',r.daTT?'TT_L':'TT',1,hang,{qua:quaHan(V,r,s.ngay)}); r.v={st:'XX',tt:'dang'}; dat(hang,{st:'XX'}); them(s,'XX',r.daTT?'DTBS':'M',1,hang); r.daTT=true; datHan(s.ngay,r.nguonTra==='TA'?'DTBS':'M'); r.nguonTra=''; break;
+      case 'TRA':
+        if(st==='XX'){ r.traXX++; if(s.khongCN){ them(s,'XX','TA_KCN',1,hang,{lan:r.traXX}); break; }
+          them(s,'XX','TA_TRA',1,hang,{lan:r.traXX}); r.v={st:'TT',tt:'dang'}; dat(hang,{st:'TT'}); them(s,'TT','DTBS_TA',1,hang); r.nguonTra='TA'; datHan(s.ngay,'DTBS_TA'); }
+        else if(st==='TT'){ r.traTT++; const ta=r.nguonTra==='TA'; if(s.khongCN){ them(s,'TT','TRA_KCN',1,hang,{ta,lan:r.traTT}); break; }
+          them(s,'TT','TRA_DT',1,hang,{ta,lan:r.traTT}); r.v={st:'DT',tt:'dang'}; dat(hang,{st:'DT'}); them(s,'DT','DTBS',1,hang,{ta}); datHan(s.ngay,ta?'DTBS1':'DTBS2'); }
+        break;
+      case 'XX': them(s,'XX','XX',1,hang,{lai:r.nguonTra==='TA'||V.sk.some(x=>x.loai==='TRA'&&x.ngay<s.ngay&&!x.khongCN)}); r.v={st,tt:'xong'}; dat(hang,{tt:'xong'}); break;
+      case 'DC': { const toan=ca&&chon.length===hang.length; them(s,st,'DC',toan?1:0,chon,{sauTra:st==='DT'?r.traTT>0:r.traXX>0}); dat(chon,{tt:'xong'}); if(toan) r.v={st,tt:'xong'}; break; }
+      case 'TDC': { const toan=ca&&chon.length===hang.length; them(s,st,'TDC',toan?1:0,chon); dat(chon,{tt:'tdc'}); if(toan) r.v={st,tt:'tdc'}; break; }
+      case 'PH': case 'DCT': {
+        const ids=V.bc.filter(b=>r.b[b.id]?.tt==='tdc'&&(!s.bc||s.bc.includes(b.id))).map(b=>b.id); if(!ids.length) break;
+        const st0=r.b[ids[0]].st, vu=r.v.tt==='tdc'&&V.bc.filter(b=>r.b[b.id]?.tt==='tdc').length===ids.length?1:r.v.tt==='dang'?0:(s.loai==='PH'?1:0);
+        them(s,st0,s.loai,vu,ids);
+        if(s.loai==='PH'){ dat(ids,{tt:'dang'}); if(r.v.tt!=='dang'){ r.v={st:st0,tt:'dang'}; datHan(s.ngay,'PH'); } }
+        else { dat(ids,{tt:'xong'}); if(r.v.tt==='tdc'&&!V.bc.some(b=>r.b[b.id]?.tt==='tdc')) r.v={st,tt:'xong'}; }
+        break; }
+      case 'DI': dat(s.bc||[],{tt:'di'}); break; /* bị can sang vụ tách ra */
+      case 'NHAP': them(s,st,'NHAP',1,[]); r.v={st,tt:'di'}; dat(hang,{tt:'di'}); break;
+      case 'NHAN': bcCua(s).forEach(i=>r.b[i]={st,tt:'dang'}); break; /* nhận bị can từ vụ nhập vào */
+      case 'CDI': them(s,st,'CDI',1,hang); r.v={st,tt:'di'}; dat(hang,{tt:'di'}); break;
+      default: them(s,st,s.loai,0,[]);
+    }
+  }
+  return r;
+}
+/* ---- thời hạn: Điều 172, 174, 240, 277 BLTTHS 2015; các mức này giữ nguyên ở Điều 189, 191, 257, 294 BLTTHS 2026 ---- */
+const HAN={DT:{1:[2,'t'],2:[3,'t'],3:[4,'t'],4:[4,'t']},TT:{1:[20,'n'],2:[20,'n'],3:[30,'n'],4:[30,'n']},XX:{1:[30,'n'],2:[45,'n'],3:[2,'t'],4:[3,'t']},PH:{1:[2,'t'],2:[2,'t'],3:[3,'t'],4:[3,'t']}};
+const GH_MAX={DT:{1:1,2:2,3:2,4:3},TT:{1:1,2:1,3:1,4:1},XX:{1:1,2:1,3:1,4:1}};
+const lamViec=h=>{ for(let i=0;i<60&&tenNghi(h,G.goc().caidat.nghi);i++) h=addDays(h,1); return h; };
+function hanDau(V,r){
+  if(!r.v||!r.vaoGd.ngay) return '';
+  const l=V.ltp||1, k=r.vaoGd.k, st=r.v.st;
+  const [n,dv]=st==='DT'?(k==='DTBS2'?[2,'t']:k==='DTBS1'?[1,'t']:k==='PH'?HAN.PH[l]:HAN.DT[l]):st==='XX'&&k==='DTBS'?[15,'n']:HAN[st][l];
+  return lamViec(dv==='t'?edate(r.vaoGd.ngay,n):addDays(r.vaoGd.ngay,n));
+}
+function tinhHanVu(V,r){
+  if(!r.v||r.v.tt!=='dang') return '';
+  let h=hanDau(V,r); if(!h) return '';
+  /* gia hạn bắt đầu từ ngày liền sau ngày hết hạn */
+  for(const g of r.gh) h=lamViec(+g.thang?addDays(edate(addDays(h,1),+g.thang),+g.songay||0):addDays(h,+g.songay||0));
+  return h;
+}
+const quaHan=(V,r,ngay)=>{ const h=tinhHanVu(V,r); return !!h&&ngay>h; };
+
+/* ---- số liệu một kỳ ---- */
+const CONG={DT:['M','CD','DTL','DTBS','PH','TACH'],TT:['M','HL','DTBS_TA','PH','TACH','CD'],XX:['M','TC','HX','DTBS','PH']};
+const F0={v:()=>true,b:()=>true};
+function tinhKy(dsV,tu,den){
+  const R={tu,den,DT:{},TT:{},XX:{}}, truoc=addDays(tu,-1);
+  for(const g of ['DT','TT','XX']) Object.assign(R[g],{g,dong:[],cu:[],hc:[],tdc:[]});
+  for(const V of dsV){
+    const a=chayVu(V,truoc), z=chayVu(V,den); if(!z.v) continue;
+    const ghi=(o,r,loc)=>{ for(const g of ['DT','TT','XX']){ const bc=V.bc.filter(b=>r.b[b.id]&&r.b[b.id].st===g&&r.b[b.id].tt===loc).map(b=>b.id), vu=r.v.st===g&&r.v.tt===loc?1:0; if(vu||bc.length) R[g][o].push({V,vu,bc,r}); } };
+    if(a.v) ghi('cu',a,'dang');
+    ghi('hc',z,'dang'); ghi('tdc',z,'tdc');
+    for(const d of z.dong) if(d.ngay>=tu){ if(d.nhom==='TON') R[d.st].cu.push({...d,r:a}); else if(d.nhom!=='TONTDC') R[d.st].dong.push(d); }
+  }
+  /* trả hồ sơ rồi nhận lại ngay trong kỳ */
+  for(const [g,tra,nhan] of [['TT','TRA_DT','HL'],['XX','TA_TRA','DTBS']]){ const L=R[g].dong; L.forEach((d,i)=>{ if(d.nhom!==tra) return; const l=L.find((x,j)=>j>i&&x.nhom===nhan&&!x.ghep&&x.V===d.V); if(l){ d.nhanLai=true; l.ghep=d; } }); }
+  return R;
+}
+/* đếm vụ và bị can của các dòng, theo bộ lọc f = {v: V=>bool, b: (V,id)=>bool} */
+const dem=(L,f=F0)=>L.reduce((x,d)=>({v:x.v+(d.vu&&f.v(d.V)?1:0),b:x.b+d.bc.filter(i=>f.b(d.V,i)).length}),{v:0,b:0});
+const cong=(...a)=>a.reduce((x,y)=>({v:x.v+y.v,b:x.b+y.b}),{v:0,b:0}), tru=(x,y)=>({v:x.v-y.v,b:x.b-y.b});
+const loc=(G,p)=>G.dong.filter(d=>(Array.isArray(p)?p.includes(d.nhom):p(d)));
+/* các con số chính của một giai đoạn */
+function soGd(G,f=F0){
+  const g=G.g, n=k=>dem(loc(G,[k]),f), o={cu:dem(G.cu,f),hc:dem(G.hc,f),tdcCuoi:dem(G.tdc,f)};
+  for(const k of [...CONG[g],'M_BC','KTDT','KTDT_L','TT','TT_L','TRA_DT','TA_TRA','TRA_KCN','TA_KCN','XX','DC','DCT','TDC','NHAP','CDI','HOAN','NGUNG']) o[k]=n(k);
+  const tra=g==='TT'?'TRA_DT':'TA_TRA', nhan=g==='TT'?'HL':'DTBS';
+  if(g!=='DT'){ const gh=loc(G,d=>d.ghep&&d.nhom===nhan); o.cungKy=dem(gh.map(d=>({...d,bc:d.ghep.bc})),f); o[nhan]=tru(o[nhan],o.cungKy); o.traChua=dem(loc(G,d=>d.nhom===tra&&!d.nhanLai),f); }
+  else o.traChua={v:0,b:0};
+  o.vao=cong(...CONG[g].map(k=>o[k]),g==='DT'?{v:0,b:o.M_BC.b}:{v:0,b:0});
+  o.ts=tru(tru(cong(o.cu,o.vao),cong(o.CDI,o.NHAP)),o.traChua);
+  o.gq=g==='DT'?cong(o.KTDT,o.KTDT_L,o.DC):g==='TT'?cong(o.TT,o.TT_L,o.DC):cong(o.XX,o.DC);
+  o.con=tru(tru(o.ts,o.gq),o.TDC);
+  return o;
+}
+
+/* ===== LẬP BIỂU 02, 03, 04, 10, 13, 13.2, 14 TỪ SỔ ===== */
+const DONG={'02':null,'03':null}; /* tên dòng nạp ở cuối tệp */
+const bcCua=(V,id)=>V.bc.find(b=>b.id===id)||{};
+const dieuB=(V,id)=>gon(bcCua(V,id).dieu)||gon(V.dieu)||'?';
+const ltpB=(V,id)=>+(bcCua(V,id).ltp||V.ltp||0);
+/* ngày sinh: dd/mm/yyyy hoặc chỉ năm */
+const tuoiLuc=(ns,ngay)=>{ if(!ns||!ngay) return null; const m=String(ns).match(/^(\d{4})(?:-(\d\d)-(\d\d))?$/); if(!m) return null; let t=+ngay.slice(0,4)-+m[1]; if(m[2]&&ngay.slice(5)<m[2]+'-'+m[3]) t--; return t; };
+const ngayPt=V=>V.ngayPt||V.ngayKt||V.sk[0]?.ngay||'';
+const tuoiB=(V,id)=>tuoiLuc(bcCua(V,id).ns,bcCua(V,id).ngayPt||ngayPt(V));
+const NAMTH={1:5,2:10,3:15,4:20}, hetThoiHieu=V=>V.ngayPt&&V.ltp?edate(V.ngayPt,NAMTH[V.ltp]*12):'';
+const fB=(p,f=F0)=>({v:f.v,b:(V,id)=>f.b(V,id)&&p(bcCua(V,id),V,id)}), fV=(p,f=F0)=>({v:V=>f.v(V)&&p(V),b:f.b});
+const coBc=b=>!!b.bchua, laMoi=n=>[n,n+'_L'];
+const dVu=L=>new Set(L.filter(d=>d.vu||d.bc.length).map(d=>d.V)).size;
+/* số vụ/bị can theo căn cứ ở một cột của bảng DCC, TDL, TRL */
+function theoMa(L,bang,cot,laVu,ma=s=>s.can){ const o={}; for(const d of L){ const x=bang[ma(d.sk)]?.[cot]; if(!x) continue; o[x]=(o[x]||0)+(laVu?d.vu:d.bc.length); } return o; }
+
+function lapB02(R){
+  const D_=R.DT, T_=R.TT, a=soGd(D_), t=soGd(T_), L={};
+  const g=(o,dv,db)=>{ if(dv) L[dv]=o.v; if(db) L[db]=o.b; };
+  /* điều tra */
+  g(a.cu,57,64); g(a.DTL,58,65); g(a.DTBS,59,66); g(a.TACH,60,67); g(a.NHAP,61,68); g(a.PH,62,69);
+  g(dem(loc(D_,d=>d.nhom==='PH'&&d.sk.ycVks)),63,70);
+  L[71]=a.M.v; L[72]=a.M.b+a.M_BC.b; g(a.CD,73,74); g(a.CDI,75,76); g(a.ts,77,79);
+  L[78]=soGd(D_,fV(V=>V.td)).ts.v;
+  g(a.gq,83,86); L[84]=soGd(D_,fV(V=>V.rg)).gq.v; L[85]=soGd(D_,fV(V=>V.td)).gq.v;
+  const gqD=loc(D_,['KTDT','KTDT_L','DC']), bchua=(L0,d0)=>['','ls','bcv','tgv'].forEach((k,i)=>L[d0+i]=dem(L0,fB(b=>k?b.bchua===k:!!b.bchua)).b);
+  bchua(gqD,87);
+  const dn=loc(D_,['KTDT','KTDT_L']); g(dem(dn),92,95); g(dem(loc(D_,['KTDT_L'])),93,96); g(dem(dn.filter(d=>d.qua)),94,99);
+  L[97]=dem(dn,fB(b=>b.dv)).b; L[98]=dem(dn,fB(b=>b.dv&&b.ql)).b;
+  const dc=loc(D_,['DC']); g(dem(dc),100,117); g(dem(dc.filter(d=>d.sauTra)),101,118);
+  Object.assign(L,theoMa(dc,DCC,1,1),theoMa(dc,DCC,2,0));
+  for(const [k,lv,lb] of [['29K1',111,128],['29K2',113,130]]){ const x=dc.filter(d=>d.sk.can===k); L[lv]=dem(x,fV(V=>V.tn)).v; L[lb]=dem(x,fV(V=>V.tn)).b; }
+  const dct=loc(D_,['DCT']); g(dem(dct),115,132); g(dem(dct.filter(d=>d.sk.can==='157K5')),116,133);
+  const td=loc(D_,['TDC']); g(dem(td),134,141); Object.assign(L,theoMa(td,TDL,1,1),theoMa(td,TDL,2,0)); bchua(td,147);
+  g(a.tdcCuoi,151,153); L[152]=D_.tdc.filter(d=>d.vu&&hetThoiHieu(d.V)&&hetThoiHieu(d.V)<=R.den).length;
+  g(a.con,154,156); L[155]=D_.hc.filter(d=>d.vu&&tinhHanVu(d.V,d.r)<R.den).length; bchua(D_.hc,157);
+  const gh=loc(D_,['GH']); L[249]=dVu(gh); [250,251,252].forEach((k,i)=>L[k]=dVu(gh.filter(d=>i<2?d.lan===i+1:d.lan>=3)));
+  /* truy tố */
+  g(t.cu,260,265); g(t.PH,261,266); g(t.DTBS_TA,262,267); g(t.TACH,263,268); g(t.NHAP,264,269); g(t.M,270,271); g(t.HL,272,273); g(t.CD,274,275); g(t.CDI,276,277); g(t.traChua,278,279); g(t.ts,280,281);
+  g(t.gq,282,285); L[283]=soGd(T_,fV(V=>V.rg)).gq.v; L[284]=soGd(T_,fV(V=>V.td)).gq.v; bchua(loc(T_,['TT','TT_L','DC']),286);
+  const tt=loc(T_,['TT','TT_L']); g(dem(tt),292,296); g(dem(loc(T_,['TT_L'])),293,297); g(dem(tt.filter(d=>d.qua)),295,299);
+  const dc2=loc(T_,['DC']); g(dem(dc2),300,310); g(dem(dc2.filter(d=>d.sauTra)),301,311);
+  Object.assign(L,theoMa(dc2,DCC,3,1),theoMa(dc2,DCC,4,0)); L[323]=dem(dc2.filter(d=>MIEN.includes(d.sk.can)),fV(V=>V.tn)).b;
+  const dct2=loc(T_,['DCT']); g(dem(dct2),308,324); g(dem(dct2.filter(d=>d.sk.can==='157K5')),309,325);
+  const td2=loc(T_,['TDC']); g(dem(td2),326,332); Object.assign(L,theoMa(td2,TDL,3,1),theoMa(td2,TDL,4,0)); bchua(td2,338);
+  g(t.tdcCuoi,342,343); g(t.con,344,346); L[345]=T_.hc.filter(d=>d.vu&&tinhHanVu(d.V,d.r)<R.den).length; bchua(T_.hc,347);
+  L[351]=dVu(loc(T_,['GH']));
+  const tra=loc(T_,d=>['TRA_DT','TRA_KCN'].includes(d.nhom)&&!d.ta), nhan=tra.filter(d=>d.nhom==='TRA_DT');
+  g(dem(tra),352,367); L[353]=dem(tra,fV(V=>V.tn)).v; Object.assign(L,theoMa(tra,TRL,1,1,s=>s.lyDo));
+  g(dem(nhan),361,368); Object.assign(L,theoMa(nhan,TRL,2,1,s=>s.lyDo)); L[369]=dem(tra.filter(d=>d.nhom==='TRA_KCN')).v;
+  L[370]=dVu(tra.filter(d=>d.lan===2)); L[371]=dVu(tra.filter(d=>d.lan>2));
+  return L;
+}
+function lapB03(R){
+  const X=R.XX, a=soGd(X), L={}, g=(o,dv,db)=>{ if(dv) L[dv]=o.v; if(db) L[db]=o.b; };
+  g(a.cu,1,5); g(a.HX,2,6); g(a.DTBS,3,7); g(a.PH,4,8); g(cong(a.M,a.TC),9,12); g(a.TC,10,13); g(a.traChua,15,16); g(a.ts,17,18);
+  L[19]=dVu(loc(X,['NGUNG'])); L[21]=dVu(loc(X,['HOAN']));
+  const xx=loc(X,['XX']), cv=p=>xx.filter(d=>p(d.V,d.sk)).length;
+  L[22]=xx.length; L[23]=xx.filter(d=>d.bc.some(i=>bcCua(d.V,i).bchua)).length; L[24]=xx.filter(d=>d.bc.some(i=>bcCua(d.V,i).bchua==='ls')).length;
+  L[27]=cv((V,s)=>s.lanhDao); L[28]=cv(V=>V.rg); L[29]=cv(V=>V.td); L[30]=cv((V,s)=>s.trucTuyen); L[31]=cv((V,s)=>s.soHoa); L[32]=cv((V,s)=>s.rkn); L[33]=cv((V,s)=>s.rkn&&s.trucTuyen); L[34]=xx.filter(d=>d.lai).length;
+  const kq=(p)=>xx.reduce((n,d)=>n+d.bc.filter(i=>p(d.sk.kq?.[i]||{},bcCua(d.V,i))).length,0);
+  L[35]=kq(()=>1); ['','ls','bcv','tgv'].forEach((k,i)=>L[36+i]=kq((q,b)=>k?b.bchua===k:!!b.bchua));
+  L[40]=kq(q=>q.hp==='KPT'); L[42]=kq(q=>!!q.khac); L[43]=kq(q=>q.khac==='nang'); L[44]=kq(q=>q.khac==='bang'); L[45]=kq(q=>q.khac==='nhe');
+  L[46]=kq(q=>!!q.khoan); L[47]=kq(q=>q.khoan==='nhe'); L[48]=kq(q=>q.khoan==='nang'); L[49]=kq(q=>!!q.hpKhac); L[50]=kq(q=>q.hpKhac==='nang'); L[51]=kq(q=>q.hpKhac==='nhe');
+  const dc=loc(X,['DC']); g(dem(dc),52,61); Object.assign(L,theoMa(dc,DCC,5,1),theoMa(dc,DCC,6,0)); g(dem(loc(X,['DCT'])),60,69);
+  const td=loc(X,['TDC']); g(dem(td),70,76); Object.assign(L,theoMa(td,TDL,5,1),theoMa(td,TDL,6,0));
+  g(a.tdcCuoi,82,83); g(a.con,84,86); L[85]=X.hc.filter(d=>d.vu&&tinhHanVu(d.V,d.r)<R.den).length;
+  const tra=loc(X,['TA_TRA','TA_KCN']), nhan=loc(X,['TA_TRA']);
+  g(dem(tra),88,111); Object.assign(L,theoMa(tra,TRL,3,1,s=>s.lyDo)); g(dem(nhan),98,113); Object.assign(L,theoMa(nhan,TRL,4,1,s=>s.lyDo));
+  L[109]=dem(loc(X,['TA_KCN'])).v; L[112]=dem(tra,fV(V=>V.tn)).b; L[114]=dVu(tra.filter(d=>d.lan===2)); L[115]=dVu(tra.filter(d=>d.lan>2));
+  const rut=dc.filter(d=>d.sk.can==='RUT'); g(dem(rut),116,120);
+  return L;
+}
+/* các ràng buộc phải đúng giữa các dòng */
+const RANG={'02':[[77,[83,134,154],'vụ án điều tra'],[79,[86,141,156],'bị can điều tra'],[280,[282,326,344],'vụ án truy tố'],[281,[285,332,346],'bị can truy tố'],[83,[92,100],'vụ án CQĐT giải quyết'],[86,[95,117],'bị can CQĐT giải quyết'],[282,[292,300],'vụ án VKS giải quyết'],[285,[296,310],'bị can VKS giải quyết']],
+ '03':[[17,[22,52,70,84],'vụ án xét xử'],[18,[35,61,76,86],'bị cáo xét xử']]};
+function kiemRang(k,L){ return (RANG[k]||[]).filter(([a,bs])=>(L[a]||0)!==bs.reduce((s,b)=>s+(L[b]||0),0)).map(([a,bs,t])=>`Dòng ${a} (${t}) = ${L[a]||0} nhưng ${bs.join(' + ')} = ${bs.reduce((s,b)=>s+(L[b]||0),0)}`); }
+/* dòng tự tính của mỗi biểu: mọi dòng phép tính có ghi, kể cả khi bằng 0 */
+const RONG=()=>{ const G=g=>({g,dong:[],cu:[],hc:[],tdc:[]}); return {tu:'2000-01-01',den:'2000-01-31',DT:G('DT'),TT:G('TT'),XX:G('XX')}; };
+const cot=(bang,ds)=>Object.values(bang).flatMap(x=>ds.map(i=>x[i])).filter(Boolean);
+let _tu=null; const TU=k=>(_tu??={'02':new Set([...Object.keys(lapB02(RONG())).map(Number),...cot(DCC,[1,2,3,4]),...cot(TDL,[1,2,3,4]),...cot(TRL,[1,2])]),'03':new Set([...Object.keys(lapB03(RONG())).map(Number),...cot(DCC,[5,6]),...cot(TDL,[5,6]),...cot(TRL,[3,4])])})[k];
+
+/* ---- biểu theo điều luật ---- */
+const TUOI=(t,ds)=>t==null?'':t<16?ds[0]:t<18?ds[1]:t<=30?ds[2]:t<=70?ds[3]:ds[4];
+function dsDieu(R){ const s=new Set(); for(const g of ['DT','TT','XX']) for(const L of [R[g].dong,R[g].cu,R[g].hc,R[g].tdc]) for(const d of L){ if(d.vu) s.add(gon(d.V.dieu)||'?'); d.bc.forEach(i=>s.add(dieuB(d.V,i))); } return [...s].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b)); }
+const tenDieu=(d,dsV)=>{ for(const V of dsV){ if(gon(V.dieu)===d&&V.toi) return V.toi; for(const b of V.bc) if(gon(b.dieu)===d&&b.toi) return b.toi; } return TOIDANH.find(t=>String(t[1])===d)?.[2]||''; };
+function bangTheoDieu(k,R,dsV){
+  const {ma}=traiMau(MAU[k]), hang=[], f=d=>({v:V=>(gon(V.dieu)||'?')===d,b:(V,id)=>dieuB(V,id)===d});
+  const dieu=k==='04'?[...new Set(loc(R.XX,['XX']).flatMap(x=>x.bc.map(i=>gon(x.sk.kq?.[i]?.dieu)||dieuB(x.V,i))))].sort((a,b)=>parseInt(a)-parseInt(b))
+    :k==='14'?[...new Set(loc(R.DT,['M']).filter(d=>(d.V.bh||[]).length).map(d=>gon(d.V.dieu)||'?'))]:dsDieu(R);
+  for(const d of dieu){ const o=(k==='04'?b04:k==='10'?b10:k==='13'?b13:k==='13.2'?b132:b14)(R,f(d),d); if(ma.some(m=>o[m])) hang.push({dieu:d,ten:tenDieu(d,dsV),o}); }
+  const tong={}; ma.forEach(m=>tong[m]=hang.reduce((s,h)=>s+(h.o[m]||0),0));
+  return {ma,hang,tong};
+}
+const lamVBP=(o,p,x,pn)=>{ o[p+'v']=x.v; o[p+'b']=x.b; if(pn!=null) o[p+'p']=pn; };
+function b10(R,f){
+  const o={}, pn=f2=>fB(b=>b.pn,f2), cn=f2=>fB(b=>!b.pn,f2);
+  for(const [p,G,ds] of [['D',R.DT],['T',R.TT],['X',R.XX]]){
+    const s=soGd(G,f), sp=soGd(G,pn(f)); lamVBP(o,p+'ts',s.ts,sp.ts.b);
+    const n=(ks,ff=f)=>dem(loc(G,ks),ff);
+    if(p==='D'){ lamVBP(o,'Dm',{v:s.M.v,b:s.M.b+s.M_BC.b},sp.M.b+sp.M_BC.b); lamVBP(o,'Dk',n(['KTDT','KTDT_L']),n(['KTDT','KTDT_L'],pn(f)).b); lamVBP(o,'Dd',n(['DC','DCT']),n(['DC','DCT'],pn(f)).b); lamVBP(o,'Dc',n(['TDC']));
+      const m=loc(G,['M','M_BC']), c=q=>dem(m,fB(q,cn(f))).b;
+      ['Dt1','Dt2','Dt3','Dt4','Dt5'].forEach(x=>o[x]=0); m.forEach(d=>d.bc.filter(i=>f.b(d.V,i)&&!bcCua(d.V,i).pn).forEach(i=>{ const k=TUOI(tuoiB(d.V,i),['Dt1','Dt2','Dt3','Dt4','Dt5']); if(k) o[k]++; }));
+      [0,1,2,3,4].forEach(h=>o['Dh'+h]=c(b=>b.hv!==''&&b.hv!=null&&+b.hv===h)); o.D_nu=c(b=>b.gt==='nu'); o.D_dt=c(b=>b.dt); o.D_dv=c(b=>b.dv); o.D_ql=c(b=>b.dv&&b.ql); o.D_nn=c(b=>b.nn); o.Dtp=c(b=>!!b.tp); }
+    if(p==='T'){ const t=loc(G,['TT','TT_L']); lamVBP(o,'Tt',dem(t,f),dem(t,pn(f)).b); lamVBP(o,'Td',n(['DC','DCT']),n(['DC','DCT'],pn(f)).b); lamVBP(o,'Tc',n(['TDC'])); lamVBP(o,'Tr',n(['TRA_DT']));
+      [1,2,3,4].forEach(l=>o['Tl'+l]=dem(t,{v:f.v,b:(V,id)=>f.b(V,id)&&ltpB(V,id)===l}).b);
+      const c=q=>dem(t,fB(q,cn(f))).b; ['Tu1','Tu2','Tu3','Tu4','Tu5'].forEach(x=>o[x]=0); t.forEach(d=>d.bc.filter(i=>f.b(d.V,i)&&!bcCua(d.V,i).pn).forEach(i=>{ const k=TUOI(tuoiB(d.V,i),['Tu1','Tu2','Tu3','Tu4','Tu5']); if(k) o[k]++; }));
+      o.T_nu=c(b=>b.gt==='nu'); o.T_dt=c(b=>b.dt); o.T_dv=c(b=>b.dv); o.T_ql=c(b=>b.dv&&b.ql); o.T_nn=c(b=>b.nn); }
+    if(p==='X'){ lamVBP(o,'Xx',n(['XX']),n(['XX'],pn(f)).b); lamVBP(o,'Xd',n(['DC','DCT']),n(['DC','DCT'],pn(f)).b); lamVBP(o,'Xc',n(['TDC'])); lamVBP(o,'Xr',n(['TA_TRA'])); }
+  }
+  return o;
+}
+function b04(R,f,dieu){
+  const o={}; for(const d of loc(R.XX,['XX'])) for(const i of d.bc){ const q=d.sk.kq?.[i]||{}, b=bcCua(d.V,i); if((gon(q.dieu)||dieuB(d.V,i))!==dieu) continue;
+    o.tong=(o.tong||0)+1; if(b.pn) o.pn=(o.pn||0)+1;
+    let h=q.hp; if(h==='TU'){ const m=+q.tu||0; h=m<=36?'T3':m<=84?'T7':m<=180?'T15':'T15P'; } if(h) o[h]=(o[h]||0)+1;
+    for(const x of q.hpbs||[]) o[x]=(o[x]||0)+1; }
+  return o;
+}
+function b13(R,f0){
+  const f=fB((b,V,id)=>{ const t=tuoiB(V,id); return t!=null&&t<18; },f0), o={}, c=(L,q)=>dem(L,fB(q,f)).b;
+  const D_=R.DT, T_=R.TT, X=R.XX, sD=soGd(D_,f), sT=soGd(T_,f), sX=soGd(X,f);
+  o.Dts=sD.ts.b; o.Dtg=soGd(D_,fB(b=>b.tg,f)).ts.b; const m=loc(D_,['M','M_BC']); o.Dm=c(m,()=>1);
+  const t14=(b,V,id)=>tuoiB(V,id)<16;
+  o.D14=dem(m,fB(t14,f)).b; o.Dnu=c(m,b=>b.gt==='nu'); o.Dnn=c(m,b=>b.nn); o.Ddt=c(m,b=>b.dt); o.Dlt=c(m,b=>b.lt); o.Dlh=c(m,b=>b.lh); o.Dmc=c(m,b=>b.mc); o.Dkt=c(m,b=>b.kt); o.Dng=c(m,b=>b.ng); o.Ddp=c(m,b=>b.dp); o.Dxg=c(m,b=>b.dp&&b.xg);
+  [0,1,2,3].forEach(h=>o['Dh'+h]=c(m,b=>b.hv!==''&&b.hv!=null&&+b.hv===h));
+  o.Dk=c(loc(D_,['KTDT','KTDT_L']),()=>1); const dc=loc(D_,['DC','DCT']); o.Dd=c(dc,()=>1);
+  const dcl=(L,p)=>dem(L.filter(d=>p(d.sk)),f).b;
+  o.Ddm=dcl(dc,s=>MIEN.includes(s.can)); o.Ddk=dcl(dc,s=>s.can==='157K12'); o.Ddh=dcl(dc,s=>s.hc);
+  o.Tts=sT.ts.b; o.Ttg=soGd(T_,fB(b=>b.tg,f)).ts.b; const t=loc(T_,['TT','TT_L']); o.Tt=c(t,()=>1);
+  o.T14=dem(t,fB(t14,f)).b; o.Tnu=c(t,b=>b.gt==='nu'); o.Tnn=c(t,b=>b.nn); o.Tdt=c(t,b=>b.dt); [0,1,2,3].forEach(h=>o['Th'+h]=c(t,b=>b.hv!==''&&b.hv!=null&&+b.hv===h));
+  const dc2=loc(T_,['DC','DCT']); o.Td=c(dc2,()=>1); o.Tdm=dcl(dc2,s=>MIEN.includes(s.can)); o.Tdk=dcl(dc2,s=>s.can==='157K12'); o.Tdh=dcl(dc2,s=>s.hc);
+  o.Xts=sX.ts.b; o.Xtg=soGd(X,fB(b=>b.tg,f)).ts.b; const xx=loc(X,['XX']); o.Xx=c(xx,()=>1);
+  o.X16=dem(xx,fB((b,V,id)=>tuoiB(V,id)>=16,f)).b; o.Xld=c(xx,b=>!b.tp); o.Xtp=c(xx,b=>b.tp==='tp'); o.Xtn=c(xx,b=>b.tp==='tpnh');
+  for(const d of xx) for(const i of d.bc){ if(!f.b(d.V,i)) continue; const q=d.sk.kq?.[i]||{}; let h=q.hp; if(h==='TU'){ const mo=+q.tu||0; h=mo<=36?'T3':mo<84?'T7':'T9'; }
+    const k={KPT:'XKPT',MHP:'XMHP',CC:'XCC',PT:'XPT',CTKGG:'XCTKGG',TREO:'XTREO',T3:'XT3',T7:'XT7',T9:'XT9',TGD:'XTGD'}[h]; if(k) o[k]=(o[k]||0)+1; if((q.ch||[]).includes('gdx')) o.Xgdx=(o.Xgdx||0)+1; }
+  const dc3=loc(X,['DC','DCT']); o.Xd=c(dc3,()=>1); o.Xdm=dcl(dc3,s=>MIEN.includes(s.can)); o.Xdr=dcl(dc3,s=>s.can==='RUT'&&s.mien);
+  return o;
+}
+function b132(R,f0){
+  const f=fB((b,V,id)=>{ const t=tuoiB(V,id); return t!=null&&t<18; },f0), o={};
+  const ghi=(p,d,i,ch)=>{ if(!f.b(d.V,i)||!ch.length) return; o[p+'n']=(o[p+'n']||0)+1; for(const m of ch) o[p+m]=(o[p+m]||0)+1; };
+  for(const [p,G] of [['D',R.DT],['T',R.TT]]) for(const d of loc(G,['DC'])) if(d.sk.can==='91K2') d.bc.forEach(i=>ghi(p,d,i,d.sk.ch?.[i]||d.sk.chChung||[]));
+  for(const d of loc(R.XX,['XX'])) d.bc.forEach(i=>{ const q=d.sk.kq?.[i]||{}; ghi('X',d,i,[...(q.ch||[]),...(q.hp==='TGD'?['tgd']:[])]); });
+  o.tong=(o.Dn||0)+(o.Tn||0)+(o.Xn||0); return o;
+}
+function b14(R,f0,dieu){
+  const o={}, c=k=>o[k]=(o[k]||0)+1;
+  for(const d of loc(R.DT,['M'])){ if((gon(d.V.dieu)||'?')!==dieu) continue;
+    for(const h of d.V.bh||[]){ const t=tuoiLuc(h.ns,ngayPt(d.V)); if(t==null||t>=18) continue; c('tong'); c(h.gt==='nu'?'nu':'nam'); c(t<6?'t1':t<10?'t2':t<13?'t3':t<16?'t4':'t5'); c(h.dt?'dtts':'kinh'); if(h.kt) c('kt'); if(h.lt) c('lt'); if(h.qh) c('q'+h.qh); (h.hq||[]).forEach(x=>c(x)); } }
+  return o;
+}
+
+DONG['02']=["1. Thực hành quyền công tố và kiểm sát việc áp dụng, thay đổi, huỷ bỏ các biện pháp ngăn chặn, biện pháp cưỡng chế","1.1. Thực hành quyền công tố và kiểm sát việc áp dụng, thay đổi, huỷ bỏ các biện pháp ngăn chặn","Số người bị bắt trong kỳ thống kê","Trong đó: - Bắt người bị giữ trong trường hợp khẩn cấp","- Bắt người phạm tội quả tang","- Bắt người đang bị truy nã","- Do người phạm tội đầu thú","- Do người phạm tội tự thú","Số trường hợp VKS không phê chuẩn các biện pháp ngăn chặn.","Trong đó: - Lệnh bắt người bị giữ trong trường hợp khẩn cấp","- Lệnh tạm giam","- Lệnh bắt tạm giam","- Quyết định gia hạn tạm giữ (lần thứ nhất, thứ hai)","Số người VKS phê chuẩn lệnh bắt người bị giữ trong trường hợp khẩn cấp","Trong đó: - Số người VKS tham gia hoặc trực tiếp lấy lời khai, gặp hỏi người bị giữ trong trường hợp khẩn cấp trước khi xem xét phê chuẩn.","Số bị can VKS không phê chuẩn lệnh tạm giam phạm tội mới","Số bị can VKS không phê chuẩn lệnh tạm giam bỏ trốn","Số người VKS quyết định phê chuẩn lệnh bắt người bị giữ trong trường hợp khẩn cấp sau đó trả tự do do không có hành vi phạm tội","Trong đó: - Số người xử lý hành chính","Số người bị bắt giữ được trả tự do do không có hành vi phạm tội","Trong đó: - Số người xử lý hành chính","Số người VKS phê chuẩn Quyết định gia hạn tạm giữ (mỗi bị can chỉ thống kê 1 lần) đã giải quyết, xử lý trong kỳ","Trong đó: - Số đã khởi tố bị can","- Số người bắt người bị giữ trong trường hợp khẩn cấp","Tr.đó: + Số đã khởi tố bị can","Số người bắt người bị giữ trong trường hợp khẩn cấp và VKS phê chuẩn gia hạn tạm giữ đã xử lý, giải quyết trong kỳ","Trong đó: - Số đã khởi tố bị can","Số người bị bắt, tạm giữ đã khởi tố bị can","Số người bị bắt, tạm giữ trả tự do không xử lý hình sự có trách nhiệm của VKS (đã phê chuẩn lệnh gia hạn tạm giữ; phê chuẩn lệnh bắt giữ người trong trường hợp khẩn cấp…)","Số bị can VKS phê chuẩn lệnh bắt tạm giam","Số bị can VKS không phê chuẩn gia hạn tạm giam","Số bị can VKS yêu cầu CQĐT bắt tạm giam","Số bị can CQĐT đã bắt tạm giam theo yêu cầu của VKS","Số bị can VKS yêu cầu CQĐT truy nã","Số bị can CQĐT đã truy nã theo yêu cầu của VKS","Số trường hợp Viện kiểm sát hủy bỏ các biện pháp ngăn chặn.","Trong đó: - Số người VKS huỷ bỏ quyết định tạm giữ","- Số bị can VKS quyết định huỷ bỏ biện pháp tạm giam, thay thế bằng biện pháp ngăn chặn khác","Tr.đó: + Số bị can áp dụng biện pháp bảo lĩnh","+ Số bị can áp dụng biện pháp đặt tiền để bảo đảm","Số bị can VKS quyết định huỷ bỏ biện pháp tạm giam, thay thế bằng biện pháp ngăn chặn khác, sau đó bị can phạm tội mới","Số bị can VKS quyết định huỷ bỏ biện pháp tạm giam, thay thế bằng biện pháp ngăn chặn khác, sau đó bị can bỏ trốn","Số người bị tạm giữ có người bào chữa","Trong đó: - Luật sư","- Bào chữa viên nhân dân","- Trợ giúp viên pháp lý","Số bị can bị tạm giam có người bào chữa","Trong đó: - Luật sư","- Bào chữa viên nhân dân","- Trợ giúp viên pháp lý","1.2. Thực hành quyền công tố và kiểm sát việc áp dụng, thay đổi, huỷ bỏ các biện pháp cưỡng chế","Số người, bị can, bị cáo bị áp dụng biện pháp cưỡng chế","Trong đó: - Số bị can, bị cáo bị áp dụng biện pháp kê biên tài sản","- Số bị can, bị cáo bị áp dụng biện pháp phong toả tài khoản","II. Thực hành quyền công tố và kiểm sát việc khởi tố, điều tra vụ án hình sự","2.1. Thực hành quyền công tố và kiểm sát các hoạt động điều tra","Số vụ án còn lại của kỳ trước","Số vụ án mới nhận để điều tra lại","Số vụ án mới nhận lại để điều tra bổ sung (tính cả những vụ VKS trả theo yêu cầu của Tòa án)","Số vụ án được tách từ vụ án khác","Số vụ án nhập vào vụ án khác","Số vụ án tạm đình chỉ phục hồi điều tra trong kỳ","Trong đó: - Số vụ án phục hồi theo yêu cầu của VKS","Số bị can còn lại của kỳ trước","Số bị can mới nhận để điều tra lại","Số bị can mới nhận để điều tra bổ sung (tính cả những vụ VKS trả theo yêu cầu của Tòa án)","Số bị can được tách từ vụ án khác","Số bị can nhập vào vụ án khác","Số bị can tạm đình chỉ phục hồi điều tra trong kỳ","Trong đó: - Số bị can phục hồi theo yêu cầu của VKS","Số vụ án mới khởi tố","Số bị can mới khởi tố","Số vụ án nơi khác chuyển đến","Số bị can nơi khác chuyển đến","Số vụ án chuyển đi nơi khác","Số bị can chuyển đi nơi khác","Tổng số vụ án CQĐT thụ lý điều tra","Trong đó: - Số vụ án xác định trọng điểm","Tổng số bị can CQĐT thụ lý điều tra","Số vụ án xác định án trọng điểm trong kỳ thống kê","Số vụ án đủ điều kiện áp dụng thủ tục rút gọn theo quy định của pháp luật","Trong đó: Số vụ áp dụng thủ tục rút gọn","Số vụ án CQĐT đã giải quyết (đề nghị truy tố + đình chỉ)","Trong đó: - Số vụ án áp dụng thủ tục rút gọn","- Số vụ xác định án trọng điểm","Số bị can CQĐT đã giải quyết (đề nghị truy tố + đình chỉ)","Trong đó: - Số bị can có người bào chữa","Tr.đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","- Số bị can VKS đã trực tiếp hoặc tham gia hỏi cung bị can","Số vụ án đề nghị truy tố","Trong đó: - Số vụ án đã đề nghị truy tố ở kỳ thống kê trước (do trả hồ sơ điều tra bổ sung)","- Số vụ án quá thời hạn điều tra","Số bị can đề nghị truy tố","Trong đó: - Số đã đề nghị truy tố ở kỳ thống kê trước (do trả hồ sơ điều tra bổ sung)","- Số bị can khi phạm tội là đảng viên","Tr. đó: + Số bị can là đảng viên giữ chức vụ quản lý","- Số bị can quá thời hạn điều tra","Số vụ án CQĐT đình chỉ điều tra","Trong đó: - Số vụ án VKS trả hồ sơ cho CQĐT để điều tra bổ sung nhưng sau đó đình chỉ điều tra","- Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (K2 Đ155 BLTTHS)","- Không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm (theo K1,2 Đ157 BLTTHS) không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 01 tội.","- Số vụ án đình chỉ điều tra do người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)","- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)","- Số vụ án đình chỉ điều tra do bị can chết (theo K7 Đ157 BLTTHS)","- Số vụ án đình chỉ điều tra do bị can bị mắc bệnh tâm thần","- Số vụ án đình chỉ vì hết thời hạn điều tra mà không chứng minh được tội phạm (điểm b, khoản 1 Điều 230)","- Số vụ án đình chỉ điều tra do bị can được miễn TNHS theo K2 Đ91 BLHS","- Số vụ án đình chỉ điều tra do bị can được miễn trách nhiệm hình sự theo K1 Đ29 BLHS","Tr. đó: + Số vụ án tham nhũng, chức vụ","- Số vụ án đình chỉ điều tra do bị can được miễn trách nhiệm hình sự theo K2 Đ29 BLHS","Tr. đó: + Số vụ án tham nhũng, chức vụ","- Số vụ án đình chỉ điều tra do bị can được miễn TNHS theo K3 Đ29 BLHS","Số vụ án đình chỉ điều tra do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS, nhưng không có quyết định phục hồi","Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự","Số bị can CQĐT đình chỉ điều tra","Trong đó: - Số bị can VKS trả hồ sơ cho CQĐT để điều tra bổ sung nhưng sau đó đình chỉ điều tra","- Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (K2 Đ155 BLTTHS)","- Số bị can đình chỉ điều tra do không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm (theo K1,2 Đ157 BLTTHS), (không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 1 tội)","- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)","- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)","- Số bị can đình chỉ điều tra do bị can chết (theo K7 Đ157 BLTTHS)","- Số bị can đình chỉ vì hết thời hạn điều tra mà không chứng minh được bị can đã thực hiện tội phạm (theo điểm b K1 Đ230 BLTTHS)","- Bị can bị mắc bệnh tâm thần","- Số bị can đình chỉ điều tra theo K2 Đ91 BLHS","- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K1 Đ29 BLHS","Tr. đó: + Số bị can phạm tội tham nhũng, chức vụ","- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K2 Đ29 BLHS","Tr. đó: + Số bị can phạm tội tham nhũng, chức vụ","- Số bị can đình chỉ điều tra do được miễn TNHS theo K3 Đ29 BLHS","Số bị can đình chỉ điều tra do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can chết hoặc hết thời hiệu truy cứu trách nhiệm hình sự nhưng không có quyết định phục hồi","Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự","Số vụ án CQĐT tạm đình chỉ điều tra trong kỳ thống kê","Trong đó: - Chưa xác định được bị can","- Không biết rõ bị can đang ở đâu nhưng đã hết thời hạn điều tra vụ án (điểm a K1 Đ229 BLTTHS)","- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo theo điểm b K1 Đ229 BLTTHS","- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả nhưng đã hết thời hạn điều tra (theo điểm c K1 Đ229 BLTTHS)","- Do không thể kết thúc điều tra vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn điều tra","- Vì các lý do khác","Số bị can CQĐT tạm đình chỉ điều tra trong kỳ thống kê","Trong đó: - Khi không biết rõ bị can đang ở đâu nhưng đã hết thời hạn điều tra (điểm a K1 Đ229 BLTTHS)","- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo theo điểm b K1 Đ229 BLTTHS (có thể tạm đình chỉ trước khi hết thời hạn điều tra)","- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả nhưng đã hết thời hạn điều tra (điểm c K1 Đ229 BLTTHS)","- Do không thể kết thúc điều tra vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn điều tra","- Vì các lý do khác","- Số bị can có người bào chữa","Tr.đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","Tổng số vụ án CQĐT ra quyết định tạm đình chỉ điều tra tính đến cuối kỳ thống kê","Trong đó: - Số vụ tạm đình chỉ đã hết thời hiệu truy cứu trách nhiệm hình sự chưa được đình chỉ.","Tổng số bị can CQĐT ra quyết định tạm đình chỉ điều tra tính đến cuối kỳ thống kê","Số vụ án còn lại chưa kết thúc điều tra","Trong đó: - Số vụ án chưa kết thúc điều tra đã quá thời hạn luật định","Số bị can còn lại chưa kết thúc điều tra","Trong đó: - Số bị can có người bào chữa","Trong đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","2.2 Các hoạt động khác","Số vụ án VKS đã ban hành yêu cầu điều tra (Trong số vụ án khởi tố mới; phục hồi điều tra; trả hồ sơ điều tra lại)","Số bản yêu cầu điều tra của VKS đã ban hành trong kỳ thống kê","Số bản yêu cầu điều tra không được cơ quan điều tra thực hiện (toàn bộ)","Số vụ án về tham nhũng, kinh tế, chức vụ có đủ căn cứ để áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản nhưng CQĐT chưa áp dụng","Trong đó - Số vụ VKS đã ban hành văn bản yêu cầu CQĐT áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản","Số lần CQĐT thực hiện các hoạt động điều tra mà Kiểm sát viên trực tiếp kiểm sát theo Điều 42 Khoản d BLTTHS","Trong đó - Hoạt động khám nghiệm hiện trường","Tr.đó: + Số lần không tham gia","- Hoạt động khám nghiệm tử thi","Tr.đó: + Số lần không tham gia","- Hoạt động đối chất","Tr.đó: + Số lần không tham gia","- Hoạt động nhận dạng","Tr.đó: + Số lần không tham gia","- Hoạt động nhận biết giọng nói","Tr.đó: + Số lần không tham gia","- Hoạt động khám xét","Tr.đó: + Số lần không tham gia","- Hoạt động thực nghiệm điều tra","Tr.đó: + Số lần không tham gia","Số lần VKS trực tiếp tiến hành một số hoạt động điều tra trong giai đoạn điều tra","Trong đó: - Số lần VKS trực tiếp hỏi cung bị can","Số lần VKS tham gia hỏi cung bị can","Số vụ, việc VKS yêu cầu CQĐT, cơ quan được giao nhiệm vụ tiến hành một số hoạt động điều tra cung cấp tài liệu, chứng cứ để kiểm sát việc khởi tố","Số người VKS có văn bản yêu cầu CQĐT, cơ quan được giao nhiệm vụ tiến hành một số hoạt động điều tra tiếp tục cung cấp tài liệu, chứng cứ để xét phê chuẩn quyết định khởi tố bị can","Số vụ án VKS yêu cầu CQĐT huỷ bỏ quyết định khởi tố","Số người VKS yêu cầu CQĐT hủy bỏ QĐ khởi tố bị can","Số vụ án CQĐT đã huỷ bỏ quyết định khởi tố theo yêu cầu của VKS","Số người CQĐT hủy bỏ Quyết định khởi tố bị can theo yêu cầu của VKS","Số vụ án VKS yêu cầu CQĐT hủy bỏ quyết định thay đổi, bổ sung quyết định khởi tố vụ án hình sự","Số vụ án CQĐT hủy bỏ quyết định thay đổi, bổ sung quyết định khởi tố vụ án hình sự theo yêu cầu của VKS","Số vụ án VKS yêu cầu CQĐT thay đổi, bổ sung quyết định khởi tố","Số bị can VKS yêu cầu CQĐT thay đổi, bổ sung quyết định khởi tố","Số vụ án CQĐT đã thay đổi, bổ sung quyết định khởi tố theo yêu cầu của VKS","Số bị can CQĐT đã thay đổi, bổ sung quyết định khởi tố theo yêu cầu của VKS","Số vụ, việc VKS yêu cầu hủy bỏ quyết định không khởi tố","Số vụ, việc CQĐT chấp nhận và ban hành quyết định khởi tố vụ án theo yêu cầu của VKS","Số vụ án đủ căn cứ khởi tố nhưng cơ quan điều tra không khởi tố","Số bị can có đủ căn cứ khởi tố nhưng cơ quan điều tra không khởi tố","Số vụ án VKS yêu cầu CQĐT khởi tố","Số người VKS yêu cầu CQĐT khởi tố","Số vụ án CQĐT đã khởi tố theo yêu cầu của VKS","Số bị can CQĐT đã khởi tố theo yêu cầu của VKS","Số vụ án VKS khởi tố, yêu cầu CQĐT điều tra","Số bị can VKS khởi tố, yêu cầu CQĐT điều tra","Số vụ án VKS thay đổi, bổ sung quyết định khởi tố","Số bị can VKS thay đổi, bổ sung quyết định khởi tố","Số vụ án CQĐT huỷ bỏ quyết định đình chỉ điều tra đối với vụ án","Trong đó: - Số vụ án hủy theo yêu cầu của VKS","Số bị can CQĐT huỷ bỏ quyết định đình chỉ điều tra đối với bị can","Trong đó: - Số bị can hủy theo yêu cầu của VKS","Số vụ án CQĐT huỷ bỏ quyết định tạm đình chỉ điều tra vụ án","Trong đó: - Số vụ án hủy theo yêu cầu của VKS","Số bị can CQĐT huỷ bỏ quyết định tạm đình chỉ điều tra đối với bị can","Trong đó: - Số bị can hủy theo yêu cầu của VKS","Số lần VKS yêu cầu CQĐT trưng cầu giám định, giám định pháp y","Số vụ án CQĐT ra quyết định trưng cầu giám định, giám định pháp y theo yêu cầu của VKS","Số lần VKS không phê chuẩn lệnh khám xét","Số lần VKS không phê chuẩn lệnh thu giữ thư tín, điện tín, bưu kiện, bưu phẩm tại cơ quan, tổ chức bưu chính, viễn thông","Số vụ án áp dụng biện pháp điều tra tố tụng đặc biệt","Trong đó: - Ghi âm, ghi hình bí mật","- Nghe điện thoại bí mật","- Thu thập bí mật dữ liệu điện tử","Số vụ án VKS không phê chuẩn áp dụng biện pháp điều tra tố tụng đặc biệt","Trong đó: - Ghi âm, ghi hình bí mật","- Nghe điện thoại bí mật","- Thu thập bí mật dữ liệu điện tử","Số trường hợp VKS hủy bỏ các Quyết định không có căn cứ của CQĐT.","Trong đó: - Quyết định khởi tố vụ án","- Quyết định khởi tố bị can","- Quyết định thay đổi, bổ sung quyết định khởi tố vụ án","- Quyết định thay đổi, bổ sung quyết định khởi tố bị can","- Quyết định không khởi tố vụ án","Tr.đó: VKS cấp trên hủy bỏ","- Quyết định đình chỉ điều tra vụ án","Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định","- Quyết định đình chỉ điều tra bị can","Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định","- Quyết định tạm đình chỉ điều tra vụ án","Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định","- Quyết định tạm đình chỉ điều tra đối với bị can","Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định","- Quyết định áp dụng thủ tục rút gọn","Số vụ án CQĐT đình chỉ do không phạm tội hoặc miễn TNHS không có căn cứ bị hủy bỏ (bao gồm CQĐT tự hủy bỏ và VKS hủy bỏ)","Số bị can CQĐT đình chỉ do không phạm tội hoặc miễn TNHS không có căn cứ bị hủy bỏ (bao gồm CQĐT tự hủy bỏ và VKS hủy bỏ)","Số vụ án TĐC đủ căn cứ để ban hành quyết định xử lý theo quy định của pháp luật nhưng CQĐT chưa ra quyết định xử lý","Trong đó: - Số vụ án VKS tự ban hành hoặc có văn bản yêu cầu CQĐT ra quyết định xử lý","Số vụ án VKS gia hạn thời hạn điều tra","Trong đó: - Số vụ án gia hạn lần 1","- Số vụ án gia hạn lần 2","- Số vụ án gia hạn lần 3","Số bị can không áp dụng biện pháp tạm giam nhưng bỏ trốn phải ra Lệnh truy nã","Số trường hợp CQĐT không kịp thời khởi tố bị can, để người phạm tội bỏ trốn sau đó mới ra quyết định khởi tố bị can và ra lệnh truy nã bị can","Số bị can được VKS ra quyết định áp dụng biện pháp tư pháp bắt buộc chữa bệnh trong giai đoạn điều tra","Số báo cáo thỉnh thị VKS đã tiếp nhận","Số trả lời thỉnh thị đúng hạn","Số thông báo rút kinh nghiệm","II. Thực hành quyền công tố và kiểm sát hoạt động tư pháp trong giai đoạn truy tố","Số vụ án còn lại của kỳ trước","Số vụ án tạm đình chỉ được phục hồi để truy tố trong kỳ","Số vụ án mới nhận lại để điều tra bổ sung","Số vụ án được tách từ vụ án khác","Số vụ án nhập vào vụ án khác","Số bị can còn lại của kỳ trước","Số bị can tạm đình chỉ được phục hồi để truy tố trong kỳ","Số bị can mới nhận để điều tra bổ sung","Số bị can được tách từ vụ án khác","Số bị can nhập vào vụ án khác","Số vụ án mới thụ lý","Số bị can mới thụ lý","Số vụ án nhận lại do CQĐT hoàn lại sau khi ĐTBS","Số bị can nhận lại do CQĐT hoàn lại sau khi ĐTBS","Số vụ án nơi khác chuyển đến","Số bị can nơi khác chuyển đến","Số vụ án chuyển đi nơi khác","Số bị can chuyển đi nơi khác","Số vụ án VKS trả hồ sơ điều tra bổ sung trong kỳ (cả những vụ án do VKS trả hồ sơ để điều tra bổ sung theo yêu cầu của Tòa án) đến cuối kỳ chưa nhận lại","Số bị can VKS trả hồ sơ điều tra bổ sung trong kỳ (cả những bị can do VKS trả hồ sơ để điều tra bổ sung theo yêu cầu của Tòa án) đến cuối kỳ chưa nhận lại","Tổng số vụ án VKS thụ lý giải quyết","Tổng số bị can VKS thụ lý giải quyết","Số vụ án VKS đã giải quyết (truy tố + đình chỉ)","Trong đó: - Số vụ án áp dụng theo thủ tục rút gọn","- Số vụ án xác định trọng điểm","Số bị can VKS đã giải quyết (truy tố + đình chỉ)","Trong đó: - Số bị can có người bào chữa","Tr.đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","- Số bị can VKS đã trực tiếp hỏi cung bị can","Tr.đó: + Số bị can VKS đã trực tiếp hỏi cung trước khi ra Quyết định truy tố.","Số vụ án truy tố","Trong đó: - Số vụ án đã truy tố ở kỳ thống kê trước (do trả hồ sơ điều tra bổ sung)","- Số vụ án VKS cấp trên phân công VKS cấp dưới THQCT, KSXX sơ thẩm","- Số vụ án quá thời hạn đã quyết định truy tố","Số bị can truy tố","Trong đó: - Số bị can đã truy tố ở kỳ thống kê trước (do trả điều tra bổ sung)","- Số bị can VKS cấp trên phân công VKS cấp dưới THQCT, KSXX sơ thẩm","- Số bị can quá thời hạn đã quyết định truy tố","Số vụ án VKS quyết định không truy tố và ra quyết định đình chỉ","Tr.đó: - Số vụ án Toà án trả hồ sơ cho VKS để điều tra bổ sung nhưng sau đó đình chỉ","- Do bị hại rút yêu cầu khởi tố hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)","- Số vụ án đình chỉ do không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm theo K1,2 Đ157 BLTTHS, (không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 1 tội).","- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)","- Số vụ án đình chỉ do được miễn trách nhiệm hình sự theo K1 Đ29 BLHS","- Số vụ án đình chỉ do được miễn trách nhiệm hình sự theo K2 Đ29 BLHS","- Số vụ án đình chỉ do được miễn TNHS theo K3 Đ29 BLHS","Số vụ án VKS đình chỉ do trước đó đã ra quyết định tạm đình chỉ, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS nhưng không có quyết định phục hồi","Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự","Số bị can VKS quyết định không truy tố và ra quyết định đình chỉ vụ án đối với bị can","Trong đó: - Số bị can Toà án trả hồ sơ cho VKS để điều tra bổ sung nhưng sau đó đình chỉ","- Do bị hại rút yêu cầu khởi tố hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)","- Số bị can đình chỉ do không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm theo K1,2 Đ157 BLTTHS, (không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 1 tội).","- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)","- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)","- Số bị can đình chỉ do bị can chết (theo K7 Đ157 BLTTHS)","- Bị can bị mắc bệnh tâm thần","- Số bị can đình chỉ theo K2 Đ91 BLHS","- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K1 Đ29 BLHS","- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K2 Đ29 BLHS","- Số bị can đình chỉ do được miễn TNHS theo K3 Đ29 BLHS","- Vì lý do khác","- Số bị can phạm tội tham nhũng, chức vụ được miễn TNHS theo Điều 29 BLHS","Số bị can VKS đình chỉ do trước đó đã ra quyết định tạm đình chỉ, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS nhưng không có quyết định phục hồi","Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự","Số vụ án VKS tạm đình chỉ trong kỳ thống kê","Trong đó: - Khi bị can bỏ trốn mà không biết rõ bị can đang ở đâu nhưng đã hết thời hạn quyết định việc truy tố","- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo","- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp mà chưa có kết quả nhưng đã hết thời hạn quyết định việc truy tố","- Vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn quyết định việc truy tố","- Vì lý do khác","Số bị can VKS tạm đình chỉ trong kỳ thống kê","Trong đó: - Khi bị can bỏ trốn mà không biết rõ bị can đang ở đâu nhưng đã hết thời hạn quyết định việc truy tố","- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo","- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp mà chưa có kết quả nhưng đã hết thời hạn quyết định việc truy tố","- Vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn quyết định việc truy tố","- Vì các lý do khác","- Số bị can có người bào chữa","Tr.đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","Tổng số vụ án VKS tạm đình chỉ tính đến cuối kỳ thống kê","Tổng số bị can VKS tạm đình chỉ tính đến cuối kỳ thống kê","Số vụ án còn lại cuối kỳ chưa giải quyết","Trong đó: - Số chưa giải quyết đã quá thời hạn luật định","Số bị can còn lại cuối kỳ chưa giải quyết","Trong đó: - Số bị can có người bào chữa","Tr.đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","Số vụ án VKS gia hạn thời hạn quyết định việc truy tố","Số vụ án VKS trả hồ sơ cho CQĐT để điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)","Trong đó: - Số vụ án tham nhũng, chức vụ","- Còn thiếu chứng cứ","- Có căn cứ khởi tố bị can về một hay nhiều tội phạm khác","- Có đồng phạm hoặc người phạm tội khác nhưng chưa được khởi tố","- Có vi phạm nghiêm trọng thủ tục tố tụng","- Do phát sinh tình tiết mới hoặc lý do khác","- Số vụ án CQĐT không thực hiện, hoặc không thực hiện đầy đủ yêu cầu điều tra sau đó phải trả hồ sơ để điều tra bổ sung với chính lý do mà VKS đã yêu cầu","- Số vụ án VKS trả hồ sơ cho CQĐT yêu cầu điều tra bổ sung có trách nhiệm của VKS","Số vụ án CQĐT chấp nhận VKS trả hồ sơ điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)","Trong đó: - Còn thiếu chứng cứ","- Có căn cứ khởi tố bị can về một hay nhiều tội phạm khác","- Có đồng phạm hoặc người phạm tội khác nhưng chưa được khởi tố","- Có vi phạm nghiêm trọng thủ tục tố tụng","- Do phát sinh tình tiết mới hoặc lý do khác","Số bị can VKS trả hồ sơ cho cơ quan điều tra để điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)","Số bị can CQĐT chấp nhận VKS trả hồ sơ cho cơ quan điều tra để điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)","Số vụ án CQĐT không chấp nhận VKS trả hồ sơ điều tra bổ sung và có văn bản trả lời giữ nguyên quan điểm đề nghị truy tố (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)","Số vụ án VKS phải trả hồ sơ để điều tra bổ sung 2 lần","Số vụ án VKS phải trả hồ sơ để điều tra bổ sung trên 2 lần","Số lần VKS trực tiếp tiến hành một số hoạt động điều tra để quyết định việc truy tố","Trong đó: - Số lần VKS trực tiếp tiến hành hỏi cung bị can","Số Quyết định tố tụng của VKS cấp dưới không có căn cứ bị VKS cấp trên ra Quyết định hủy bỏ (QĐ ĐC, TĐC…)","Trong đó: - Quyết định đình chỉ vụ án","Tr.đó: + Đình chỉ do không phạm tội hoặc Miễn TNHS","- Quyết định đình chỉ bị can","Tr.đó: + Đình chỉ do không phạm tội hoặc Miễn TNHS","- Quyết định tạm đình chỉ vụ án","- Quyết định tạm đình chỉ bị can","Số bị can được VKS ra QĐ áp dụng biện pháp tư pháp bắt buộc chữa bệnh trong giai đoạn truy tố","Số báo cáo thỉnh thị VKS đã tiếp nhận","Số trả lời thỉnh thị đúng hạn","Số thông báo rút kinh nghiệm","Số bản kiến nghị của VKS yêu cầu khắc phục vi phạm trong hoạt động điều tra","Trong đó: Số bản kiến nghị yêu cầu CQĐT khắc phục vi phạm trong việc đình chỉ điều tra vụ án, bị can do không phạm tội và đình chỉ miễn trách nhiệm hình sự","Số bản kiến nghị được chấp nhận","Số bản kiến nghị không được chấp nhận","Số bản VKS yêu cầu, kiến nghị cơ quan, tổ chức, cá nhân có thẩm quyền xử lý người tham gia tố tụng vi phạm pháp luật","Số bản kiến nghị được chấp nhận","Số bản yêu cầu, kiến nghị không được chấp nhận","Số bản kiến nghị của VKS với cơ quan, tổ chức hữu quan áp dụng biện pháp phòng ngừa tội phạm và vi phạm pháp luật","Số bản kiến nghị được chấp nhận","Số bản kiến nghị không được chấp nhận","Số vụ án VKS Quyết định hủy bỏ quyết định đình chỉ điều tra (có thể trước và trong kỳ thống kê) sau đó CQĐT ra QĐ đình chỉ hoặc VKS ra quyết định giải quyết (truy tố, đình chỉ hoặc tạm đình chỉ) trong kỳ thống kê","Trong đó: - Số vụ án VKS ra quyết định truy tố"];DONG['03']=["Số vụ án còn lại của kỳ thống kê trước","Số vụ án hủy mới nhận để xét xử lại","Số vụ án điều tra bổ sung mới nhận lại","Số vụ án tạm đình chỉ đã phục hồi xét xử trong kỳ thống kê","Số bị cáo còn lại của kỳ thống kê trước","Số bị cáo hủy mới nhận để xét xử lại","Số bị can, bị cáo điều tra bổ sung mới nhận lại","Số bị cáo tạm đình chỉ đã phục hồi xét xử trong kỳ thống kê","Số vụ án mới thụ lý xét xử sơ thẩm","Trong đó: - Số vụ án VKS cấp trên phân công THQCT, KSXX","Tr.đó: + Do VKSND tối cao phân công","Số bị cáo mới thụ lý xét xử sơ thẩm","Trong đó: - Số bị cáo của vụ án VKS cấp trên phân công THQCT, KSXX","Tr. đó: + Do VKSND tối cao phân công","Số vụ TA trả hồ sơ điều tra bổ sung trong kỳ thống kê đến cuối kỳ chưa nhận lại","Số bị can trả hồ sơ điều tra bổ sung trong kỳ thống kê đến cuối kỳ chưa nhận lại","Tổng số vụ án Tòa án thụ lý xét xử sơ thẩm","Tổng số bị cáo Tòa án thụ lý xét xử sơ thẩm","Số vụ án tạm ngừng phiên toà (theo Đ251 BLTTHS)","Trong đó: - Cần phải xác minh, thu thập, bổ sung chứng cứ, tài liệu… (theo điểm a K1 Đ251 BLTTHS)","Số vụ án Tòa án hoãn phiên tòa (theo Đ297 BLTTHS)","Số vụ án đã xét xử sơ thẩm","Trong đó - Số vụ án có người bào chữa","Tr.đó: + Luật sư","- Số vụ án VKS cấp trên phân công THQCT, KSXX","Tr.đó: + Do VKSND tối cao phân công","- Số vụ án lãnh đạo VKS trực tiếp thực hành quyền công tố, kiểm sát xét xử sơ thẩm.","- Số vụ án xét xử theo thủ tục rút gọn","- Số vụ án xác định trọng điểm","- Số vụ án xét xử trực tuyến (Theo NQ 33/2021/QH15 của Quốc hội)","- Số phiên tòa phối hợp với Tòa án “số hóa hồ sơ” và công bố tài liệu, chứng cứ bằng hình ảnh tại phiên tòa","- Số phiên tòa VKS rút kinh nghiệm","Tr.đó: + Số phiên tòa VKS rút kinh nghiệm bằng hình thức trực tuyến","- Số vụ án VKS chuyển lại sau khi điều tra bổ sung","Số bị cáo đã xét xử sơ thẩm","Trong đó: - Số bị cáo có người bào chữa","Tr.đó: + Luật sư","+ Bào chữa viên nhân dân","+ Trợ giúp viên pháp lý","- Số bị cáo Toà án sơ thẩm tuyên không phạm tội","Tr.đó: + Số bị cáo mà trước đó VKS đã ra QĐ hủy bỏ QĐ đình chỉ điều tra của CQĐT","- Số bị cáo Tòa án xét xử tội danh khác với tội danh mà VKS đã truy tố","Tr.đó: + Tòa án xét xử về một tội danh khác nặng hơn tội danh VKS truy tố","+ Tòa án xét xử về một tội danh khác bằng tội danh VKS truy tố","+ Tòa án xét xử về một tội danh khác nhẹ hơn tội danh VKS truy tố","- Số bị cáo Tòa án xét xử theo khoản khác trong cùng điều luật mà VKS đã truy tố","Tr.đó: + Tòa án xét xử theo khoản khác nhẹ hơn trong cùng điều luật","+ Tòa án xét xử theo khoản khác nặng hơn trong cùng điều luật","- Số bị cáo Tòa án tuyên phạt hình phạt khác với đề nghị của Kiểm sát viên tại phiên tòa","Tr.đó: + Tòa án tuyên phạt hình phạt nặng hơn","+ Tòa án tuyên phạt hình phạt nhẹ hơn","Số vụ án Toà án đình chỉ","Trong đó: - Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)","- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu trách nhiệm hình sự (theo K3 Đ157 BLTTHS)","- Người mà hành vi phạm tội của họ đã có bản án hoặc quyết định đình chỉ vụ án có hiệu lực pháp luật (theo K4 Đ157 BLTTHS)","- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)","- Tội phạm đã được đại xá (theo K6 Đ157 BLTTHS)","- Người thực hiện hành vi nguy hiểm cho xã hội đã chết (theo K7 Đ157 BLTTHS)","- Vì lý do khác","Số vụ án đình chỉ do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS, nhưng không có quyết định phục hồi","Số bị cáo Toà án đình chỉ","Trong đó: - Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)","- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu trách nhiệm hình sự (theo K3 Đ157 BLTTHS)","- Người mà hành vi phạm tội của họ đã có bản án hoặc quyết định đình chỉ vụ án có hiệu lực pháp luật (theo K4 Đ157 BLTTHS)","- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)","- Tội phạm đã được đặc xá (theo K6 Đ157 BLTTHS)","- Người thực hiện hành vi nguy hiểm cho xã hội đã chết (theo K7 Đ157 BLTTHS)","- Vì lý do khác","Số bị cáo đình chỉ do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS, nhưng không có quyết định phục hồi","Số vụ án Tòa án tạm đình chỉ trong kỳ thống kê","Trong đó: - Do không biết rõ bị cáo đang ở đâu mà hết thời hạn chuẩn bị xét xử","- Khi có kết luận giám định tư pháp bị cáo bị tâm thần hoặc mắc bệnh hiểm nghèo (theo điểm b K1 Đ229 BLTTHS)","- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả (theo điểm c K1 Đ229 BLTTHS)","- Chờ kết quả xử lý văn bản pháp luật mà Toà án kiến nghị (theo điểm c K1 Đ281 BLTTHS)","- Vì lý do khác","Số bị cáo Tòa án tạm đình chỉ trong kỳ thống kê","Trong đó - Do không biết rõ bị cáo đang ở đâu mà hết thời hạn chuẩn bị xét xử (theo điểm b K1 Đ281 BLTTHS)","- Khi có kết luận giám định tư pháp bị cáo bị tâm thần hoặc mắc bệnh hiểm nghèo (theo điểm b K1 Đ229 BLTTHS)","- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả (theo điểm c K1 Đ229 BLTTHS)","- Chờ kết quả xử lý văn bản pháp luật mà Toà án kiến nghị (theo điểm c K1 Đ281 BLTTHS)","- Vì lý do khác","Tổng số vụ án Toà án tạm đình chỉ tính đến cuối kỳ thống kê","Tổng số bị cáo Toà án tạm đình chỉ tính đến cuối kỳ thống kê","Số vụ án còn lại chưa giải quyết","Trong đó: - Số vụ án còn lại chưa giải quyết đã quá hạn luật định","Số bị cáo còn lại chưa giải quyết","Trong đó: - Số bị cáo đã quá hạn tạm giam","Số vụ án Tòa án trả hồ sơ cho VKS để điều tra bổ sung","Trong đó: - Thiếu chứng cứ mà không thể bổ sung tại phiên tòa được (theo điểm a K1 Đ280 BLTTHS)","- Có căn cứ cho rằng ngoài hành vi mà VKS đã truy tố, bị can còn thực hiện hành vi khác mà BLHS quy định là tội phạm (theo điểm b K1 Đ280 BLTTHS)","- Có căn cứ cho rằng còn có đồng phạm khác hoặc có người khác thực hiện hành vi mà BLHS quy định là tội phạm liên quan đến vụ án nhưng chưa được khởi tố vụ án, khởi tố bị can (theo điểm c K1 Đ280 BLTTHS)","- Việc khởi tố, điều tra, truy tố vi phạm nghiêm trọng về thủ tục tố tụng (theo điểm d K1 Đ280 BLTTHS)","- Khi có căn cứ cho rằng bị can hoặc bị cáo phạm tội khác nặng hơn tội danh mà VKS đã truy tố (theo K3 Đ298 BLTTHS)","- Do phát sinh tình tiết mới hoặc lý do khác","- Số vụ án Tòa án trả hồ sơ để điều tra bổ sung do CQĐT không thực hiện hoặc thực hiện không đầy đủ yêu cầu điều tra của VKS","- Số vụ án VKSND tối cao phân công Viện kiểm sát cấp dưới thực hành quyền công tố và kiểm sát xét xử sơ thẩm","- Số vụ án Tòa án trả hồ sơ để điều tra bổ sung có trách nhiệm của Viện kiểm sát","Số vụ án VKS chấp nhận Tòa án trả hồ sơ VKS điều tra bổ sung","Trong đó: - Thiếu chứng cứ mà không thể bổ sung tại phiên tòa được (theo điểm a K1 Đ280 BLTTHS)","- Có căn cứ cho rằng ngoài hành vi mà VKS đã truy tố, bị can còn thực hiện hành vi khác mà BLHS quy định là tội phạm (theo điểm b K1 Đ280 BLTTHS)","- Có căn cứ cho rằng còn có đồng phạm khác hoặc có người khác thực hiện hành vi mà BLHS quy định là tội phạm liên quan đến vụ án nhưng chưa được khởi tố vụ án, khởi tố bị can (theo điểm c K1 Đ280 BLTTHS)","- Việc khởi tố, điều tra, truy tố vi phạm nghiêm trọng về thủ tục tố tụng (theo điểm d K1 Đ280 BLTTHS)","- Khi có căn cứ cho rằng bị can hoặc bị cáo phạm tội khác nặng hơn tội danh mà VKS đã truy tố (theo K3 Đ298 BLTTHS)","- Do phát sinh tình tiết mới hoặc lý do khác","- Số vụ do VKS đề nghị trả hồ sơ để điều tra bổ sung","Số vụ án VKS chấp nhận Tòa án trả hồ sơ ĐTBS, sau đó VKS thay đổi quan điểm truy tố","Số vụ án VKS chấp nhận Tòa án trả hồ sơ ĐTBS, sau đó có văn bản trả lời giữ nguyên quan điểm truy tố","Trong đó: - Số vụ án VKS tự tiến hành điều tra bổ sung, sau đó có văn bản trả lời giữ nguyên quan điểm truy tố","Số vụ án VKS không chấp nhận Tòa án trả hồ sơ ĐTBS và có văn bản trả lời giữ nguyên quan điểm truy tố","Trong đó: - Số vụ do VKSND tối cao phân công","Số bị cáo Toà án trả hồ sơ cho VKS để điều tra bổ sung","Trong đó: Số bị cáo phạm tội tham nhũng, chức vụ","Số bị cáo VKS chấp nhận Toà án trả hồ sơ để điều tra bổ sung","Số vụ án Tòa án trả bổ sung 2 lần","Số vụ án Tòa án trả bổ sung trên 2 lần","Số vụ án VKS rút toàn bộ quyết định truy tố","Trong đó: - Số vụ án VKS rút truy tố của VKS cấp dưới","- Số vụ án VKS rút truy tố trước khi mở phiên tòa","Tr. đó: + Số vụ đề nghị tòa đình chỉ vụ án","Số bị can, bị cáo VKS rút toàn bộ quyết định truy tố","Trong đó: - Số bị can, bị cáo VKS cấp trên rút truy tố của VKS cấp dưới","- Số bị can VKS rút truy tố trước khi mở phiên tòa","Số vụ án VKS rút một phần quyết định truy tố","Trong đó: - VKS cấp trên rút truy tố của VKS cấp dưới","- Số vụ án VKS rút một phần quyết định truy tố trước khi mở phiên tòa","Số bị can, bị cáo VKS rút một phần quyết định truy tố","Trong đó: - VKS cấp trên rút truy tố của VKS cấp dưới","- Số bị can, bị cáo VKS rút một phần quyết định truy tố trước khi mở phiên tòa","Số vụ án VKS huỷ quyết định rút quyết định truy tố","Số bị can, bị cáo VKS huỷ quyết định rút quyết định truy tố","Số biên bản phiên tòa không được Kiểm sát viên kiểm sát theo quy định (không lập phiếu kiểm sát)","Số biên bản phiên tòa phải sửa đổi bổ sung theo yêu cầu của Viện kiểm sát","Số bản án, Quyết định sơ thẩm VKS không kiểm sát theo quy định của pháp luật (không lập phiếu kiểm sát)","Số bị can, bị cáo tòa xét xử theo tội danh khác với tội danh VKS đã truy tố (truy tố sai tội danh, bản án đã có hiệu lực pháp luật trong kỳ thống kê)","Số bị cáo tòa tuyên không phạm tội và không có kháng nghị kháng cáo (thời hạn hết KN, KC trong kỳ thống kê); hoặc có KN, KC nhưng HĐXX không chấp nhận","Số Quyết định kháng nghị phúc thẩm đối với BA, QĐ của Toà án cùng cấp","Trong đó: - Số kháng nghị do bị cáo phạm tội tham nhũng được hưởng án treo","Số Báo cáo đề nghị VKS cấp trên kháng nghị phúc thẩm","Số Báo cáo đề nghị VKS có thẩm quyền kháng nghị giám đốc thẩm, tái thẩm","Số vụ án về tham nhũng, kinh tế, chức vụ có đủ căn cứ để áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản nhưng Tòa án không ra lệnh áp dụng biện pháp cưỡng chế kê biên tài sản hoặc phong tỏa tài khoản.","Trong đó: Số vụ án VKS đã ban hành văn bản yêu cầu tòa án áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản","Số báo cáo thỉnh thị VKS đã tiếp nhận trong kỳ thống kê","Số công văn trả lời báo cáo thỉnh thị đúng hạn","Số thông báo rút kinh nghiệm","Số bản kiến nghị của VKS với Toà án yêu cầu khắc phục vi phạm trong hoạt động xét xử sơ thẩm","Số bản kiến nghị được chấp nhận","Số bản kiến nghị không được chấp nhận","Số bản kiến nghị của VKS với cơ quan, tổ chức hữu quan áp dụng biện pháp phòng ngừa tội phạm và vi phạm pháp luật trong hoạt động quản lý","Số bản kiến nghị được chấp nhận","Số bản kiến nghị không được chấp nhận"];
+/* ===== SỔ THỤ LÝ ÁN HÌNH SỰ: giao diện ===== */
+const DV=()=>G.goc().donvi||'';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const trong=()=>({ver:1,caidat:{canhbao:7},ksv:[],vu:[],tay:{},bo:[]});
+let D, UNDO=[], REDO=[];
+const lay=()=>{ const g=G.goc(); D=g.an??=trong(); D.caidat??={canhbao:7}; D.caidat.canhbao??=7; D.tay??={}; D.ksv??=[]; D.bo??=[]; D.vu??=[]; return D; };
+const thangNay=()=>todayISO().slice(0,7);
+const V0={tab:'DT',q:'',ksv:'',loc:'',bieu:'02',kieu:'thang',thang:thangNay(),tu:'',den:'',chiCo:false};
+const TABS=[['DT','Điều tra'],['TT','Truy tố'],['XX','Xét xử'],['TDC','Tạm đình chỉ'],['XONG','Đã kết thúc'],['BIEU','Biểu thống kê'],['CD','Dữ liệu và cài đặt']];
+const tenDau=s=>(VAO[s.loai]?.[0]||TENVAO[s.loai]||s.loai)+(s.loai==='TON'||s.loai==='CD'||s.loai==='TACH'?` (${GD[s.st]})`:'');
+const tenVao=(k,st)=>k==='M'?{DT:'Khởi tố',TT:'Nhận hồ sơ đề nghị truy tố',XX:'Nhận hồ sơ truy tố'}[st]:TENVAO[k]||'';
+const TENVAO={M:'Khởi tố',HL:'Nhận lại sau điều tra bổ sung',DTBS:'Điều tra bổ sung',DTBS1:'Điều tra bổ sung (Tòa án trả)',DTBS2:'Điều tra bổ sung (VKS trả)',DTBS_TA:'Tòa án trả hồ sơ',PH:'Phục hồi',CD:'Nơi khác chuyển đến',DTL:'Điều tra lại',TC:'Cấp trên phân công',HX:'Xét xử lại',TON:'Đang giải quyết',TACH:'Tách từ vụ khác'};
+
+function luu(){ G.luu(); }
+function doi(viec,fn,ten){ if(G.chiXem()){ ve(); return bao('Tài khoản này chỉ được xem, không sửa được.'); } lay(); const s=JSON.stringify(D); fn(); UNDO.push({s,ten:ten||viec||'thay đổi'}); if(UNDO.length>60) UNDO.shift(); REDO=[]; luu(); ve(); if(viec) bao(viec,true); }
+function buoc(tu,sang,chu){ if(G.chiXem()) return; lay(); const m=tu.pop(); if(!m) return; sang.push({s:JSON.stringify(D),ten:m.ten}); D=JSON.parse(m.s); G.goc().an=D; luu(); ve(); bao(`${chu}: ${m.ten.replace(/\.$/,'')}`); }
+const hoantac=()=>buoc(UNDO,REDO,'Đã hoàn tác'), lamlai=()=>buoc(REDO,UNDO,'Đã làm lại');
+let _bt; function bao(t,coUndo){ const b=$('#anBao'); b.innerHTML=`<span>${esc(t)}</span>${coUndo?'<button data-a="undo">Hoàn tác</button>':''}`; b.classList.add('hien'); clearTimeout(_bt); _bt=setTimeout(()=>b.classList.remove('hien'),5000); }
+
+/* ---- trạng thái ---- */
+const tinhAll=()=>D.vu.map(V=>({V,r:chayVu(V)}));
+const conLai=h=>h?diffDays(h,todayISO())+1:null;
+const mauHan=(c,r)=>c==null?'':c<1?'den':c<=D.caidat.canhbao?'do':r.gh.length?'xanh':'';
+const tenToi=V=>[V.dieu?`Điều ${V.dieu}`:'',V.toi].filter(Boolean).join(' – ');
+const tenBc=V=>V.bc.map(b=>b.ten).join(', ');
+const vuCo=(r,tt)=>Object.values(r.b).some(x=>x.tt===tt);
+function phan(){
+  const a=tinhAll(), o={DT:[],TT:[],XX:[],TDC:[],XONG:[]};
+  for(const x of a){ if(!x.r.v) continue; const {st,tt}=x.r.v; if(tt==='dang') o[st].push(x); if(tt==='tdc'||vuCo(x.r,'tdc')) o.TDC.push(x); if((tt==='xong'||tt==='di')&&!vuCo(x.r,'tdc')) o.XONG.push(x); }
+  return o;
+}
+const timKsv=(x,f)=>(!f.q||fold([x.V.ten,x.V.dieu,x.V.toi,x.V.ksv,x.V.soKt,tenBc(x.V)].join(' ')).includes(fold(f.q)))&&(!f.ksv||fold(x.V.ksv)===fold(f.ksv));
+
+/* ---- vẽ ---- */
+function ve(){
+  lay();
+  const p=phan(), dem={DT:p.DT.length,TT:p.TT.length,XX:p.XX.length,TDC:p.TDC.length,XONG:p.XONG.length};
+  $('#anTabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${V0.tab===k}" data-tab="${k}">${n}${k in dem?` <b>${dem[k]}</b>`:''}</button>`).join('');
+  for(const [id,a,n] of [['#anUndo',UNDO,'Hoàn tác'],['#anRedo',REDO,'Làm lại']]){ const b=$(id), m=a.at(-1); b.disabled=!m; b.title=m?`${n}: ${m.ten}`:`Chưa có gì để ${n.toLowerCase()}`; }
+  document.body.dataset.antab=V0.tab;
+  if(['DT','TT','XX'].includes(V0.tab)) veGd(V0.tab,p[V0.tab]); else if(V0.tab==='TDC') veTdc(p.TDC); else if(V0.tab==='XONG') veXong(p.XONG); else if(V0.tab==='BIEU') veBieu(); else veCd();
+}
+const oTim=()=>`<label class="tim"><span class="an">Tìm</span><input type="search" data-f="q" value="${esc(V0.q)}" placeholder="Tìm tên vụ án, bị can, điều luật, Kiểm sát viên…"></label>`;
+const chonKsv=()=>{ const ds=[...new Set(D.vu.map(V=>V.ksv).filter(Boolean))].sort(); return ds.length?`<select data-f="ksv" aria-label="Kiểm sát viên"><option value="">Tất cả Kiểm sát viên</option>${ds.map(k=>`<option ${k===V0.ksv?'selected':''}>${esc(k)}</option>`).join('')}</select>`:''; };
+const inDau=t=>`<div class="indau"><p>VIỆN KIỂM SÁT NHÂN DÂN<br><b>${esc(DV().replace(/^VKSND\s*/i,'').toUpperCase())}</b></p><h2>${esc(t)}</h2><p>Tính đến ngày ${vn(todayISO())}</p></div>`;
+const batDau=()=>`<div class="rong dau0"><h2>Bắt đầu sổ thụ lý án hình sự</h2><p>Tin báo có kết quả khởi tố từ ngày ${vn(D.tuNgay)} sẽ tự chuyển sang đây. Vụ án đang giải quyết từ trước thì bấm Thụ lý vụ án, chọn cách thụ lý “Đang có từ trước khi dùng phần mềm” để đưa vào đúng giai đoạn.</p><div class="nutn"><button class="chinh" data-a="them">Thụ lý vụ án</button></div></div>`;
+
+function veGd(st,ds){
+  const cho=st==='DT'?tinCho().length:0, dai=cho?`<div class="vl khongin cho"><span><b>${cho} tin báo đã khởi tố</b> chưa có trong sổ án (khởi tố trước ngày ${vn(D.tuNgay)} hoặc đã bỏ qua).</span><button class="phu nho2" data-a="tinCho">Xem và đưa vào sổ</button></div>`:'';
+  if(!D.vu.length){ $('#anMan').innerHTML=dai+batDau(); return; }
+  const a=ds.map(x=>{ const h=tinhHanVu(x.V,x.r), c=conLai(h); return {...x,h,c,m:mauHan(c,x.r)}; }).sort((x,y)=>(x.h||'9')<(y.h||'9')?-1:1);
+  const nb=a.reduce((s,x)=>s+Object.values(x.r.b).filter(b=>b.tt==='dang'&&b.st===st).length,0), d=m=>a.filter(x=>x.m===m).length;
+  const f=a.filter(x=>timKsv(x,V0)&&(!V0.loc||x.m===V0.loc));
+  $('#anMan').innerHTML=dai+`<section class="phep"><div class="so"><strong>${a.length}</strong><span>Vụ án đang ${GD[st].toLowerCase()}</span></div><div class="so"><strong>${nb}</strong><span>${st==='XX'?'Bị cáo':'Bị can'}</span></div><div class="so den"><strong>${d('den')}</strong><span>Quá hạn</span></div><div class="so do"><strong>${d('do')}</strong><span>Sắp hết hạn (≤ ${D.caidat.canhbao} ngày)</span></div><div class="so"><strong>${d('xanh')}</strong><span>Đã gia hạn</span></div></section>
+  <div class="thanh"><div class="nhom" role="group" aria-label="Lọc theo thời hạn">${[['','Tất cả',a.length],['den','Quá hạn',d('den')],['do','Sắp hết hạn',d('do')],['xanh','Đã gia hạn',d('xanh')]].map(([k,n,s])=>`<button data-loc="${k}" aria-pressed="${V0.loc===k}" class="${k}">${k?'<u></u>':''}${n} <b>${s}</b></button>`).join('')}</div>${oTim()}${chonKsv()}<button class="phu" data-a="in">In danh sách</button></div>
+  ${inDau(`Danh sách vụ án đang ${GD[st].toLowerCase()}`)}
+  <div class="bang"><table class="ds"><thead><tr><th>STT</th><th>Vụ án</th><th>Nhận hồ sơ</th><th>Kiểm sát viên</th><th>Hết hạn</th><th>Còn lại</th><th class="khongin"></th></tr></thead><tbody>
+  ${f.map((x,i)=>`<tr data-vu="${x.V.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="xem">${esc(x.V.ten)}</button><small>${x.V.tin?'<em class="nhan">Từ tin báo</em> ':''}${!x.V.ltp?'<em class="nhan do2">Chưa có loại tội phạm</em> ':''}${esc(tenToi(x.V))}${x.V.bc.length?` · ${x.V.bc.filter(b=>x.r.b[b.id]?.tt==='dang'&&x.r.b[b.id].st===st).map(b=>esc(b.ten)).join(', ')}`:' · chưa có bị can'}</small></td>
+  <td class="g" data-l="Nhận hồ sơ">${vn(x.r.vaoGd.ngay)}<small>${tenVao(x.r.vaoGd.k,st)}</small></td><td data-l="Kiểm sát viên">${esc(x.V.ksv)||'–'}</td>
+  <td class="g han" data-l="Hết hạn">${vn(x.h)||'–'}${x.r.gh.length?`<small>gia hạn ${x.r.gh.length} lần, hạn đầu ${vn(hanDau(x.V,x.r))}</small>`:''}</td>
+  <td class="cl" data-l="Còn lại">${x.c==null?'–':`<span class="the ${x.m}">${x.c<1?`Quá ${1-x.c} ngày`:`${x.c} ngày`}</span>`}</td><td class="khongin"><button class="chinh nho2" data-a="xuly">Xử lý</button></td></tr>`).join('')
+  ||`<tr><td colspan="7">${`<div class="rong">${a.length?'Không có vụ án nào khớp bộ lọc.':`Chưa có vụ án nào đang ${GD[st].toLowerCase()}.`}</div>`}</td></tr>`}</tbody></table></div>`;
+}
+function veTdc(ds){
+  const f=ds.filter(x=>timKsv(x,V0));
+  $('#anMan').innerHTML=`<div class="thanh">${oTim()}${chonKsv()}<button class="phu" data-a="in">In danh sách</button></div>${inDau('Danh sách vụ án, bị can tạm đình chỉ')}
+  <div class="bang"><table class="ds"><thead><tr><th>STT</th><th>Vụ án</th><th>Giai đoạn</th><th>Tạm đình chỉ</th><th>Hết thời hiệu</th><th class="khongin"></th></tr></thead><tbody>
+  ${f.map((x,i)=>{ const t=[...x.V.sk].reverse().find(s=>s.loai==='TDC'||s.loai==='TON'&&s.tt==='tdc'), bc=x.V.bc.filter(b=>x.r.b[b.id]?.tt==='tdc'), st=bc[0]?x.r.b[bc[0].id].st:x.r.v.st, hh=hetThoiHieu(x.V);
+    return `<tr data-vu="${x.V.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="xem">${esc(x.V.ten)}</button><small>${esc(tenToi(x.V))}${bc.length?' · '+bc.map(b=>esc(b.ten)).join(', '):''}${x.r.v.tt==='dang'?' · vụ án vẫn đang giải quyết với bị can khác':''}</small></td><td data-l="Giai đoạn">${GD[st]}</td>
+    <td data-l="Tạm đình chỉ">${vn(t?.ngay)}<small>${esc(TDL[t?.lyDo]?.[0]||'')}${t?.so?' · QĐ '+esc(t.so):''}</small></td><td class="g" data-l="Hết thời hiệu">${hh?`<span class="${hh<=todayISO()?'the den':''}">${vn(hh)}</span>`:'<small>Chưa có ngày phạm tội</small>'}</td>
+    <td class="khongin nutd"><button class="phu nho2" data-a="ph">Phục hồi</button> <button class="phu nho2" data-a="dct">Đình chỉ</button></td></tr>`; }).join('')||`<tr><td colspan="6"><div class="rong">Không có vụ án nào đang tạm đình chỉ.</div></td></tr>`}</tbody></table></div>`;
+}
+const ketQua=(V,r)=>{ const s=[...V.sk].reverse().find(s=>['XX','DC','DCT','NHAP','CDI','TT'].includes(s.loai)); return s?`${tenSk(s.loai,r.v.st)} ${vn(s.ngay)}`:''; };
+function veXong(ds){
+  const f=ds.filter(x=>timKsv(x,V0)).sort((a,b)=>(b.V.sk.at(-1).ngay).localeCompare(a.V.sk.at(-1).ngay));
+  $('#anMan').innerHTML=`<div class="thanh">${oTim()}${chonKsv()}<button class="phu" data-a="in">In danh sách</button></div>${inDau('Danh sách vụ án đã kết thúc')}
+  <div class="bang"><table class="ds"><thead><tr><th>STT</th><th>Vụ án</th><th>Kết quả</th><th>Kiểm sát viên</th></tr></thead><tbody>
+  ${f.map((x,i)=>`<tr data-vu="${x.V.id}"><td class="g" data-l="STT">${i+1}</td><td class="nd"><button class="ten" data-a="xem">${esc(x.V.ten)}</button><small>${x.V.tin?'<em class="nhan">Từ tin báo</em> ':''}${!x.V.ltp?'<em class="nhan do2">Chưa có loại tội phạm</em> ':''}${esc(tenToi(x.V))}${x.V.bc.length?' · '+esc(tenBc(x.V)):''}</small></td><td data-l="Kết quả">${esc(ketQua(x.V,x.r))}</td><td data-l="Kiểm sát viên">${esc(x.V.ksv)||'–'}</td></tr>`).join('')||`<tr><td colspan="4"><div class="rong">Chưa có vụ án nào kết thúc.</div></td></tr>`}</tbody></table></div>`;
+}
+
+/* ---- hộp thoại ---- */
+const H=$('#anHop');
+function mo(html,ok,dl){ lay(); H.innerHTML=html; H._ok=ok; H._D=D; Object.assign(H.dataset,{sk:''},dl||{}); if(!H.open) H.showModal(); $('[autofocus]',H)?.focus(); }
+const dong=()=>H.close();
+const dau=(t,p='')=>`<header><h2>${t}</h2>${p?`<p>${p}</p>`:''}</header>`;
+const chan=(ok,x='')=>`<p class="loi" role="alert"></p><footer>${x}<span></span><button type="button" class="phu" data-a="dong">Đóng</button>${ok?`<button class="chinh">${ok}</button>`:''}</footer>`;
+const oNgay=(n,v,l,bb)=>`<label><span>${l}</span><span class="ngay"><input name="${n}" inputmode="numeric" autocomplete="off" placeholder="ngày/tháng/năm" value="${vn(v)}" ${bb?'required':''}><button type="button" data-a="lich" aria-label="Chọn trên lịch">Lịch</button><input type="date" tabindex="-1" aria-hidden="true"></span></label>`;
+const oChon=(n,l,ds,v,x="")=>`<label><span>${l}</span><select name="${n}" ${x}>${ds.map(([k,t])=>`<option value="${k}" ${String(v??'')===String(k)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const oTich=(n,l,v,x='')=>`<label class="tich"><input type="checkbox" name="${n}" ${v?'checked':''} ${x}> ${l}</label>`;
+const oChu=(n,l,v,x="")=>`<label><span>${l}</span><input name="${n}" value="${esc(v??'')}" ${x}></label>`;
+const nsVn=v=>/^\d{4}$/.test(v||'')?v:vn(v);
+const docNs=v=>{ v=gon(v); return !v?'':/^\d{4}$/.test(v)?v:parseDate(v); };
+const TDHV=[['','Chưa rõ'],[0,'Không biết chữ'],[1,'Tiểu học'],[2,'Trung học cơ sở'],[3,'Trung học phổ thông'],[4,'Đại học trở lên']];
+/* khối nhập một bị can */
+function khoiBc(b={},i){
+  return `<fieldset class="bcb" data-i="${i}" data-id="${b.id||''}"><legend>Bị can ${i+1}</legend>
+  <div class="dong ba">${oChu('','Họ tên',b.ten,'data-k="ten"')}<label>Ngày sinh <small>(hoặc năm sinh)</small><input data-k="ns" value="${nsVn(b.ns)}" placeholder="dd/mm/yyyy"></label>${oChon('','Giới tính',[['nam','Nam'],['nu','Nữ']],b.gt,'data-k="gt"')}</div>
+  <div class="dong ba">${oChon('','Trình độ học vấn',TDHV,b.hv,'data-k="hv"')}${oChon('','Tiền án',[['','Không'],['tp','Tái phạm'],['tpnh','Tái phạm nguy hiểm']],b.tp,'data-k="tp"')}${oChon('','Người bào chữa',[['','Không có'],['ls','Luật sư'],['bcv','Bào chữa viên nhân dân'],['tgv','Trợ giúp viên pháp lý']],b.bchua,'data-k="bchua"')}</div>
+  <div class="dong ba">${oChu('','Điều luật riêng <small>(nếu khác vụ án)</small>',b.dieu,'data-k="dieu" inputmode="numeric"')}${oChon('','Loại tội phạm riêng',[['','Như vụ án'],...Object.entries(LTP)],b.ltp,'data-k="ltp"')}${oChu('','Ngày phạm tội riêng',vn(b.ngayPt),'data-k="ngayPt" placeholder="dd/mm/yyyy"')}</div>
+  <div class="tichs">${[['tg','Bị tạm giam'],['dt','Dân tộc thiểu số'],['dv','Đảng viên'],['ql','Đảng viên giữ chức vụ quản lý'],['nn','Người nước ngoài, không quốc tịch'],['pn','Là pháp nhân']].map(([k,t])=>oTich('',t,b[k],`data-k="${k}"`)).join('')}</div>
+  <details class="them1"><summary>Nếu dưới 18 tuổi (Biểu 13)</summary><div class="tichs">${[['lt','Đi lang thang'],['lh','Bố mẹ đã ly hôn'],['mc','Mồ côi bố, mẹ'],['kt','Khuyết tật, tàn tật'],['ng','Nghiện ma túy'],['dp','Đồng phạm với người từ đủ 18 tuổi'],['xg','Do người từ đủ 18 tuổi xúi giục']].map(([k,t])=>oTich('',t,b[k],`data-k="${k}"`)).join('')}</div></details>
+  <button type="button" class="lk xoa1" data-a="boBc">Bỏ bị can này</button></fieldset>`;
+}
+function docBc(el){
+  const o={}, g=k=>$(`[data-k="${k}"]`,el);
+  for(const k of ['ten','gt','hv','tp','bchua','dieu','ltp']) o[k]=gon(g(k).value);
+  o.ns=docNs(g('ns').value); o.ngayPt=gon(g('ngayPt').value)?parseDate(g('ngayPt').value):'';
+  for(const k of ['tg','dt','dv','ql','nn','pn','lt','lh','mc','kt','ng','dp','xg']) o[k]=g(k).checked||undefined;
+  if(o.hv==='') delete o.hv; for(const k in o) if(o[k]===''||o[k]===undefined) delete o[k];
+  return o;
+}
+function khoiBh(h={},i){
+  return `<fieldset class="bhb" data-i="${i}"><legend>Bị hại ${i+1}</legend><div class="dong ba"><label>Ngày sinh<input data-k="ns" value="${nsVn(h.ns)}" placeholder="dd/mm/yyyy"></label>${oChon('','Giới tính',[['nam','Nam'],['nu','Nữ']],h.gt,'data-k="gt"')}${oChon('','Quan hệ với bị can',[['','Chưa rõ'],[1,'Người thân thích'],[2,'Người lệ thuộc'],[3,'Người quen biết'],[4,'Quen biết qua mạng'],[5,'Không quen biết']],h.qh,'data-k="qh"')}</div>
+  <div class="tichs">${[['dt','Dân tộc thiểu số'],['kt','Người khuyết tật'],['lt','Sống lang thang']].map(([k,t])=>oTich('',t,h[k],`data-k="${k}"`)).join('')}${[['h1','Làm bị hại chết'],['h2','Làm bị hại tự sát'],['h3','Làm bị hại có thai']].map(([k,t])=>oTich('',t,(h.hq||[]).includes(k),`data-hq="${k}"`)).join('')}</div><button type="button" class="lk xoa1" data-a="boBh">Bỏ bị hại này</button></fieldset>`;
+}
+const docBh=el=>{ const g=k=>$(`[data-k="${k}"]`,el); return {ns:docNs(g('ns').value),gt:g('gt').value,qh:g('qh').value,dt:g('dt').checked||undefined,kt:g('kt').checked||undefined,lt:g('lt').checked||undefined,hq:$$('[data-hq]:checked',el).map(x=>x.dataset.hq)}; };
+
+/* thụ lý, sửa vụ án */
+function formVu(V,moi){
+  V=V||{ten:'',dieu:'',toi:'',ltp:'',ksv:'',bc:[{}],bh:[],sk:[]};
+  const vao=moi?`<fieldset class="khung"><legend>Thụ lý</legend><div class="dong ba">${oChon('loai','Cách thụ lý',Object.entries(VAO).map(([k,x])=>[k,x[0]]),V._loai||'M','data-doi="vao"')}${oChon('st','Giai đoạn',Object.entries(GD),'DT','data-doi="vao"')}${oChon('tt','Tình trạng',[['dang','Đang giải quyết'],['tdc','Đang tạm đình chỉ']],'dang','data-doi="vao"')}</div>
+   <div class="dong">${oNgay('ngay',V._ngay||todayISO(),'<span id="tenNgay">Ngày khởi tố vụ án</span>',true)}<span id="oGd">${oNgay('ngayGd','','Ngày nhận hồ sơ ở giai đoạn này <small>(để tính hạn)</small>')}</span></div>
+   <p class="goiy" id="goiyVao"></p></fieldset>`:'';
+  mo(`<form method="dialog" class="rong2">${dau(moi?'Thụ lý vụ án':'Sửa thông tin vụ án')}${vao}
+  <label>Tên vụ án<textarea name="ten" rows="2" required ${moi?'autofocus':''} placeholder="Ví dụ: Trộm cắp tài sản xảy ra tại phường Ba Đồn ngày 10/11/2026">${esc(V.ten)}</textarea></label>
+  <div class="dong ba">${oChu('dieu','Điều luật (BLHS)',V.dieu,'inputmode="numeric" required list="dsDieu"')}${oChu('toi','Tội danh',V.toi,'list="dsToi"')}${oChon('ltp','Loại tội phạm',[['','Chọn…'],...Object.entries(LTP)],V.ltp,'required')}</div>
+  <div class="dong ba">${oNgay('ngayKt',V.ngayKt,'Ngày khởi tố vụ án')}${oChu('soKt','Số quyết định khởi tố',V.soKt)}${oNgay('ngayPt',V.ngayPt,'Ngày phạm tội <small>(tính tuổi, thời hiệu)</small>')}</div>
+  <div class="dong ba">${oChu('cqdt','Cơ quan điều tra',V.cqdt??'Cơ quan CSĐT Công an tỉnh Quảng Trị','list="dsCq"')}${oChu('ksv','Kiểm sát viên',V.ksv,'list="dsKsv"')}${oChu('ghichu','Ghi chú',V.ghichu)}</div>
+  <div class="tichs">${oTich('td','Án trọng điểm',V.td)}${oTich('rg','Thủ tục rút gọn',V.rg)}${oTich('tn','Tham nhũng, chức vụ',V.tn)}</div>
+  <div id="dsBc">${(V.bc.length?V.bc:[{}]).map(khoiBc).join('')}</div><button type="button" class="phu" data-a="themBc">Thêm bị can</button>
+  <details class="them1" ${V.bh?.length?'open':''}><summary>Bị hại dưới 18 tuổi (Biểu 14)</summary><div id="dsBh">${(V.bh||[]).map(khoiBh).join('')}</div><button type="button" class="phu" data-a="themBh">Thêm bị hại dưới 18 tuổi</button></details>
+  ${chan(moi?'Thụ lý':'Lưu')}</form>`,(fd,f)=>{
+    const x={ten:gon(fd.ten),dieu:gon(fd.dieu),toi:gon(fd.toi),ltp:+fd.ltp||'',ngayKt:fd.ngayKt?parseDate(fd.ngayKt):'',soKt:gon(fd.soKt),ngayPt:fd.ngayPt?parseDate(fd.ngayPt):'',cqdt:gon(fd.cqdt),ksv:gon(fd.ksv),ghichu:gon(fd.ghichu),td:!!fd.td||undefined,rg:!!fd.rg||undefined,tn:!!fd.tn||undefined};
+    for(const k of ['ngayKt','ngayPt']) if(fd[k]&&!x[k]) return 'Ngày chưa đúng, nhập theo dạng ngày/tháng/năm.';
+    const bcs=$$('.bcb',H).map(el=>({el,o:docBc(el)})).filter(z=>z.o.ten);
+    for(const z of bcs){ if($('[data-k=ns]',z.el).value&&!z.o.ns) return `Ngày sinh của ${z.o.ten} chưa đúng.`; }
+    const bh=$$('.bhb',H).map(docBh).filter(h=>h.ns);
+    if(moi){ const ngay=parseDate(fd.ngay); if(!ngay) return 'Chưa có ngày thụ lý.'; const ngayGd=fd.ngayGd?parseDate(fd.ngayGd):'';
+      const s={id:uid(),ngay,loai:fd.loai,st:fd.loai==='TON'||fd.loai==='CD'?fd.st:VAO[fd.loai][1][0],tt:fd.loai==='TON'?fd.tt:'dang'}; if(ngayGd) s.ngayGd=ngayGd;
+      if(fd.loai==='M'&&!x.ngayKt) x.ngayKt=ngay;
+      const Vn={id:uid(),...(V.tin?{tin:V.tin}:{}),...x,bh,bc:bcs.map(z=>({id:uid(),sk:s.id,...z.o})),sk:[s]};
+      doi(`Đã thụ lý vụ án ${x.ten}.`,()=>{ D.vu.push(Vn); if(V.tin) D.bo=D.bo.filter(i=>i!==V.tin); ghiKsv(x.ksv); V0.tab=s.tt==='tdc'?'TDC':s.st; }); return; }
+    doi('Đã lưu thông tin vụ án.',()=>{ Object.assign(V,x,{bh}); V.daSua=true; const giu=new Set(bcs.map(z=>z.el.dataset.id).filter(Boolean));
+      V.bc=V.bc.filter(b=>giu.has(b.id)).map(b=>{ const z=bcs.find(z=>z.el.dataset.id===b.id); return {id:b.id,sk:b.sk,...z.o}; });
+      for(const z of bcs) if(!z.el.dataset.id) V.bc.push({id:uid(),sk:V.sk[0].id,...z.o}); ghiKsv(x.ksv); });
+  });
+  if(moi) doiVao();
+}
+const ghiKsv=k=>{ if(k&&!D.ksv.some(x=>fold(x)===fold(k))) D.ksv.push(k); };
+function doiVao(){
+  const f=$('form',H).elements; if(!f.loai) return; const l=f.loai.value, gd=VAO[l][1];
+  [...f.st.options].forEach(o=>o.disabled=!gd.includes(o.value)); if(!gd.includes(f.st.value)) f.st.value=gd[0];
+  f.st.closest('label').hidden=gd.length<2; f.tt.closest('label').hidden=l!=='TON'; $('#oGd',H).hidden=!(l==='TON'||l==='CD');
+  $('#tenNgay',H).textContent={M:'Ngày khởi tố vụ án',CD:'Ngày nhận vụ án chuyển đến',DTL:'Ngày nhận hồ sơ điều tra lại',TC:'Ngày Tòa án thụ lý',HX:'Ngày nhận hồ sơ xét xử lại',TON:'Ngày đưa vào sổ (thường là ngày đầu kỳ thống kê)'}[l];
+  $('#goiyVao',H).textContent=l==='TON'?'Vụ án sẽ được tính là số cũ (còn lại kỳ trước) từ tháng của ngày đưa vào sổ. Ngày nhận hồ sơ ở giai đoạn này dùng để tính hạn.':l==='M'?'Hạn điều tra tính từ ngày khởi tố vụ án.':'';
+}
+
+/* ---- chi tiết vụ án ---- */
+const timVu=id=>D.vu.find(V=>V.id===id);
+const TTB={dang:'Đang giải quyết',tdc:'Tạm đình chỉ',xong:'Đã giải quyết',di:'Chuyển, tách, nhập'};
+function moTimVu(V){
+  const r=chayVu(V), h=tinhHanVu(V,r), last=V.sk.length>1?V.sk.at(-1):null;
+  const dsk=V.sk.map(s=>{ const st=r.dong.find(d=>d.sk===s)?.st||s.st; const bc=s.bc?s.bc.map(i=>bcCua(V,i).ten).filter(Boolean):s.loai==='KTBC'?V.bc.filter(b=>b.sk===s.id).map(b=>b.ten):[];
+    const ct=[s.so&&`Số ${s.so}`,DCC[s.can]?.[0],TDL[s.lyDo]?.[0]||TRL[s.lyDo]?.[0],s.loai==='GH'&&[s.thang&&`${s.thang} tháng`,s.songay&&`${s.songay} ngày`].filter(Boolean).join(' '),s.khongCN&&'Không chấp nhận, giữ nguyên quan điểm',bc.length&&'Bị can: '+bc.join(', '),s.noi,s.ghichu].filter(Boolean).map(esc).join(' · ');
+    return `<li><b>${vn(s.ngay)}</b> ${esc(V.sk[0]===s?tenDau(s):tenSk(s.loai,st))}${ct?`<small>${ct}</small>`:''}${s===last?' <button type="button" class="lk" data-a="xoaSk">Xóa việc này</button>':''}</li>`; }).join('');
+  mo(`<form method="dialog" class="rong2">${dau(esc(V.ten),esc([tenToi(V),V.ltp&&LTP[V.ltp]].filter(Boolean).join(' · ')))}
+  <div class="dong ba tt3"><p><small>Giai đoạn</small>${r.v?GD[r.v.st]+' – '+TTB[r.v.tt]:''}</p><p><small>Hết hạn</small>${vn(h)||'–'}</p><p><small>Kiểm sát viên</small>${esc(V.ksv)||'–'}</p></div>
+  <div class="dong ba tt3"><p><small>Khởi tố</small>${vn(V.ngayKt)||'–'}${V.soKt?' · QĐ '+esc(V.soKt):''}</p><p><small>Cơ quan điều tra</small>${esc(V.cqdt)||'–'}</p><p><small>Ngày phạm tội</small>${vn(V.ngayPt)||'–'}${hetThoiHieu(V)?` · hết thời hiệu ${vn(hetThoiHieu(V))}`:''}</p></div>
+  ${V.tin?`<p class="nguon">${(t=>t?`Khởi tố từ tin báo tiếp nhận ngày ${vn(t.ngay)}${t.ksv?', Kiểm sát viên '+esc(t.ksv):''}: ${esc(t.nd.slice(0,160))}${t.nd.length>160?'…':''}`:'')(timTin(V.tin))}${V.tinMat?'<br><b>Tin báo nguồn không còn ghi kết quả khởi tố.</b> Kiểm tra lại phần tin báo, hoặc xóa vụ án này nếu ghi nhầm.':''}</p>`:''}
+  <h3>Bị can</h3><ul class="dsbc">${V.bc.map(b=>{ const t=tuoiB(V,b.id); return `<li><b>${esc(b.ten)}</b> <small>${[t!=null&&t+' tuổi',b.gt==='nu'?'Nữ':'Nam',b.dieu&&'Điều '+b.dieu,b.tg&&'tạm giam',b.pn&&'pháp nhân'].filter(Boolean).join(', ')}</small> <em class="nhan">${r.b[b.id]?GD[r.b[b.id].st]+': '+TTB[r.b[b.id].tt]:'Chưa có'}</em></li>`; }).join('')||'<li>Chưa có bị can.</li>'}</ul>
+  <h3>Diễn biến</h3><ol class="dsk">${dsk}</ol>
+  ${chan('',`<button type="button" class="xoa" data-a="xoaVu">Xóa vụ án</button><button type="button" class="phu" data-a="suaVu">Sửa thông tin</button>${r.v?.tt==='dang'||vuCo(r,'tdc')?'<button type="button" class="chinh" data-a="xuly2">Xử lý</button>':''}`)}</form>`,()=>{},{vu:V.id});
+}
+
+/* ---- xử lý: chuyển giai đoạn và các quyết định ---- */
+function formXuLy(V,chon){
+  const r=chayVu(V), st=r.v.st, tdc=V.bc.filter(b=>r.b[b.id]?.tt==='tdc'), dang=V.bc.filter(b=>r.b[b.id]?.tt==='dang'&&r.b[b.id].st===st);
+  const ds=[...(r.v.tt==='dang'?SK_GD[st]:[]),...(tdc.length||r.v.tt==='tdc'?['PH','DCT']:[])], cuoi=V.sk.at(-1).ngay, h=tinhHanVu(V,r);
+  chon=ds.includes(chon)?chon:ds[0];
+  const oBc=(ten,dsb)=>`<fieldset class="chonbc"><legend>${ten}</legend>${dsb.map(b=>oTich('bc_'+b.id,esc(b.ten),true,`data-bc="${b.id}"`)).join('')||'<p>Vụ án chưa có bị can.</p>'}</fieldset>`;
+  const can=g=>oChon('can','Căn cứ',DC_GD[g].map(k=>[k,DCC[k][0]]),'');
+  const ch=n=>`<div data-ch hidden><p class="nho3">Biện pháp xử lý chuyển hướng đã áp dụng (Biểu 13.2)</p><div class="tichs">${BP.map(([t,m])=>oTich(n+m,t,false,`data-m="${m}"`)).join('')}</div></div>`;
+  const others=D.vu.filter(x=>x!==V&&chayVu(x).v?.tt==='dang'&&chayVu(x).v.st===st);
+  const kqBc=b=>{ const t=tuoiB(V,b.id), tre=t!=null&&t<18; return `<fieldset class="kqbc" data-id="${b.id}"><legend>${esc(b.ten)}${t!=null?` <small>(${t} tuổi)</small>`:''}</legend>
+    <div class="dong ba">${oChon('hp','Hình phạt chính, quyết định',[['','Chọn…'],...Object.entries(HP).filter(([k])=>b.pn?k.startsWith('PN')||['KPT','MTNHS'].includes(k):!k.startsWith('PN'))],'','data-k="hp"')}<label>Phạt tù (tháng)<input data-k="tu" inputmode="numeric"></label>${oChu('','Điều luật Tòa án áp dụng',b.dieu||V.dieu,'data-k="dieu" inputmode="numeric"')}</div>
+    <details class="them1"><summary>Hình phạt bổ sung, so với truy tố và đề nghị</summary><div class="tichs">${Object.entries(HPBS).filter(([k])=>b.pn?k.includes('PN'):!k.includes('PN')).map(([k,t])=>oTich('',t,false,`data-bs="${k}"`)).join('')}</div>
+    <div class="dong ba">${oChon('','Tội danh so với truy tố',[['','Đúng tội danh truy tố'],['nang','Tội danh khác nặng hơn'],['bang','Tội danh khác bằng'],['nhe','Tội danh khác nhẹ hơn']],'','data-k="khac"')}${oChon('','Khoản so với truy tố',[['','Đúng khoản'],['nhe','Khoản khác nhẹ hơn'],['nang','Khoản khác nặng hơn']],'','data-k="khoan"')}${oChon('','Hình phạt so với đề nghị của KSV',[['','Trong mức đề nghị'],['nang','Nặng hơn'],['nhe','Nhẹ hơn']],'','data-k="hpKhac"')}</div>
+    ${tre?`<p class="nho3">Biện pháp chuyển hướng Tòa án áp dụng</p><div class="tichs">${BP.map(([t2,m])=>oTich('',t2,false,`data-chx="${m}"`)).join('')}</div>`:''}</details></fieldset>`; };
+  const trl=st==='XX'?['CC','TK','DP','TTG','NH','KHAC']:['CC','TK','DP','TTG','KHAC'];
+  const ghN=r.gh.length+1, ghMax=GH_MAX[st][V.ltp||1];
+  mo(`<form method="dialog" class="rong2">${dau('Xử lý vụ án',`${esc(V.ten)}<br>${GD[st]}${h?` · hết hạn ${vn(h)}`:''}`)}
+  <fieldset class="chonkq"><legend>Việc cần ghi</legend>${ds.map(k=>`<label><input type="radio" name="loai" value="${k}" ${k===chon?'checked':''}><span>${tenSk(k,st)}</span></label>`).join('')}</fieldset>
+  <div class="dong">${oNgay('ngay',todayISO(),'Ngày',true)}${oChu('so','Số quyết định, văn bản','')}</div>
+  <section data-khi="KTDT TT"><p class="goiy">${st==='DT'?'Hồ sơ chuyển sang giai đoạn truy tố. Hạn truy tố tính từ ngày này.':'Hồ sơ chuyển sang Tòa án. Hạn chuẩn bị xét xử tính từ ngày này.'}</p></section>
+  <section data-khi="GH"><p class="goiy">Gia hạn lần ${ghN}${ghN>ghMax?` – vượt số lần gia hạn tối đa (${ghMax}) cho ${LTP[V.ltp||1].toLowerCase()}`:''}. Gia hạn bắt đầu từ ngày liền sau ngày hết hạn ${vn(h)}.</p><div class="dong">${oChu('thang','Số tháng','','inputmode="numeric"')}${oChu('songay','Số ngày','','inputmode="numeric"')}</div></section>
+  <section data-khi="DC">${oBc('Bị can được đình chỉ',dang)}${can(st)}${oTich('hc','Sau đó chuyển xử lý hành chính',false)}${ch('ch_')}</section>
+  <section data-khi="TDC">${oBc('Bị can bị tạm đình chỉ',dang)}${oChon('lyDoT','Lý do',TDL_GD[st].map(k=>[k,TDL[k][0]]),'')}</section>
+  <section data-khi="PH">${oBc('Bị can được phục hồi',tdc)}${st==='DT'||tdc.some(b=>r.b[b.id].st==='DT')?oTich('ycVks','Phục hồi theo yêu cầu của Viện kiểm sát',false):''}</section>
+  <section data-khi="DCT">${oBc('Bị can được đình chỉ',tdc)}${oChon('canT','Căn cứ',[['157K5','Hết thời hiệu truy cứu trách nhiệm hình sự'],['157K7','Bị can chết'],['KHAC','Lý do khác']],'')}</section>
+  <section data-khi="TRA">${oChon('lyDo','Lý do trả hồ sơ',trl.map(k=>[k,TRL[k][0]]),'')}${oTich('khongCN',st==='XX'?'Viện kiểm sát không chấp nhận, giữ nguyên quan điểm truy tố':'Cơ quan điều tra không chấp nhận, giữ nguyên quan điểm đề nghị truy tố',false)}</section>
+  <section data-khi="XX">${dang.map(kqBc).join('')}<div class="tichs">${[['trucTuyen','Xét xử trực tuyến'],['soHoa','Phối hợp số hóa hồ sơ, công bố chứng cứ bằng hình ảnh'],['rkn','Phiên tòa rút kinh nghiệm'],['lanhDao','Lãnh đạo VKS trực tiếp thực hành quyền công tố']].map(([k,t])=>oTich(k,t,false)).join('')}</div></section>
+  <section data-khi="KTBC">${khoiBc({},0)}</section>
+  <section data-khi="TACH">${oBc('Bị can tách sang vụ án mới',dang.map(b=>({...b})).map(b=>b))}${oChu('tenMoi','Tên vụ án mới',V.ten)}</section>
+  <section data-khi="NHAP">${others.length?oChon('vaoVu','Nhập vào vụ án',others.map(x=>[x.id,x.ten]),''):'<p class="loi">Không có vụ án nào khác đang ở cùng giai đoạn.</p>'}</section>
+  <section data-khi="CDI">${oChu('noi','Chuyển đến cơ quan','')}</section>
+  ${oChu('ghichu','Ghi chú','')}${chan('Ghi')}</form>`,fd=>{
+    const loai=fd.loai, ngay=parseDate(fd.ngay); if(!ngay) return 'Ngày chưa đúng, nhập theo dạng ngày/tháng/năm.';
+    if(ngay<cuoi) return `Ngày phải từ ${vn(cuoi)} trở đi (ngày của việc ghi gần nhất).`;
+    const s={id:uid(),ngay,loai}; if(gon(fd.so)) s.so=gon(fd.so); if(gon(fd.ghichu)) s.ghichu=gon(fd.ghichu);
+    const bcChon=sec=>$$(`section[data-khi~="${sec}"] [data-bc]:checked`,H).map(x=>x.dataset.bc);
+    if(loai==='GH'){ s.thang=+fd.thang||0; s.songay=+fd.songay||0; if(!s.thang&&!s.songay) return 'Nhập số tháng hoặc số ngày gia hạn.'; }
+    if(loai==='DC'){ s.bc=bcChon('DC'); if(!s.bc.length&&dang.length) return 'Chọn bị can được đình chỉ.'; s.can=fd.can; if(fd.hc) s.hc=true; if(s.bc.length<dang.length) s.ca=false; if(s.can==='91K2') s.chChung=$$('[data-m]',H).filter(x=>x.checked&&x.name.startsWith('ch_')).map(x=>x.dataset.m); if(s.can==='RUT') s.mien=false; }
+    if(loai==='TDC'){ s.bc=bcChon('TDC'); if(!s.bc.length&&dang.length) return 'Chọn bị can bị tạm đình chỉ.'; s.lyDo=fd.lyDoT; if(s.bc.length<dang.length) s.ca=false; }
+    if(loai==='PH'||loai==='DCT'){ s.bc=bcChon(loai); if(!s.bc.length&&tdc.length) return 'Chọn bị can.'; if(loai==='DCT') s.can=fd.canT; if(fd.ycVks) s.ycVks=true; }
+    if(loai==='TRA'){ s.lyDo=fd.lyDo; if(fd.khongCN) s.khongCN=true; }
+    if(loai==='CDI'&&gon(fd.noi)) s.noi=gon(fd.noi);
+    if(loai==='XX'){ s.kq={}; for(const el of $$('.kqbc',H)){ const g=k=>$(`[data-k="${k}"]`,el).value, hp=g('hp'), b=bcCua(V,el.dataset.id);
+        if(!hp) return `Chọn hình phạt, quyết định của Tòa án đối với ${b.ten}.`; if(['TU','TREO'].includes(hp)&&!(+g('tu')>0)) return `Nhập số tháng tù của ${b.ten}.`;
+        s.kq[el.dataset.id]={hp,tu:+g('tu')||undefined,dieu:gon(g('dieu'))!==gon(b.dieu||V.dieu)?gon(g('dieu')):undefined,hpbs:$$('[data-bs]:checked',el).map(x=>x.dataset.bs),khac:g('khac')||undefined,khoan:g('khoan')||undefined,hpKhac:g('hpKhac')||undefined,ch:$$('[data-chx]:checked',el).map(x=>x.dataset.chx)}; }
+      for(const k of ['trucTuyen','soHoa','rkn','lanhDao']) if(fd[k]) s[k]=true; }
+    let them=null, sau=null;
+    if(loai==='KTBC'){ const o=docBc($('section[data-khi="KTBC"] .bcb',H)); if(!o.ten) return 'Nhập họ tên bị can.'; them={id:uid(),sk:s.id,...o}; }
+    if(loai==='TACH'){ const ids=bcChon('TACH'); if(!ids.length) return 'Chọn bị can tách sang vụ án mới.'; if(ids.length===dang.length) return 'Phải còn ít nhất một bị can ở vụ án cũ.';
+      s.loai='DI'; s.bc=ids; s.tach=true; const e={id:uid(),ngay,loai:'TACH',st,ngayGd:r.vaoGd.ngay}, Vm={...JSON.parse(JSON.stringify({...V,bc:[],sk:[]})),id:uid(),ten:gon(fd.tenMoi)||V.ten,bc:ids.map(i=>({...bcCua(V,i),id:uid(),sk:e.id})),sk:[e],bh:[]}; s.vuMoi=Vm.id; sau=()=>D.vu.push(Vm); }
+    if(loai==='NHAP'){ const T=timVu(fd.vaoVu); if(!T) return 'Chọn vụ án để nhập vào.'; if(ngay<T.sk.at(-1).ngay) return `Ngày phải từ ${vn(T.sk.at(-1).ngay)} trở đi (ngày việc ghi gần nhất của vụ án nhận).`;
+      const e={id:uid(),ngay,loai:'NHAN',tu:V.id}; s.den=T.id; s.nhan=e.id; sau=()=>{ T.sk.push(e); T.bc.push(...dang.map(b=>({...b,id:uid(),sk:e.id}))); }; }
+    doi(`Đã ghi: ${tenSk(loai,st)}.`,()=>{ V.sk.push(s); if(them) V.bc.push(them); sau?.(); });
+  },{vu:V.id});
+  doiSk();
+}
+function doiSk(){
+  const l=$('[name=loai]:checked',H)?.value; if(!l) return; H.dataset.sk=l;
+  $$('section[data-khi]',H).forEach(s=>s.hidden=!s.dataset.khi.split(' ').includes(l));
+  const c=$('[name=can]',H); $$('[data-ch]',H).forEach(x=>x.hidden=c?.value!=='91K2');
+  $$('.kqbc',H).forEach(el=>{ const hp=$('[data-k=hp]',el).value; $('[data-k=tu]',el).closest('label').hidden=!['TU','TREO'].includes(hp); });
+  $('[name=so]',H).closest('label').hidden=['HOAN','NGUNG','NHAP'].includes(l);
+}
+
+/* ---- biểu thống kê ---- */
+const DSB=[['02','Biểu 02 – Khởi tố, điều tra, truy tố'],['03','Biểu 03 – Xét xử sơ thẩm'],['04','Biểu 04 – Kết quả xét xử đối với bị cáo'],['10','Biểu 10 – Điều tra, truy tố, xét xử theo điều luật'],['13','Biểu 13 – Người dưới 18 tuổi phạm tội'],['13.2','Biểu 13.2 – Xử lý chuyển hướng'],['14','Biểu 14 – Người dưới 18 tuổi là bị hại']];
+const TENB={'02':'THỐNG KÊ KẾT QUẢ CÔNG TỐ VÀ KIỂM SÁT VIỆC KHỞI TỐ, ĐIỀU TRA, TRUY TỐ CÁC VỤ ÁN HÌNH SỰ','03':'THỐNG KÊ KẾT QUẢ CÔNG TỐ VÀ KIỂM SÁT XÉT XỬ SƠ THẨM CÁC VỤ ÁN HÌNH SỰ'};
+const cuoiThang=m=>addDays(edate(m+'-01',1),-1);
+const kyHt=()=>V0.kieu==='thang'?{tu:V0.thang+'-01',den:cuoiThang(V0.thang),ten:`Tháng ${+V0.thang.slice(5)}/${V0.thang.slice(0,4)}`}:{tu:V0.tu,den:V0.den,ten:`Từ ${vn(V0.tu)} đến ${vn(V0.den)}`};
+const khoaKy=k=>k.tu+'_'+k.den;
+function soLieuDong(b,R){
+  const L=b==='02'?lapB02(R):lapB03(R), tu=TU(b), tay=D.tay[b]?.[khoaKy(R)]||{}, ds=DONG[b], o={};
+  ds.forEach((_,i)=>{ const n=i+1; o[n]={tu:tu.has(n),auto:tu.has(n)?(L[n]||0):null,tay:tay[n]}; o[n].v=o[n].tay??o[n].auto; });
+  return o;
+}
+function canBoSung(R){
+  const s=new Set(); for(const g of ['DT','TT','XX']) for(const L of [R[g].dong,R[g].cu,R[g].hc,R[g].tdc]) L.forEach(d=>s.add(d.V));
+  const o=[]; for(const V of s){ const m=[]; if(!V.dieu) m.push('điều luật'); if(!V.ltp) m.push('loại tội phạm'); const ns=V.bc.filter(b=>!b.ns).length; if(ns) m.push(`ngày sinh của ${ns} bị can`); if(!V.ngayPt) m.push('ngày phạm tội'); if(m.length) o.push({V,m}); }
+  return o;
+}
+function veBieu(){
+  const k=kyHt(), b=V0.bieu, coKy=k.tu&&k.den&&k.tu<=k.den;
+  const thanh=`<div class="thanh khongin"><select data-f="bieu" aria-label="Biểu">${DSB.map(([x,t])=>`<option value="${x}" ${x===b?'selected':''}>${t}</option>`).join('')}</select>
+   <select data-f="kieu" aria-label="Kỳ thống kê"><option value="thang" ${V0.kieu==='thang'?'selected':''}>Theo tháng</option><option value="khoang" ${V0.kieu==='khoang'?'selected':''}>Từ ngày đến ngày</option></select>
+   ${V0.kieu==='thang'?`<label class="kc">Tháng <input type="month" data-f="thang" value="${V0.thang}"></label>`:`<label class="kc">Từ <input type="date" data-f="tu" value="${V0.tu}"></label><label class="kc">đến <input type="date" data-f="den" value="${V0.den}"></label>`}
+   <span class="day"></span>${['02','03'].includes(b)?`<label class="tich"><input type="checkbox" data-f="chiCo" ${V0.chiCo?'checked':''}> Chỉ hiện dòng có số liệu</label>`:''}<button class="phu" data-a="in">In biểu</button><button class="chinh" data-a="xuatBieu" ${coKy?'':'disabled'}>Xuất Excel</button></div>`;
+  if(!coKy){ $('#anMan').innerHTML=thanh+'<div class="rong">Chọn kỳ thống kê.</div>'; return; }
+  const R=tinhKy(D.vu,k.tu,k.den), thieu=canBoSung(R);
+  const dauIn=`<div class="inbieu"><div class="dau1"><p>VIỆN KIỂM SÁT NHÂN DÂN<br><b>${esc(DV().replace(/^VKSND\s*/i,'').toUpperCase())}</b></p><p>Biểu ${b}<br>(QĐ 358)</p></div><h2>${esc(TENB[b]||MAU[b].ten)}</h2><p class="ky1">${esc(k.ten)} (từ ${vn(k.tu)} đến ${vn(k.den)})</p></div>`;
+  const vl=thieu.length?`<details class="vl khongin"><summary><b>${thieu.length} vụ án thiếu thông tin</b>, số liệu theo tuổi, loại tội phạm, điều luật có thể chưa đủ</summary><ul>${thieu.map(x=>`<li data-vu="${x.V.id}"><span>${esc(x.V.ten)}: thiếu ${x.m.join(', ')}</span><button class="phu nho2" data-a="suaVu2">Bổ sung</button></li>`).join('')}</ul></details>`:'';
+  if(['02','03'].includes(b)){
+    const o=soLieuDong(b,R), L=Object.fromEntries(Object.entries(o).map(([n,x])=>[n,x.v])), sai=kiemRang(b,L), suaTay=Object.values(o).filter(x=>x.tu&&x.tay!=null).length;
+    const tieuDe=t=>/^(\d\.|\d\.\d|I{1,3}\.|2\.2)/.test(t);
+    $('#anMan').innerHTML=thanh+vl+(sai.length?`<div class="vl khongin"><b>Số liệu chưa cân đối</b><ul>${sai.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')
+    +`<p class="nhac2 khongin">Ô nền xanh do phần mềm tự tính từ sổ; ô trắng nhập tay. Sửa ô tự tính thì số nhập tay được dùng${suaTay?` (đang có ${suaTay} ô sửa tay, <button class="lk" data-a="boTay">trả lại số tự tính</button>)`:''}.</p>${dauIn}
+    <div class="bang"><table class="b1"><thead><tr><th>Mã dòng</th><th>Tiêu chí</th><th>Số liệu</th></tr></thead><tbody>
+    ${DONG[b].map((t,i)=>{ const n=i+1, x=o[n]; if(V0.chiCo&&!x.v&&!tieuDe(t)) return ''; return `<tr class="${tieuDe(t)?'dam2':''} ${x.tu?'ct':''}"><td class="g">${n}</td><td class="nd">${esc(t)}</td><td class="g"><input class="nho ${x.tu&&x.tay!=null?'tay':''}" data-dong="${n}" inputmode="numeric" value="${x.v??''}" ${x.tu?`title="Tự tính: ${x.auto}"`:''} aria-label="Dòng ${n}"></td></tr>`; }).join('')}</tbody></table></div>`;
+  } else {
+    const t=bangTheoDieu(b,R,D.vu), m=traiMau(MAU[b]), hang=[...Array(m.H)].map(()=>[]);
+    m.o.forEach(([h,c,rs,cs,ten])=>hang[h].push(`<th rowspan="${rs}" colspan="${cs}">${esc(ten)}</th>`));
+    $('#anMan').innerHTML=thanh+vl+dauIn+`<div class="bang cuon"><table class="bd"><thead>${hang.map(r=>`<tr>${r.join('')}</tr>`).join('')}<tr class="so0">${['1','2',...m.ma.map((_,i)=>i+3)].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>
+    ${t.hang.map(h=>`<tr><td class="g">${esc(h.dieu)}</td><td class="nd">${esc(h.ten)}</td>${t.ma.map(c=>`<td class="g">${h.o[c]||''}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.ma.length+2}"><div class="rong">Kỳ này chưa có số liệu.</div></td></tr>`}</tbody>
+    ${t.hang.length?`<tfoot><tr><td></td><td class="nd">Tổng cộng</td>${t.ma.map(c=>`<td class="g">${t.tong[c]||''}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
+  }
+}
+
+/* ---- Excel ---- */
+const XE=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* sheets: [{ten, rows:[[ô]], merge:['A1:C1'], cot:[độ rộng], dong:số hàng cố định, ngang}] ; ô: giá trị hoặc {v, s}
+   kiểu: 0 thường, 1 đầu bảng, 2 chữ có viền, 3 số có viền, 4 tiêu đề, 5 nghiêng giữa, 6 chữ đậm có viền, 7 ngày có viền, 8 số đậm có viền, 9 đậm giữa không viền */
+function taoXlsx(sheets){
+  const sh=sheets.map(S=>{ const rows=S.rows.map((r,i)=>`<row r="${i+1}">${r.map((c,j)=>{ if(c==null||c==='') return ''; const o=typeof c==='object'?c:{v:c}, ref=colName(j+1)+(i+1), s=o.s??(typeof o.v==='number'?3:2);
+      if(o.v===''||o.v==null) return `<c r="${ref}" s="${s}"/>`; return typeof o.v==='number'?`<c r="${ref}" s="${s}"><v>${o.v}</v></c>`:`<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(o.v)}</t></is></c>`; }).join('')}</row>`).join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0">${S.dong?`<pane ySplit="${S.dong}" topLeftCell="A${S.dong+1}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${S.cot?`<cols>${S.cot.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:''}<sheetData>${rows}</sheetData>${S.merge?.length?`<mergeCells count="${S.merge.length}">${S.merge.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}<pageMargins left="0.5" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${S.ngang?'landscape':'portrait'}" fitToHeight="0"/></worksheet>`; });
+  const bd='<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
+  const al=(h,w=1)=>`<alignment horizontal="${h}" vertical="center" wrapText="${w}"/>`, xf=(nf,fo,fi,b,a)=>`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${a}</xf>`;
+  const font=x=>`<font>${x}<sz val="12"/><name val="Times New Roman"/><family val="1"/></font>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="4">${font('')}${font('<b/>')}${font('<i/>')}<font><b/><sz val="13"/><name val="Times New Roman"/><family val="1"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE8E2"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">${xf(0,0,0,0,al('left',0))}${xf(0,1,2,1,al('center'))}${xf(0,0,0,1,al('left'))}${xf(0,0,0,1,al('center'))}${xf(0,3,0,0,al('center'))}${xf(0,2,0,0,al('center'))}${xf(0,1,0,1,al('left'))}${xf(164,0,0,1,al('center'))}${xf(0,1,0,1,al('center'))}${xf(0,1,0,0,al('center'))}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const f={'[Content_Types].xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`,
+    '_rels/.rels':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((S,i)=>`<sheet name="${XE(S.ten.slice(0,31))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sh.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml':styles};
+  sh.forEach((x,i)=>f[`xl/worksheets/sheet${i+1}.xml`]=x);
+  return Zip.write(f);
+}
+const tai=(blob,ten)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=ten; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+const tenTep=s=>s.replace(/[\/\\:*?"<>|#&']/g,'-');
+function xuatBieu(){
+  const k=kyHt(), b=V0.bieu, R=tinhKy(D.vu,k.tu,k.den), dv=DV().replace(/^VKSND\s*/i,'').toUpperCase();
+  let S;
+  if(['02','03'].includes(b)){ const o=soLieuDong(b,R);
+    S={ten:'Biểu '+b,cot:[90,10,12],dong:6,merge:['A3:C3','A4:C4'],rows:[[{v:'VIỆN KIỂM SÁT NHÂN DÂN',s:9},'',{v:'Biểu '+b+' (QĐ 358)',s:9}],[{v:dv,s:9}],[{v:TENB[b],s:4}],[{v:`${k.ten} (từ ${vn(k.tu)} đến ${vn(k.den)})`,s:5}],[],[{v:'Tiêu chí',s:1},{v:'Mã dòng',s:1},{v:'Số liệu',s:1}],...DONG[b].map((t,i)=>[{v:t,s:/^(\d\.|I{1,3}\.)/.test(t)?6:2},{v:i+1,s:3},{v:o[i+1].v??'',s:3}])]}; }
+  else { const t=bangTheoDieu(b,R,D.vu), m=traiMau(MAU[b]), n=m.ma.length+2, h0=5, rows=[[{v:'VIỆN KIỂM SÁT NHÂN DÂN',s:9}],[{v:dv,s:9}],[{v:MAU[b].ten,s:4}],[{v:`${k.ten} (từ ${vn(k.tu)} đến ${vn(k.den)})`,s:5}],[]], merge=[`A3:${colName(n)}3`,`A4:${colName(n)}4`];
+    for(let i=0;i<m.H;i++) rows.push(Array(n).fill({v:'',s:1}));
+    for(const [h,c,rs,cs,ten] of m.o){ rows[h0+h][c]={v:ten,s:1}; if(rs>1||cs>1) merge.push(`${colName(c+1)}${h0+h+1}:${colName(c+cs)}${h0+h+rs}`); }
+    rows.push([...Array(n)].map((_,i)=>({v:i+1,s:1})));
+    t.hang.forEach(x=>rows.push([{v:x.dieu,s:3},{v:x.ten,s:2},...t.ma.map(c=>({v:x.o[c]||'',s:3}))]));
+    rows.push([{v:'',s:8},{v:'Tổng cộng',s:6},...t.ma.map(c=>({v:t.tong[c]||'',s:8}))]);
+    S={ten:'Biểu '+b,cot:[9,32,...t.ma.map(()=>9)],dong:h0+m.H+1,merge,rows,ngang:true}; }
+  tai(taoXlsx([S]),tenTep(`Biểu ${b} ${k.ten.replace('/','-')}.xlsx`));
+}
+function xuatSo(){
+  const a=tinhAll(), r1=[['STT','Tên vụ án','Điều luật','Tội danh','Loại tội phạm','Ngày khởi tố','Số QĐ khởi tố','Ngày phạm tội','Cơ quan điều tra','Kiểm sát viên','Giai đoạn','Tình trạng','Hết hạn','Số bị can'].map(v=>({v,s:1}))], r2=[['STT','Vụ án','Họ tên','Ngày sinh','Giới tính','Điều luật','Giai đoạn','Tình trạng','Tạm giam','Người bào chữa'].map(v=>({v,s:1}))], r3=[['Vụ án','Ngày','Việc','Số quyết định','Căn cứ, lý do','Ghi chú'].map(v=>({v,s:1}))];
+  const d=s=>s?{v:iso2serial(s),s:7}:{v:'',s:3};
+  a.forEach(({V,r},i)=>{ r1.push([{v:i+1,s:3},V.ten,V.dieu||'',V.toi||'',LTP[V.ltp]||'',d(V.ngayKt),V.soKt||'',d(V.ngayPt),V.cqdt||'',V.ksv||'',r.v?GD[r.v.st]:'',r.v?TTB[r.v.tt]:'',d(tinhHanVu(V,r)),{v:V.bc.length,s:3}]);
+    V.bc.forEach(b=>r2.push([{v:r2.length,s:3},V.ten,b.ten,/^\d{4}$/.test(b.ns||'')?b.ns:d(b.ns),b.gt==='nu'?'Nữ':'Nam',b.dieu||V.dieu||'',r.b[b.id]?GD[r.b[b.id].st]:'',r.b[b.id]?TTB[r.b[b.id].tt]:'',b.tg?'x':'',{ls:'Luật sư',bcv:'Bào chữa viên nhân dân',tgv:'Trợ giúp viên pháp lý'}[b.bchua]||'']));
+    V.sk.forEach((s,j)=>r3.push([V.ten,d(s.ngay),j?tenSk(s.loai,r.dong.find(x=>x.sk===s)?.st||s.st):tenDau(s),s.so||'',DCC[s.can]?.[0]||TDL[s.lyDo]?.[0]||TRL[s.lyDo]?.[0]||'',s.ghichu||''])); });
+  tai(taoXlsx([{ten:'Vụ án',rows:r1,dong:1,cot:[6,50,9,30,16,12,14,12,26,20,11,16,12,9],ngang:true},{ten:'Bị can',rows:r2,dong:1,cot:[6,50,24,12,9,9,11,16,9,22],ngang:true},{ten:'Diễn biến',rows:r3,dong:1,cot:[50,12,36,16,40,30],ngang:true}]),tenTep(`Sổ thụ lý án hình sự ${vn(todayISO()).replace(/\//g,'-')}.xlsx`));
+}
+
+/* ---- dữ liệu, cài đặt, liên kết tin báo ---- */
+function veCd(){
+  lay(); const c=D.caidat, nLk=D.vu.filter(V=>V.tin).length, nCho=tinCho().length;
+  $('#anMan').innerHTML=`<div class="hai">
+  <section class="the2"><h2>Liên kết với tin báo</h2><p>Tin báo ghi kết quả Khởi tố, có ngày giải quyết từ ngày dưới đây trở đi, tự chuyển sang sổ án ở giai đoạn Điều tra. Hạn điều tra tính từ ngày giải quyết (ngày khởi tố) của tin báo. Sau đó bổ sung bị can và loại tội phạm cho vụ án.</p>
+  <div class="dong"><label>Tự chuyển tin báo khởi tố từ ngày<input data-tungay value="${vn(D.tuNgay)}" placeholder="dd/mm/yyyy"></label></div>
+  <p>Đang có <b>${nLk}</b> vụ án chuyển từ tin báo. ${nCho?`<b>${nCho}</b> tin báo đã khởi tố chưa có trong sổ án. <button class="lk" data-a="tinCho">Xem và đưa vào sổ</button>`:'Mọi tin báo đã khởi tố đều có trong sổ án.'}</p></section>
+  <section class="the2"><h2>Cách tính thời hạn</h2><ul class="cach"><li>Điều tra: ít nghiêm trọng 2 tháng, nghiêm trọng 3 tháng, rất và đặc biệt nghiêm trọng 4 tháng, tính từ ngày khởi tố vụ án. Phục hồi điều tra 2 hoặc 3 tháng; điều tra bổ sung 2 tháng khi Viện kiểm sát trả, 1 tháng khi Tòa án trả.</li><li>Truy tố: 20 ngày (ít nghiêm trọng, nghiêm trọng), 30 ngày (rất và đặc biệt nghiêm trọng), tính từ ngày nhận hồ sơ.</li><li>Chuẩn bị xét xử: 30 ngày, 45 ngày, 2 tháng, 3 tháng; nhận lại hồ sơ sau điều tra bổ sung thì 15 ngày.</li><li>Thời hạn tháng hết vào ngày trùng của tháng cuối, thời hạn ngày không tính ngày bắt đầu. Hạn rơi vào ngày nghỉ thì dời sang ngày làm việc tiếp theo. Gia hạn bắt đầu từ ngày liền sau ngày hết hạn.</li><li>Các mức trên theo Điều 172, 174, 240, 277 BLTTHS 2015 và giữ nguyên ở Điều 189, 191, 257, 294 BLTTHS 2026.</li></ul>
+  <div class="dong"><label>Báo đỏ khi còn (ngày)<input type="number" min="0" data-cd="canhbao" value="${c.canhbao}"></label></div></section>
+  <section class="the2"><h2>Xuất, sao lưu</h2><p>Sổ án lưu chung với sổ tin báo. Sao lưu, khôi phục, đồng bộ tài khoản Google, tên đơn vị và ngày nghỉ lễ nằm ở mục Dữ liệu và cài đặt của phần Tin báo, dùng chung cho cả hai sổ.</p><div class="nutn"><button class="chinh" data-a="xuatSo">Xuất sổ án ra Excel</button></div><p>Kiểm sát viên đã nhập: ${D.ksv.map(esc).join(', ')||'chưa có'}.</p></section>
+  </div>`;
+}
+const timTin=id=>G.tin().find(t=>t.id===id);
+const tinCho=()=>{ lay(); const co=new Set(D.vu.map(V=>V.tin).filter(Boolean)); return G.tin().filter(t=>t.kq==='kt'&&!co.has(t.id)); };
+function vuTuTin(t){ const p=G.phanLoai(t.nd).toi[0], ten=gon(t.nd);
+  return {tin:t.id,ten:ten.length>220?ten.slice(0,220).replace(/\s+\S*$/,'')+'…':ten,dieu:p?String(p.dieu):'',toi:p?p.ten:'',ltp:'',ksv:t.ksv&&!/^Không phân công$/i.test(t.ksv)?t.ksv:'',soKt:t.soQd||'',ngayKt:t.ngayKq||'',bh:[]}; }
+/* đưa tin báo khởi tố sang sổ án; gỡ vụ án tự tạo nếu tin báo không còn khởi tố và vụ án chưa được sửa */
+let _vuaTao=0;
+function khopTin(){
+  if(G.chiXem()) return 0; lay(); D.tuNgay??=todayISO().slice(0,8)+'01';
+  const kt=new Map(G.tin().filter(t=>t.kq==='kt').map(t=>[t.id,t])); let tao=0;
+  for(const V of [...D.vu]) if(V.tin){ const t=kt.get(V.tin), tho=V.tuTin&&!V.daSua&&V.sk.length===1&&!V.bc.length;
+    if(!t){ if(tho) D.vu.splice(D.vu.indexOf(V),1); else V.tinMat=true; continue; }
+    delete V.tinMat;
+    if(V.tuTin&&V.sk.length===1&&V.sk[0].loai==='M'){ const n=t.ngayKq||t.ngay; V.sk[0].ngay=n; V.ngayKt=n; if(!V.daSua) V.soKt=t.soQd||''; } }
+  const co=new Set(D.vu.map(V=>V.tin).filter(Boolean));
+  for(const t of kt.values()){ const n=t.ngayKq||t.ngay; if(!n||n<D.tuNgay||D.bo.includes(t.id)||co.has(t.id)) continue;
+    D.vu.push({...vuTuTin(t),id:uid(),tuTin:true,ngayKt:n,bc:[],sk:[{id:uid(),ngay:n,loai:'M',st:'DT',tt:'dang'}]}); tao++; }
+  _vuaTao+=tao; return tao;
+}
+function moTinCho(){
+  const ds=tinCho().sort((a,b)=>(b.ngayKq||b.ngay).localeCompare(a.ngayKq||a.ngay));
+  if(!ds.length){ if(H.open) dong(); return bao('Mọi tin báo đã khởi tố đều có trong sổ án.'); }
+  mo(`<form method="dialog" class="rong2">${dau('Tin báo đã khởi tố chưa có trong sổ án',`Gồm tin báo khởi tố trước ngày ${vn(D.tuNgay)} và tin báo có vụ án đã bị xóa khỏi sổ án. Vụ án nay đang ở giai đoạn sau thì khi đưa vào sổ, chọn cách thụ lý “Đang có từ trước khi dùng phần mềm” và đúng giai đoạn.`)}
+  <ul class="dstin cho2">${ds.map(t=>`<li data-tin="${t.id}"><div><b>${vn(t.ngayKq||t.ngay)}</b> ${esc(t.nd.slice(0,150))}${t.nd.length>150?'…':''}<small>${esc(t.ksv||'')}${t.soQd?' · QĐ '+esc(t.soQd):''}${D.bo.includes(t.id)?' · đã bỏ qua':''}</small></div><span class="nutd"><button type="button" class="phu nho2" data-a="duaVao">Đưa vào sổ</button>${D.bo.includes(t.id)?'':'<button type="button" class="phu nho2" data-a="boQua">Bỏ qua</button>'}</span></li>`).join('')}</ul>
+  ${chan('',ds.some(t=>!D.bo.includes(t.id))?'<button type="button" class="phu" data-a="boQuaHet">Bỏ qua tất cả</button>':'')}</form>`,()=>{});
+}
+function nhanTin(id){ lay(); const V=D.vu.find(V=>V.tin===id);
+  if(!V) return `<small class="an1">${D.bo.includes(id)?'Đã bỏ qua, không đưa sang sổ án':'Chưa có trong sổ án'}</small>`;
+  const r=chayVu(V); return `<small class="an1"><button class="lk" data-a="sangVu" data-tin="${id}">Sổ án: ${r.v?esc(GD[r.v.st]+', '+TTB[r.v.tt].toLowerCase()):'xem vụ án'}</button></small>`; }
+function moVuTin(id){ lay(); const V=D.vu.find(V=>V.tin===id); if(!V) return; const r=chayVu(V); V0.tab=r.v?.tt==='dang'?r.v.st:r.v?.tt==='tdc'?'TDC':'XONG'; V0.q=''; V0.loc=''; ve(); moTimVu(V); }
+function hoi(tieu,noi,nut,fn){ mo(`<form method="dialog">${dau(tieu,noi)}${chan(nut)}</form>`,()=>{ setTimeout(fn); }); $('.chinh',H).classList.add('nguy'); }
+function chonTep(accept,fn){ const i=$('#anTep'); i.accept=accept; i.value=''; i.onchange=()=>i.files[0]&&fn(i.files[0]); i.click(); }
+
+/* ---- sự kiện ---- */
+const vuCuaNut=e=>timVu(e.closest('[data-vu]')?.dataset.vu||H.dataset.vu);
+const A={
+  them:()=>formVu(null,true), xem:e=>moTimVu(vuCuaNut(e)), xuly:e=>formXuLy(vuCuaNut(e)), xuly2:()=>{ const V=timVu(H.dataset.vu); dong(); formXuLy(V); },
+  ph:e=>formXuLy(vuCuaNut(e),'PH'), dct:e=>formXuLy(vuCuaNut(e),'DCT'),
+  suaVu:()=>{ const V=timVu(H.dataset.vu); dong(); formVu(V,false); }, suaVu2:e=>formVu(vuCuaNut(e),false),
+  xoaVu:()=>{ const V=timVu(H.dataset.vu); dong(); hoi('Xóa vụ án',`“${esc(V.ten)}” và toàn bộ diễn biến sẽ bị xóa khỏi sổ.${V.tin?' Tin báo nguồn sẽ không tự chuyển sang lại; muốn đưa lại thì dùng mục tin báo chờ ở tab Điều tra.':''}`,'Xóa vụ án',()=>doi('Đã xóa vụ án.',()=>{ D.vu=D.vu.filter(x=>x!==V); if(V.tin&&!D.bo.includes(V.tin)) D.bo.push(V.tin); })); },
+  xoaSk:()=>{ const V=timVu(H.dataset.vu), s=V.sk.at(-1);
+    if(s.tach){ const M=timVu(s.vuMoi); if(M&&M.sk.length>1) return bao('Vụ án tách ra đã có diễn biến mới, hãy xóa các việc đó trước.'); }
+    if(s.loai==='NHAP'){ const T=timVu(s.den); if(T&&T.sk.at(-1).id!==s.nhan) return bao('Vụ án nhận nhập đã có diễn biến mới, hãy xóa các việc đó trước.'); }
+    dong(); doi(`Đã xóa: ${tenSk(s.loai,'')}.`,()=>{ V.sk.pop(); V.bc=V.bc.filter(b=>b.sk!==s.id); if(s.tach) D.vu=D.vu.filter(x=>x.id!==s.vuMoi); if(s.loai==='NHAP'){ const T=timVu(s.den); if(T){ T.sk=T.sk.filter(x=>x.id!==s.nhan); T.bc=T.bc.filter(b=>b.sk!==s.nhan); } } }); },
+  themBc:()=>{ const c=$('#dsBc',H); c.insertAdjacentHTML('beforeend',khoiBc({},c.children.length)); $('.bcb:last-child [data-k=ten]',c).focus(); },
+  themBh:()=>{ const c=$('#dsBh',H); c.insertAdjacentHTML('beforeend',khoiBh({},c.children.length)); },
+  boBc:e=>{ const f=e.closest('.bcb'); if(f.dataset.id&&chayVu(timVu(H.dataset.vu)||{bc:[],sk:[]}).dong.some(d=>d.bc.includes(f.dataset.id)&&d.sk.loai!=='KTBC'&&d.sk!==timVu(H.dataset.vu).sk[0])&&!confirm('Bị can này đã có quyết định trong diễn biến. Vẫn bỏ?')) return; f.remove(); },
+  boBh:e=>e.closest('.bhb').remove(),
+  dong, undo:hoantac, redo:lamlai, in:()=>print(), xuatBieu, xuatSo, tinCho:moTinCho,
+  duaVao:e=>{ const t=timTin(e.closest('[data-tin]').dataset.tin); dong(); formVu({...vuTuTin(t),bc:[{}],sk:[],_loai:'TON',_ngay:todayISO().slice(0,8)+'01'},true); },
+  boQua:e=>{ const id=e.closest('[data-tin]').dataset.tin; doi('Đã bỏ qua tin báo.',()=>{ if(!D.bo.includes(id)) D.bo.push(id); }); moTinCho(); },
+  boQuaHet:()=>{ const ids=tinCho().map(t=>t.id); doi(`Đã bỏ qua ${ids.length} tin báo.`,()=>{ for(const id of ids) if(!D.bo.includes(id)) D.bo.push(id); }); dong(); },
+  boTay:()=>{ const k=khoaKy(kyHt()); doi('Đã trả lại số tự tính.',()=>{ const t=D.tay[V0.bieu]?.[k]; if(t) for(const n of Object.keys(t)) if(TU(V0.bieu).has(+n)) delete t[n]; }); },
+  lich:e=>{ const i=e.nextElementSibling; i.value=parseDate(e.previousElementSibling.value)||todayISO(); try{ i.showPicker(); }catch(_){ i.focus(); } }
+};
+document.addEventListener('click',ev=>{ if(!G.trongAn(ev.target)) return; lay();
+  const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.a) return A[d.a]?.(b);
+  if(d.tab){ V0.tab=d.tab; V0.loc=''; ve(); scrollTo(0,0); }
+  else if('loc' in d){ V0.loc=d.loc; ve(); }
+});
+document.addEventListener('input',ev=>{ const e=ev.target; if(!G.trongAn(e)) return; lay();
+  if(e.dataset.f==='q'){ V0.q=e.value; const p=$('#anMan').scrollTop; ve(); const i=$('[data-f=q]'); i.focus(); i.setSelectionRange(e.value.length,e.value.length); return; }
+  if(!H.contains(e)) return;
+  if(e.type==='date'){ e.parentNode.firstElementChild.value=vn(e.value); }
+  if(e.name==='loai'&&e.type==='radio'||e.name==='can'||e.dataset.k==='hp') doiSk();
+  if(e.dataset.doi==='vao') doiVao();
+  if(e.name==='dieu'&&!e.dataset.k){ const t=TOIDANH.find(x=>String(x[1])===e.value.trim()); const o=$('[name=toi]',H); if(t&&!o.value) o.value=t[2]; }
+  if(e.name==='toi'){ const t=TOIDANH.find(x=>x[2]===e.value); const o=$('[name=dieu]',H); if(t&&!o.value) o.value=t[1]; }
+});
+document.addEventListener('change',ev=>{ const e=ev.target, d=e.dataset; if(!G.trongAn(e)||H.contains(e)) return; lay();
+  if(d.f&&d.f!=='q'){ V0[d.f]=e.type==='checkbox'?e.checked:e.value; ve(); }
+  else if(d.dong){ const n=+d.dong, k=khoaKy(kyHt()), v=e.value.trim()===''?null:Math.max(0,Math.trunc(+e.value||0)), tu=TU(V0.bieu).has(n), auto=tu?soLieuDong(V0.bieu,tinhKy(D.vu,kyHt().tu,kyHt().den))[n].auto:null;
+    doi(null,()=>{ const t=((D.tay[V0.bieu]??={})[k]??={}); if(v==null||tu&&v===auto) delete t[n]; else t[n]=v; },`sửa dòng ${n} Biểu ${V0.bieu}`); }
+  else if(d.cd) doi('Đã lưu cài đặt.',()=>{ D.caidat[d.cd]=Math.max(0,Math.trunc(+e.value||0)); });
+  else if('tungay' in d){ const v=parseDate(e.value); if(!v) return bao('Ngày chưa đúng, nhập theo dạng ngày/tháng/năm.'); doi(`Đã đổi: tin báo khởi tố từ ${vn(v)} tự chuyển sang sổ án.`,()=>{ D.tuNgay=v; }); }
+});
+document.addEventListener('submit',ev=>{ const f=ev.target; if(!G.trongAn(f)) return; ev.preventDefault(); const ok=H._ok, D0=H._D; lay();
+  if(D0&&D0!==D) return void($('.loi',H).textContent='Dữ liệu vừa được cập nhật từ máy khác. Hãy đóng hộp này và làm lại.');
+  const loi=ok(Object.fromEntries(new FormData(f)),f); if(loi) $('.loi',H).textContent=loi; else if(H._ok===ok) dong();
+});
+H.addEventListener('click',e=>{ if(e.target===H&&!$('textarea,[name=loai]',H)) dong(); });
+function khoiDong(){
+  lay(); $('#dsToi').innerHTML=TOIDANH.map(t=>`<option value="${esc(t[2])}">`).join(''); $('#dsDieu').innerHTML=[...new Set(TOIDANH.map(t=>t[1]))].map(d=>`<option value="${d}">`).join('');
+  $('#dsCq').innerHTML=['Cơ quan CSĐT Công an tỉnh Quảng Trị','Cơ quan An ninh điều tra Công an tỉnh Quảng Trị','Cơ quan điều tra Viện kiểm sát nhân dân tối cao'].map(k=>`<option value="${k}">`).join('');
+}
+const dsKsv=()=>{ const g=G.goc(), s=new Set([...(D.ksv||[]),...(g.ksv||[]).map(k=>k.ten||k)].filter(k=>k&&!/^Không phân công$/i.test(k))); $('#dsKsv').innerHTML=[...s].map(k=>`<option value="${esc(k)}">`).join(''); };
+return {ve:()=>{ lay(); dsKsv(); ve(); }, khop:khopTin, vuaTao:()=>{ const n=_vuaTao; _vuaTao=0; return n; }, hoantac, lamlai, mo:()=>H.open, nhanTin, moVuTin, khoiDong, tinCho:()=>tinCho().length};
+
+})({goc:()=>D, tin:()=>D.ky.flatMap(k=>k.ds), luu:()=>{ D.sua=(D.sua||0)+1; luu(); henGui(); }, chiXem:()=>chiXem(), phanLoai:nd=>phanLoai(nd), trongAn:e=>trongAn(e)});
+nap(); napLS(); AN.khoiDong(); luu(); AN.vuaTao(); ve(); batDongBo().then(()=>{ veTT(); if(['cd','con'].includes(V.tab)&&!H.open&&!AN.mo()) ve(); });
 if(WEB){ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); if(D.sua) navigator.storage?.persist?.(); }
 </script></body></html>

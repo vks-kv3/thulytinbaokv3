@@ -1,0 +1,396 @@
+1. Thực hành quyền công tố và kiểm sát việc áp dụng, thay đổi, huỷ bỏ các biện pháp ngăn chặn, biện pháp cưỡng chế
+1.1. Thực hành quyền công tố và kiểm sát việc áp dụng, thay đổi, huỷ bỏ các biện pháp ngăn chặn
+Số người bị bắt trong kỳ thống kê
+Trong đó: - Bắt người bị giữ trong trường hợp khẩn cấp
+- Bắt người phạm tội quả tang
+- Bắt người đang bị truy nã
+- Do người phạm tội đầu thú
+- Do người phạm tội tự thú
+Số trường hợp VKS không phê chuẩn các biện pháp ngăn chặn.
+Trong đó: - Lệnh bắt người bị giữ trong trường hợp khẩn cấp
+- Lệnh tạm giam
+- Lệnh bắt tạm giam
+- Quyết định gia hạn tạm giữ (lần thứ nhất, thứ hai)
+Số người VKS phê chuẩn lệnh bắt người bị giữ trong trường hợp khẩn cấp
+Trong đó: - Số người VKS tham gia hoặc trực tiếp lấy lời khai, gặp hỏi người bị giữ trong trường hợp khẩn cấp trước khi xem xét phê chuẩn.
+Số bị can VKS không phê chuẩn lệnh tạm giam phạm tội mới
+Số bị can VKS không phê chuẩn lệnh tạm giam bỏ trốn
+Số người VKS quyết định phê chuẩn lệnh bắt người bị giữ trong trường hợp khẩn cấp sau đó trả tự do do không có hành vi phạm tội
+Trong đó: - Số người xử lý hành chính
+Số người bị bắt giữ được trả tự do do không có hành vi phạm tội
+Trong đó: - Số người xử lý hành chính
+Số người VKS phê chuẩn Quyết định gia hạn tạm giữ (mỗi bị can chỉ thống kê 1 lần) đã giải quyết, xử lý trong kỳ
+Trong đó: - Số đã khởi tố bị can
+- Số người bắt người bị giữ trong trường hợp khẩn cấp
+Tr.đó: + Số đã khởi tố bị can
+Số người bắt người bị giữ trong trường hợp khẩn cấp và VKS phê chuẩn gia hạn tạm giữ đã xử lý, giải quyết trong kỳ
+Trong đó: - Số đã khởi tố bị can
+Số người bị bắt, tạm giữ đã khởi tố bị can
+Số người bị bắt, tạm giữ trả tự do không xử lý hình sự có trách nhiệm của VKS (đã phê chuẩn lệnh gia hạn tạm giữ; phê chuẩn lệnh bắt giữ người trong trường hợp khẩn cấp…)
+Số bị can VKS phê chuẩn lệnh bắt tạm giam
+Số bị can VKS không phê chuẩn gia hạn tạm giam
+Số bị can VKS yêu cầu CQĐT bắt tạm giam
+Số bị can CQĐT đã bắt tạm giam theo yêu cầu của VKS
+Số bị can VKS yêu cầu CQĐT truy nã
+Số bị can CQĐT đã truy nã theo yêu cầu của VKS
+Số trường hợp Viện kiểm sát hủy bỏ các biện pháp ngăn chặn.
+Trong đó: - Số người VKS huỷ bỏ quyết định tạm giữ
+- Số bị can VKS quyết định huỷ bỏ biện pháp tạm giam, thay thế bằng biện pháp ngăn chặn khác
+Tr.đó: + Số bị can áp dụng biện pháp bảo lĩnh
++ Số bị can áp dụng biện pháp đặt tiền để bảo đảm
+Số bị can VKS quyết định huỷ bỏ biện pháp tạm giam, thay thế bằng biện pháp ngăn chặn khác, sau đó bị can phạm tội mới
+Số bị can VKS quyết định huỷ bỏ biện pháp tạm giam, thay thế bằng biện pháp ngăn chặn khác, sau đó bị can bỏ trốn
+Số người bị tạm giữ có người bào chữa
+Trong đó: - Luật sư
+- Bào chữa viên nhân dân
+- Trợ giúp viên pháp lý
+Số bị can bị tạm giam có người bào chữa
+Trong đó: - Luật sư
+- Bào chữa viên nhân dân
+- Trợ giúp viên pháp lý
+1.2. Thực hành quyền công tố và kiểm sát việc áp dụng, thay đổi, huỷ bỏ các biện pháp cưỡng chế
+Số người, bị can, bị cáo bị áp dụng biện pháp cưỡng chế
+Trong đó: - Số bị can, bị cáo bị áp dụng biện pháp kê biên tài sản
+- Số bị can, bị cáo bị áp dụng biện pháp phong toả tài khoản
+II. Thực hành quyền công tố và kiểm sát việc khởi tố, điều tra vụ án hình sự
+2.1. Thực hành quyền công tố và kiểm sát các hoạt động điều tra
+Số vụ án còn lại của kỳ trước
+Số vụ án mới nhận để điều tra lại
+Số vụ án mới nhận lại để điều tra bổ sung (tính cả những vụ VKS trả theo yêu cầu của Tòa án)
+Số vụ án được tách từ vụ án khác
+Số vụ án nhập vào vụ án khác
+Số vụ án tạm đình chỉ phục hồi điều tra trong kỳ
+Trong đó: - Số vụ án phục hồi theo yêu cầu của VKS
+Số bị can còn lại của kỳ trước
+Số bị can mới nhận để điều tra lại
+Số bị can mới nhận để điều tra bổ sung (tính cả những vụ VKS trả theo yêu cầu của Tòa án)
+Số bị can được tách từ vụ án khác
+Số bị can nhập vào vụ án khác
+Số bị can tạm đình chỉ phục hồi điều tra trong kỳ
+Trong đó: - Số bị can phục hồi theo yêu cầu của VKS
+Số vụ án mới khởi tố
+Số bị can mới khởi tố
+Số vụ án nơi khác chuyển đến
+Số bị can nơi khác chuyển đến
+Số vụ án chuyển đi nơi khác
+Số bị can chuyển đi nơi khác
+Tổng số vụ án CQĐT thụ lý điều tra
+Trong đó: - Số vụ án xác định trọng điểm
+Tổng số bị can CQĐT thụ lý điều tra
+Số vụ án xác định án trọng điểm trong kỳ thống kê
+Số vụ án đủ điều kiện áp dụng thủ tục rút gọn theo quy định của pháp luật
+Trong đó: Số vụ áp dụng thủ tục rút gọn
+Số vụ án CQĐT đã giải quyết (đề nghị truy tố + đình chỉ)
+Trong đó: - Số vụ án áp dụng thủ tục rút gọn
+- Số vụ xác định án trọng điểm
+Số bị can CQĐT đã giải quyết (đề nghị truy tố + đình chỉ)
+Trong đó: - Số bị can có người bào chữa
+Tr.đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+- Số bị can VKS đã trực tiếp hoặc tham gia hỏi cung bị can
+Số vụ án đề nghị truy tố
+Trong đó: - Số vụ án đã đề nghị truy tố ở kỳ thống kê trước (do trả hồ sơ điều tra bổ sung)
+- Số vụ án quá thời hạn điều tra
+Số bị can đề nghị truy tố
+Trong đó: - Số đã đề nghị truy tố ở kỳ thống kê trước (do trả hồ sơ điều tra bổ sung)
+- Số bị can khi phạm tội là đảng viên
+Tr. đó: + Số bị can là đảng viên giữ chức vụ quản lý
+- Số bị can quá thời hạn điều tra
+Số vụ án CQĐT đình chỉ điều tra
+Trong đó: - Số vụ án VKS trả hồ sơ cho CQĐT để điều tra bổ sung nhưng sau đó đình chỉ điều tra
+- Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (K2 Đ155 BLTTHS)
+- Không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm (theo K1,2 Đ157 BLTTHS) không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 01 tội.
+- Số vụ án đình chỉ điều tra do người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)
+- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)
+- Số vụ án đình chỉ điều tra do bị can chết (theo K7 Đ157 BLTTHS)
+- Số vụ án đình chỉ điều tra do bị can bị mắc bệnh tâm thần
+- Số vụ án đình chỉ vì hết thời hạn điều tra mà không chứng minh được tội phạm (điểm b, khoản 1 Điều 230)
+- Số vụ án đình chỉ điều tra do bị can được miễn TNHS theo K2 Đ91 BLHS
+- Số vụ án đình chỉ điều tra do bị can được miễn trách nhiệm hình sự theo K1 Đ29 BLHS
+Tr. đó: + Số vụ án tham nhũng, chức vụ
+- Số vụ án đình chỉ điều tra do bị can được miễn trách nhiệm hình sự theo K2 Đ29 BLHS
+Tr. đó: + Số vụ án tham nhũng, chức vụ
+- Số vụ án đình chỉ điều tra do bị can được miễn TNHS theo K3 Đ29 BLHS
+Số vụ án đình chỉ điều tra do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS, nhưng không có quyết định phục hồi
+Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự
+Số bị can CQĐT đình chỉ điều tra
+Trong đó: - Số bị can VKS trả hồ sơ cho CQĐT để điều tra bổ sung nhưng sau đó đình chỉ điều tra
+- Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (K2 Đ155 BLTTHS)
+- Số bị can đình chỉ điều tra do không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm (theo K1,2 Đ157 BLTTHS), (không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 1 tội)
+- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)
+- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)
+- Số bị can đình chỉ điều tra do bị can chết (theo K7 Đ157 BLTTHS)
+- Số bị can đình chỉ vì hết thời hạn điều tra mà không chứng minh được bị can đã thực hiện tội phạm (theo điểm b K1 Đ230 BLTTHS)
+- Bị can bị mắc bệnh tâm thần
+- Số bị can đình chỉ điều tra theo K2 Đ91 BLHS
+- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K1 Đ29 BLHS
+Tr. đó: + Số bị can phạm tội tham nhũng, chức vụ
+- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K2 Đ29 BLHS
+Tr. đó: + Số bị can phạm tội tham nhũng, chức vụ
+- Số bị can đình chỉ điều tra do được miễn TNHS theo K3 Đ29 BLHS
+Số bị can đình chỉ điều tra do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can chết hoặc hết thời hiệu truy cứu trách nhiệm hình sự nhưng không có quyết định phục hồi
+Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự
+Số vụ án CQĐT tạm đình chỉ điều tra trong kỳ thống kê
+Trong đó: - Chưa xác định được bị can
+- Không biết rõ bị can đang ở đâu nhưng đã hết thời hạn điều tra vụ án (điểm a K1 Đ229 BLTTHS)
+- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo theo điểm b K1 Đ229 BLTTHS
+- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả nhưng đã hết thời hạn điều tra (theo điểm c K1 Đ229 BLTTHS)
+- Do không thể kết thúc điều tra vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn điều tra
+- Vì các lý do khác
+Số bị can CQĐT tạm đình chỉ điều tra trong kỳ thống kê
+Trong đó: - Khi không biết rõ bị can đang ở đâu nhưng đã hết thời hạn điều tra (điểm a K1 Đ229 BLTTHS)
+- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo theo điểm b K1 Đ229 BLTTHS (có thể tạm đình chỉ trước khi hết thời hạn điều tra)
+- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả nhưng đã hết thời hạn điều tra (điểm c K1 Đ229 BLTTHS)
+- Do không thể kết thúc điều tra vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn điều tra
+- Vì các lý do khác
+- Số bị can có người bào chữa
+Tr.đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+Tổng số vụ án CQĐT ra quyết định tạm đình chỉ điều tra tính đến cuối kỳ thống kê
+Trong đó: - Số vụ tạm đình chỉ đã hết thời hiệu truy cứu trách nhiệm hình sự chưa được đình chỉ.
+Tổng số bị can CQĐT ra quyết định tạm đình chỉ điều tra tính đến cuối kỳ thống kê
+Số vụ án còn lại chưa kết thúc điều tra
+Trong đó: - Số vụ án chưa kết thúc điều tra đã quá thời hạn luật định
+Số bị can còn lại chưa kết thúc điều tra
+Trong đó: - Số bị can có người bào chữa
+Trong đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+2.2 Các hoạt động khác
+Số vụ án VKS đã ban hành yêu cầu điều tra (Trong số vụ án khởi tố mới; phục hồi điều tra; trả hồ sơ điều tra lại)
+Số bản yêu cầu điều tra của VKS đã ban hành trong kỳ thống kê
+Số bản yêu cầu điều tra không được cơ quan điều tra thực hiện (toàn bộ)
+Số vụ án về tham nhũng, kinh tế, chức vụ có đủ căn cứ để áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản nhưng CQĐT chưa áp dụng
+Trong đó - Số vụ VKS đã ban hành văn bản yêu cầu CQĐT áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản
+Số lần CQĐT thực hiện các hoạt động điều tra mà Kiểm sát viên trực tiếp kiểm sát theo Điều 42 Khoản d BLTTHS
+Trong đó - Hoạt động khám nghiệm hiện trường
+Tr.đó: + Số lần không tham gia
+- Hoạt động khám nghiệm tử thi
+Tr.đó: + Số lần không tham gia
+- Hoạt động đối chất
+Tr.đó: + Số lần không tham gia
+- Hoạt động nhận dạng
+Tr.đó: + Số lần không tham gia
+- Hoạt động nhận biết giọng nói
+Tr.đó: + Số lần không tham gia
+- Hoạt động khám xét
+Tr.đó: + Số lần không tham gia
+- Hoạt động thực nghiệm điều tra
+Tr.đó: + Số lần không tham gia
+Số lần VKS trực tiếp tiến hành một số hoạt động điều tra trong giai đoạn điều tra
+Trong đó: - Số lần VKS trực tiếp hỏi cung bị can
+Số lần VKS tham gia hỏi cung bị can
+Số vụ, việc VKS yêu cầu CQĐT, cơ quan được giao nhiệm vụ tiến hành một số hoạt động điều tra cung cấp tài liệu, chứng cứ để kiểm sát việc khởi tố
+Số người VKS có văn bản yêu cầu CQĐT, cơ quan được giao nhiệm vụ tiến hành một số hoạt động điều tra tiếp tục cung cấp tài liệu, chứng cứ để xét phê chuẩn quyết định khởi tố bị can
+Số vụ án VKS yêu cầu CQĐT huỷ bỏ quyết định khởi tố
+Số người VKS yêu cầu CQĐT hủy bỏ QĐ khởi tố bị can
+Số vụ án CQĐT đã huỷ bỏ quyết định khởi tố theo yêu cầu của VKS
+Số người CQĐT hủy bỏ Quyết định khởi tố bị can theo yêu cầu của VKS
+Số vụ án VKS yêu cầu CQĐT hủy bỏ quyết định thay đổi, bổ sung quyết định khởi tố vụ án hình sự
+Số vụ án CQĐT hủy bỏ quyết định thay đổi, bổ sung quyết định khởi tố vụ án hình sự theo yêu cầu của VKS
+Số vụ án VKS yêu cầu CQĐT thay đổi, bổ sung quyết định khởi tố
+Số bị can VKS yêu cầu CQĐT thay đổi, bổ sung quyết định khởi tố
+Số vụ án CQĐT đã thay đổi, bổ sung quyết định khởi tố theo yêu cầu của VKS
+Số bị can CQĐT đã thay đổi, bổ sung quyết định khởi tố theo yêu cầu của VKS
+Số vụ, việc VKS yêu cầu hủy bỏ quyết định không khởi tố
+Số vụ, việc CQĐT chấp nhận và ban hành quyết định khởi tố vụ án theo yêu cầu của VKS
+Số vụ án đủ căn cứ khởi tố nhưng cơ quan điều tra không khởi tố
+Số bị can có đủ căn cứ khởi tố nhưng cơ quan điều tra không khởi tố
+Số vụ án VKS yêu cầu CQĐT khởi tố
+Số người VKS yêu cầu CQĐT khởi tố
+Số vụ án CQĐT đã khởi tố theo yêu cầu của VKS
+Số bị can CQĐT đã khởi tố theo yêu cầu của VKS
+Số vụ án VKS khởi tố, yêu cầu CQĐT điều tra
+Số bị can VKS khởi tố, yêu cầu CQĐT điều tra
+Số vụ án VKS thay đổi, bổ sung quyết định khởi tố
+Số bị can VKS thay đổi, bổ sung quyết định khởi tố
+Số vụ án CQĐT huỷ bỏ quyết định đình chỉ điều tra đối với vụ án
+Trong đó: - Số vụ án hủy theo yêu cầu của VKS
+Số bị can CQĐT huỷ bỏ quyết định đình chỉ điều tra đối với bị can
+Trong đó: - Số bị can hủy theo yêu cầu của VKS
+Số vụ án CQĐT huỷ bỏ quyết định tạm đình chỉ điều tra vụ án
+Trong đó: - Số vụ án hủy theo yêu cầu của VKS
+Số bị can CQĐT huỷ bỏ quyết định tạm đình chỉ điều tra đối với bị can
+Trong đó: - Số bị can hủy theo yêu cầu của VKS
+Số lần VKS yêu cầu CQĐT trưng cầu giám định, giám định pháp y
+Số vụ án CQĐT ra quyết định trưng cầu giám định, giám định pháp y theo yêu cầu của VKS
+Số lần VKS không phê chuẩn lệnh khám xét
+Số lần VKS không phê chuẩn lệnh thu giữ thư tín, điện tín, bưu kiện, bưu phẩm tại cơ quan, tổ chức bưu chính, viễn thông
+Số vụ án áp dụng biện pháp điều tra tố tụng đặc biệt
+Trong đó: - Ghi âm, ghi hình bí mật
+- Nghe điện thoại bí mật
+- Thu thập bí mật dữ liệu điện tử
+Số vụ án VKS không phê chuẩn áp dụng biện pháp điều tra tố tụng đặc biệt
+Trong đó: - Ghi âm, ghi hình bí mật
+- Nghe điện thoại bí mật
+- Thu thập bí mật dữ liệu điện tử
+Số trường hợp VKS hủy bỏ các Quyết định không có căn cứ của CQĐT.
+Trong đó: - Quyết định khởi tố vụ án
+- Quyết định khởi tố bị can
+- Quyết định thay đổi, bổ sung quyết định khởi tố vụ án
+- Quyết định thay đổi, bổ sung quyết định khởi tố bị can
+- Quyết định không khởi tố vụ án
+Tr.đó: VKS cấp trên hủy bỏ
+- Quyết định đình chỉ điều tra vụ án
+Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định
+- Quyết định đình chỉ điều tra bị can
+Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định
+- Quyết định tạm đình chỉ điều tra vụ án
+Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định
+- Quyết định tạm đình chỉ điều tra đối với bị can
+Tr.đó: VKS yêu cầu điều tra, giải quyết đúng quy định
+- Quyết định áp dụng thủ tục rút gọn
+Số vụ án CQĐT đình chỉ do không phạm tội hoặc miễn TNHS không có căn cứ bị hủy bỏ (bao gồm CQĐT tự hủy bỏ và VKS hủy bỏ)
+Số bị can CQĐT đình chỉ do không phạm tội hoặc miễn TNHS không có căn cứ bị hủy bỏ (bao gồm CQĐT tự hủy bỏ và VKS hủy bỏ)
+Số vụ án TĐC đủ căn cứ để ban hành quyết định xử lý theo quy định của pháp luật nhưng CQĐT chưa ra quyết định xử lý
+Trong đó: - Số vụ án VKS tự ban hành hoặc có văn bản yêu cầu CQĐT ra quyết định xử lý
+Số vụ án VKS gia hạn thời hạn điều tra
+Trong đó: - Số vụ án gia hạn lần 1
+- Số vụ án gia hạn lần 2
+- Số vụ án gia hạn lần 3
+Số bị can không áp dụng biện pháp tạm giam nhưng bỏ trốn phải ra Lệnh truy nã
+Số trường hợp CQĐT không kịp thời khởi tố bị can, để người phạm tội bỏ trốn sau đó mới ra quyết định khởi tố bị can và ra lệnh truy nã bị can
+Số bị can được VKS ra quyết định áp dụng biện pháp tư pháp bắt buộc chữa bệnh trong giai đoạn điều tra
+Số báo cáo thỉnh thị VKS đã tiếp nhận
+Số trả lời thỉnh thị đúng hạn
+Số thông báo rút kinh nghiệm
+II. Thực hành quyền công tố và kiểm sát hoạt động tư pháp trong giai đoạn truy tố
+Số vụ án còn lại của kỳ trước
+Số vụ án tạm đình chỉ được phục hồi để truy tố trong kỳ
+Số vụ án mới nhận lại để điều tra bổ sung
+Số vụ án được tách từ vụ án khác
+Số vụ án nhập vào vụ án khác
+Số bị can còn lại của kỳ trước
+Số bị can tạm đình chỉ được phục hồi để truy tố trong kỳ
+Số bị can mới nhận để điều tra bổ sung
+Số bị can được tách từ vụ án khác
+Số bị can nhập vào vụ án khác
+Số vụ án mới thụ lý
+Số bị can mới thụ lý
+Số vụ án nhận lại do CQĐT hoàn lại sau khi ĐTBS
+Số bị can nhận lại do CQĐT hoàn lại sau khi ĐTBS
+Số vụ án nơi khác chuyển đến
+Số bị can nơi khác chuyển đến
+Số vụ án chuyển đi nơi khác
+Số bị can chuyển đi nơi khác
+Số vụ án VKS trả hồ sơ điều tra bổ sung trong kỳ (cả những vụ án do VKS trả hồ sơ để điều tra bổ sung theo yêu cầu của Tòa án) đến cuối kỳ chưa nhận lại
+Số bị can VKS trả hồ sơ điều tra bổ sung trong kỳ (cả những bị can do VKS trả hồ sơ để điều tra bổ sung theo yêu cầu của Tòa án) đến cuối kỳ chưa nhận lại
+Tổng số vụ án VKS thụ lý giải quyết
+Tổng số bị can VKS thụ lý giải quyết
+Số vụ án VKS đã giải quyết (truy tố + đình chỉ)
+Trong đó: - Số vụ án áp dụng theo thủ tục rút gọn
+- Số vụ án xác định trọng điểm
+Số bị can VKS đã giải quyết (truy tố + đình chỉ)
+Trong đó: - Số bị can có người bào chữa
+Tr.đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+- Số bị can VKS đã trực tiếp hỏi cung bị can
+Tr.đó: + Số bị can VKS đã trực tiếp hỏi cung trước khi ra Quyết định truy tố.
+Số vụ án truy tố
+Trong đó: - Số vụ án đã truy tố ở kỳ thống kê trước (do trả hồ sơ điều tra bổ sung)
+- Số vụ án VKS cấp trên phân công VKS cấp dưới THQCT, KSXX sơ thẩm
+- Số vụ án quá thời hạn đã quyết định truy tố
+Số bị can truy tố
+Trong đó: - Số bị can đã truy tố ở kỳ thống kê trước (do trả điều tra bổ sung)
+- Số bị can VKS cấp trên phân công VKS cấp dưới THQCT, KSXX sơ thẩm
+- Số bị can quá thời hạn đã quyết định truy tố
+Số vụ án VKS quyết định không truy tố và ra quyết định đình chỉ
+Tr.đó: - Số vụ án Toà án trả hồ sơ cho VKS để điều tra bổ sung nhưng sau đó đình chỉ
+- Do bị hại rút yêu cầu khởi tố hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)
+- Số vụ án đình chỉ do không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm theo K1,2 Đ157 BLTTHS, (không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 1 tội).
+- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)
+- Số vụ án đình chỉ do được miễn trách nhiệm hình sự theo K1 Đ29 BLHS
+- Số vụ án đình chỉ do được miễn trách nhiệm hình sự theo K2 Đ29 BLHS
+- Số vụ án đình chỉ do được miễn TNHS theo K3 Đ29 BLHS
+Số vụ án VKS đình chỉ do trước đó đã ra quyết định tạm đình chỉ, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS nhưng không có quyết định phục hồi
+Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự
+Số bị can VKS quyết định không truy tố và ra quyết định đình chỉ vụ án đối với bị can
+Trong đó: - Số bị can Toà án trả hồ sơ cho VKS để điều tra bổ sung nhưng sau đó đình chỉ
+- Do bị hại rút yêu cầu khởi tố hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)
+- Số bị can đình chỉ do không có sự việc phạm tội hoặc hành vi không cấu thành tội phạm theo K1,2 Đ157 BLTTHS, (không tính trường hợp đình chỉ do bị can bị tâm thần hoặc bị can phạm nhiều tội nhưng chỉ đình chỉ 1 tội).
+- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu TNHS (theo K3 Đ157 BLTTHS)
+- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)
+- Số bị can đình chỉ do bị can chết (theo K7 Đ157 BLTTHS)
+- Bị can bị mắc bệnh tâm thần
+- Số bị can đình chỉ theo K2 Đ91 BLHS
+- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K1 Đ29 BLHS
+- Số bị can đình chỉ do được miễn trách nhiệm hình sự theo K2 Đ29 BLHS
+- Số bị can đình chỉ do được miễn TNHS theo K3 Đ29 BLHS
+- Vì lý do khác
+- Số bị can phạm tội tham nhũng, chức vụ được miễn TNHS theo Điều 29 BLHS
+Số bị can VKS đình chỉ do trước đó đã ra quyết định tạm đình chỉ, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS nhưng không có quyết định phục hồi
+Trong đó: - Số đã hết thời hiệu truy cứu trách nhiệm hình sự
+Số vụ án VKS tạm đình chỉ trong kỳ thống kê
+Trong đó: - Khi bị can bỏ trốn mà không biết rõ bị can đang ở đâu nhưng đã hết thời hạn quyết định việc truy tố
+- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo
+- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp mà chưa có kết quả nhưng đã hết thời hạn quyết định việc truy tố
+- Vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn quyết định việc truy tố
+- Vì lý do khác
+Số bị can VKS tạm đình chỉ trong kỳ thống kê
+Trong đó: - Khi bị can bỏ trốn mà không biết rõ bị can đang ở đâu nhưng đã hết thời hạn quyết định việc truy tố
+- Khi có kết luận giám định tư pháp xác định bị can bị bệnh tâm thần hoặc bệnh hiểm nghèo
+- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp mà chưa có kết quả nhưng đã hết thời hạn quyết định việc truy tố
+- Vì lý do bất khả kháng do thiên tai, dịch bệnh nhưng đã hết thời hạn quyết định việc truy tố
+- Vì các lý do khác
+- Số bị can có người bào chữa
+Tr.đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+Tổng số vụ án VKS tạm đình chỉ tính đến cuối kỳ thống kê
+Tổng số bị can VKS tạm đình chỉ tính đến cuối kỳ thống kê
+Số vụ án còn lại cuối kỳ chưa giải quyết
+Trong đó: - Số chưa giải quyết đã quá thời hạn luật định
+Số bị can còn lại cuối kỳ chưa giải quyết
+Trong đó: - Số bị can có người bào chữa
+Tr.đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+Số vụ án VKS gia hạn thời hạn quyết định việc truy tố
+Số vụ án VKS trả hồ sơ cho CQĐT để điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)
+Trong đó: - Số vụ án tham nhũng, chức vụ
+- Còn thiếu chứng cứ
+- Có căn cứ khởi tố bị can về một hay nhiều tội phạm khác
+- Có đồng phạm hoặc người phạm tội khác nhưng chưa được khởi tố
+- Có vi phạm nghiêm trọng thủ tục tố tụng
+- Do phát sinh tình tiết mới hoặc lý do khác
+- Số vụ án CQĐT không thực hiện, hoặc không thực hiện đầy đủ yêu cầu điều tra sau đó phải trả hồ sơ để điều tra bổ sung với chính lý do mà VKS đã yêu cầu
+- Số vụ án VKS trả hồ sơ cho CQĐT yêu cầu điều tra bổ sung có trách nhiệm của VKS
+Số vụ án CQĐT chấp nhận VKS trả hồ sơ điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)
+Trong đó: - Còn thiếu chứng cứ
+- Có căn cứ khởi tố bị can về một hay nhiều tội phạm khác
+- Có đồng phạm hoặc người phạm tội khác nhưng chưa được khởi tố
+- Có vi phạm nghiêm trọng thủ tục tố tụng
+- Do phát sinh tình tiết mới hoặc lý do khác
+Số bị can VKS trả hồ sơ cho cơ quan điều tra để điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)
+Số bị can CQĐT chấp nhận VKS trả hồ sơ cho cơ quan điều tra để điều tra bổ sung (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)
+Số vụ án CQĐT không chấp nhận VKS trả hồ sơ điều tra bổ sung và có văn bản trả lời giữ nguyên quan điểm đề nghị truy tố (không tính những vụ do Toà án trả hồ sơ cho VKS để điều tra bổ sung)
+Số vụ án VKS phải trả hồ sơ để điều tra bổ sung 2 lần
+Số vụ án VKS phải trả hồ sơ để điều tra bổ sung trên 2 lần
+Số lần VKS trực tiếp tiến hành một số hoạt động điều tra để quyết định việc truy tố
+Trong đó: - Số lần VKS trực tiếp tiến hành hỏi cung bị can
+Số Quyết định tố tụng của VKS cấp dưới không có căn cứ bị VKS cấp trên ra Quyết định hủy bỏ (QĐ ĐC, TĐC…)
+Trong đó: - Quyết định đình chỉ vụ án
+Tr.đó: + Đình chỉ do không phạm tội hoặc Miễn TNHS
+- Quyết định đình chỉ bị can
+Tr.đó: + Đình chỉ do không phạm tội hoặc Miễn TNHS
+- Quyết định tạm đình chỉ vụ án
+- Quyết định tạm đình chỉ bị can
+Số bị can được VKS ra QĐ áp dụng biện pháp tư pháp bắt buộc chữa bệnh trong giai đoạn truy tố
+Số báo cáo thỉnh thị VKS đã tiếp nhận
+Số trả lời thỉnh thị đúng hạn
+Số thông báo rút kinh nghiệm
+Số bản kiến nghị của VKS yêu cầu khắc phục vi phạm trong hoạt động điều tra
+Trong đó: Số bản kiến nghị yêu cầu CQĐT khắc phục vi phạm trong việc đình chỉ điều tra vụ án, bị can do không phạm tội và đình chỉ miễn trách nhiệm hình sự
+Số bản kiến nghị được chấp nhận
+Số bản kiến nghị không được chấp nhận
+Số bản VKS yêu cầu, kiến nghị cơ quan, tổ chức, cá nhân có thẩm quyền xử lý người tham gia tố tụng vi phạm pháp luật
+Số bản kiến nghị được chấp nhận
+Số bản yêu cầu, kiến nghị không được chấp nhận
+Số bản kiến nghị của VKS với cơ quan, tổ chức hữu quan áp dụng biện pháp phòng ngừa tội phạm và vi phạm pháp luật
+Số bản kiến nghị được chấp nhận
+Số bản kiến nghị không được chấp nhận
+Số vụ án VKS Quyết định hủy bỏ quyết định đình chỉ điều tra (có thể trước và trong kỳ thống kê) sau đó CQĐT ra QĐ đình chỉ hoặc VKS ra quyết định giải quyết (truy tố, đình chỉ hoặc tạm đình chỉ) trong kỳ thống kê
+Trong đó: - Số vụ án VKS ra quyết định truy tố

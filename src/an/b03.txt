@@ -1,0 +1,150 @@
+Số vụ án còn lại của kỳ thống kê trước
+Số vụ án hủy mới nhận để xét xử lại
+Số vụ án điều tra bổ sung mới nhận lại
+Số vụ án tạm đình chỉ đã phục hồi xét xử trong kỳ thống kê
+Số bị cáo còn lại của kỳ thống kê trước
+Số bị cáo hủy mới nhận để xét xử lại
+Số bị can, bị cáo điều tra bổ sung mới nhận lại
+Số bị cáo tạm đình chỉ đã phục hồi xét xử trong kỳ thống kê
+Số vụ án mới thụ lý xét xử sơ thẩm
+Trong đó: - Số vụ án VKS cấp trên phân công THQCT, KSXX
+Tr.đó: + Do VKSND tối cao phân công
+Số bị cáo mới thụ lý xét xử sơ thẩm
+Trong đó: - Số bị cáo của vụ án VKS cấp trên phân công THQCT, KSXX
+Tr. đó: + Do VKSND tối cao phân công
+Số vụ TA trả hồ sơ điều tra bổ sung trong kỳ thống kê đến cuối kỳ chưa nhận lại
+Số bị can trả hồ sơ điều tra bổ sung trong kỳ thống kê đến cuối kỳ chưa nhận lại
+Tổng số vụ án Tòa án thụ lý xét xử sơ thẩm
+Tổng số bị cáo Tòa án thụ lý xét xử sơ thẩm
+Số vụ án tạm ngừng phiên toà (theo Đ251 BLTTHS)
+Trong đó: - Cần phải xác minh, thu thập, bổ sung chứng cứ, tài liệu… (theo điểm a K1 Đ251 BLTTHS)
+Số vụ án Tòa án hoãn phiên tòa (theo Đ297 BLTTHS)
+Số vụ án đã xét xử sơ thẩm
+Trong đó - Số vụ án có người bào chữa
+Tr.đó: + Luật sư
+- Số vụ án VKS cấp trên phân công THQCT, KSXX
+Tr.đó: + Do VKSND tối cao phân công
+- Số vụ án lãnh đạo VKS trực tiếp thực hành quyền công tố, kiểm sát xét xử sơ thẩm.
+- Số vụ án xét xử theo thủ tục rút gọn
+- Số vụ án xác định trọng điểm
+- Số vụ án xét xử trực tuyến (Theo NQ 33/2021/QH15 của Quốc hội)
+- Số phiên tòa phối hợp với Tòa án “số hóa hồ sơ” và công bố tài liệu, chứng cứ bằng hình ảnh tại phiên tòa
+- Số phiên tòa VKS rút kinh nghiệm
+Tr.đó: + Số phiên tòa VKS rút kinh nghiệm bằng hình thức trực tuyến
+- Số vụ án VKS chuyển lại sau khi điều tra bổ sung
+Số bị cáo đã xét xử sơ thẩm
+Trong đó: - Số bị cáo có người bào chữa
+Tr.đó: + Luật sư
++ Bào chữa viên nhân dân
++ Trợ giúp viên pháp lý
+- Số bị cáo Toà án sơ thẩm tuyên không phạm tội
+Tr.đó: + Số bị cáo mà trước đó VKS đã ra QĐ hủy bỏ QĐ đình chỉ điều tra của CQĐT
+- Số bị cáo Tòa án xét xử tội danh khác với tội danh mà VKS đã truy tố
+Tr.đó: + Tòa án xét xử về một tội danh khác nặng hơn tội danh VKS truy tố
++ Tòa án xét xử về một tội danh khác bằng tội danh VKS truy tố
++ Tòa án xét xử về một tội danh khác nhẹ hơn tội danh VKS truy tố
+- Số bị cáo Tòa án xét xử theo khoản khác trong cùng điều luật mà VKS đã truy tố
+Tr.đó: + Tòa án xét xử theo khoản khác nhẹ hơn trong cùng điều luật
++ Tòa án xét xử theo khoản khác nặng hơn trong cùng điều luật
+- Số bị cáo Tòa án tuyên phạt hình phạt khác với đề nghị của Kiểm sát viên tại phiên tòa
+Tr.đó: + Tòa án tuyên phạt hình phạt nặng hơn
++ Tòa án tuyên phạt hình phạt nhẹ hơn
+Số vụ án Toà án đình chỉ
+Trong đó: - Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)
+- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu trách nhiệm hình sự (theo K3 Đ157 BLTTHS)
+- Người mà hành vi phạm tội của họ đã có bản án hoặc quyết định đình chỉ vụ án có hiệu lực pháp luật (theo K4 Đ157 BLTTHS)
+- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)
+- Tội phạm đã được đại xá (theo K6 Đ157 BLTTHS)
+- Người thực hiện hành vi nguy hiểm cho xã hội đã chết (theo K7 Đ157 BLTTHS)
+- Vì lý do khác
+Số vụ án đình chỉ do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS, nhưng không có quyết định phục hồi
+Số bị cáo Toà án đình chỉ
+Trong đó: - Do bị hại hoặc người đại diện của bị hại rút đơn yêu cầu (theo K2 Đ155 BLTTHS)
+- Người thực hiện hành vi nguy hiểm cho xã hội chưa đến tuổi chịu trách nhiệm hình sự (theo K3 Đ157 BLTTHS)
+- Người mà hành vi phạm tội của họ đã có bản án hoặc quyết định đình chỉ vụ án có hiệu lực pháp luật (theo K4 Đ157 BLTTHS)
+- Đã hết thời hiệu truy cứu trách nhiệm hình sự (theo K5 Đ157 BLTTHS)
+- Tội phạm đã được đặc xá (theo K6 Đ157 BLTTHS)
+- Người thực hiện hành vi nguy hiểm cho xã hội đã chết (theo K7 Đ157 BLTTHS)
+- Vì lý do khác
+Số bị cáo đình chỉ do trước đó đã ra quyết định tạm đình chỉ điều tra, nay xác định bị can đã chết hoặc hết thời hiệu truy cứu TNHS, nhưng không có quyết định phục hồi
+Số vụ án Tòa án tạm đình chỉ trong kỳ thống kê
+Trong đó: - Do không biết rõ bị cáo đang ở đâu mà hết thời hạn chuẩn bị xét xử
+- Khi có kết luận giám định tư pháp bị cáo bị tâm thần hoặc mắc bệnh hiểm nghèo (theo điểm b K1 Đ229 BLTTHS)
+- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả (theo điểm c K1 Đ229 BLTTHS)
+- Chờ kết quả xử lý văn bản pháp luật mà Toà án kiến nghị (theo điểm c K1 Đ281 BLTTHS)
+- Vì lý do khác
+Số bị cáo Tòa án tạm đình chỉ trong kỳ thống kê
+Trong đó - Do không biết rõ bị cáo đang ở đâu mà hết thời hạn chuẩn bị xét xử (theo điểm b K1 Đ281 BLTTHS)
+- Khi có kết luận giám định tư pháp bị cáo bị tâm thần hoặc mắc bệnh hiểm nghèo (theo điểm b K1 Đ229 BLTTHS)
+- Khi trưng cầu giám định, yêu cầu định giá tài sản, yêu cầu nước ngoài tương trợ tư pháp chưa có kết quả (theo điểm c K1 Đ229 BLTTHS)
+- Chờ kết quả xử lý văn bản pháp luật mà Toà án kiến nghị (theo điểm c K1 Đ281 BLTTHS)
+- Vì lý do khác
+Tổng số vụ án Toà án tạm đình chỉ tính đến cuối kỳ thống kê
+Tổng số bị cáo Toà án tạm đình chỉ tính đến cuối kỳ thống kê
+Số vụ án còn lại chưa giải quyết
+Trong đó: - Số vụ án còn lại chưa giải quyết đã quá hạn luật định
+Số bị cáo còn lại chưa giải quyết
+Trong đó: - Số bị cáo đã quá hạn tạm giam
+Số vụ án Tòa án trả hồ sơ cho VKS để điều tra bổ sung
+Trong đó: - Thiếu chứng cứ mà không thể bổ sung tại phiên tòa được (theo điểm a K1 Đ280 BLTTHS)
+- Có căn cứ cho rằng ngoài hành vi mà VKS đã truy tố, bị can còn thực hiện hành vi khác mà BLHS quy định là tội phạm (theo điểm b K1 Đ280 BLTTHS)
+- Có căn cứ cho rằng còn có đồng phạm khác hoặc có người khác thực hiện hành vi mà BLHS quy định là tội phạm liên quan đến vụ án nhưng chưa được khởi tố vụ án, khởi tố bị can (theo điểm c K1 Đ280 BLTTHS)
+- Việc khởi tố, điều tra, truy tố vi phạm nghiêm trọng về thủ tục tố tụng (theo điểm d K1 Đ280 BLTTHS)
+- Khi có căn cứ cho rằng bị can hoặc bị cáo phạm tội khác nặng hơn tội danh mà VKS đã truy tố (theo K3 Đ298 BLTTHS)
+- Do phát sinh tình tiết mới hoặc lý do khác
+- Số vụ án Tòa án trả hồ sơ để điều tra bổ sung do CQĐT không thực hiện hoặc thực hiện không đầy đủ yêu cầu điều tra của VKS
+- Số vụ án VKSND tối cao phân công Viện kiểm sát cấp dưới thực hành quyền công tố và kiểm sát xét xử sơ thẩm
+- Số vụ án Tòa án trả hồ sơ để điều tra bổ sung có trách nhiệm của Viện kiểm sát
+Số vụ án VKS chấp nhận Tòa án trả hồ sơ VKS điều tra bổ sung
+Trong đó: - Thiếu chứng cứ mà không thể bổ sung tại phiên tòa được (theo điểm a K1 Đ280 BLTTHS)
+- Có căn cứ cho rằng ngoài hành vi mà VKS đã truy tố, bị can còn thực hiện hành vi khác mà BLHS quy định là tội phạm (theo điểm b K1 Đ280 BLTTHS)
+- Có căn cứ cho rằng còn có đồng phạm khác hoặc có người khác thực hiện hành vi mà BLHS quy định là tội phạm liên quan đến vụ án nhưng chưa được khởi tố vụ án, khởi tố bị can (theo điểm c K1 Đ280 BLTTHS)
+- Việc khởi tố, điều tra, truy tố vi phạm nghiêm trọng về thủ tục tố tụng (theo điểm d K1 Đ280 BLTTHS)
+- Khi có căn cứ cho rằng bị can hoặc bị cáo phạm tội khác nặng hơn tội danh mà VKS đã truy tố (theo K3 Đ298 BLTTHS)
+- Do phát sinh tình tiết mới hoặc lý do khác
+- Số vụ do VKS đề nghị trả hồ sơ để điều tra bổ sung
+Số vụ án VKS chấp nhận Tòa án trả hồ sơ ĐTBS, sau đó VKS thay đổi quan điểm truy tố
+Số vụ án VKS chấp nhận Tòa án trả hồ sơ ĐTBS, sau đó có văn bản trả lời giữ nguyên quan điểm truy tố
+Trong đó: - Số vụ án VKS tự tiến hành điều tra bổ sung, sau đó có văn bản trả lời giữ nguyên quan điểm truy tố
+Số vụ án VKS không chấp nhận Tòa án trả hồ sơ ĐTBS và có văn bản trả lời giữ nguyên quan điểm truy tố
+Trong đó: - Số vụ do VKSND tối cao phân công
+Số bị cáo Toà án trả hồ sơ cho VKS để điều tra bổ sung
+Trong đó: Số bị cáo phạm tội tham nhũng, chức vụ
+Số bị cáo VKS chấp nhận Toà án trả hồ sơ để điều tra bổ sung
+Số vụ án Tòa án trả bổ sung 2 lần
+Số vụ án Tòa án trả bổ sung trên 2 lần
+Số vụ án VKS rút toàn bộ quyết định truy tố
+Trong đó: - Số vụ án VKS rút truy tố của VKS cấp dưới
+- Số vụ án VKS rút truy tố trước khi mở phiên tòa
+Tr. đó: + Số vụ đề nghị tòa đình chỉ vụ án
+Số bị can, bị cáo VKS rút toàn bộ quyết định truy tố
+Trong đó: - Số bị can, bị cáo VKS cấp trên rút truy tố của VKS cấp dưới
+- Số bị can VKS rút truy tố trước khi mở phiên tòa
+Số vụ án VKS rút một phần quyết định truy tố
+Trong đó: - VKS cấp trên rút truy tố của VKS cấp dưới
+- Số vụ án VKS rút một phần quyết định truy tố trước khi mở phiên tòa
+Số bị can, bị cáo VKS rút một phần quyết định truy tố
+Trong đó: - VKS cấp trên rút truy tố của VKS cấp dưới
+- Số bị can, bị cáo VKS rút một phần quyết định truy tố trước khi mở phiên tòa
+Số vụ án VKS huỷ quyết định rút quyết định truy tố
+Số bị can, bị cáo VKS huỷ quyết định rút quyết định truy tố
+Số biên bản phiên tòa không được Kiểm sát viên kiểm sát theo quy định (không lập phiếu kiểm sát)
+Số biên bản phiên tòa phải sửa đổi bổ sung theo yêu cầu của Viện kiểm sát
+Số bản án, Quyết định sơ thẩm VKS không kiểm sát theo quy định của pháp luật (không lập phiếu kiểm sát)
+Số bị can, bị cáo tòa xét xử theo tội danh khác với tội danh VKS đã truy tố (truy tố sai tội danh, bản án đã có hiệu lực pháp luật trong kỳ thống kê)
+Số bị cáo tòa tuyên không phạm tội và không có kháng nghị kháng cáo (thời hạn hết KN, KC trong kỳ thống kê); hoặc có KN, KC nhưng HĐXX không chấp nhận
+Số Quyết định kháng nghị phúc thẩm đối với BA, QĐ của Toà án cùng cấp
+Trong đó: - Số kháng nghị do bị cáo phạm tội tham nhũng được hưởng án treo
+Số Báo cáo đề nghị VKS cấp trên kháng nghị phúc thẩm
+Số Báo cáo đề nghị VKS có thẩm quyền kháng nghị giám đốc thẩm, tái thẩm
+Số vụ án về tham nhũng, kinh tế, chức vụ có đủ căn cứ để áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản nhưng Tòa án không ra lệnh áp dụng biện pháp cưỡng chế kê biên tài sản hoặc phong tỏa tài khoản.
+Trong đó: Số vụ án VKS đã ban hành văn bản yêu cầu tòa án áp dụng biện pháp cưỡng chế kê biên tài sản, phong tỏa tài khoản
+Số báo cáo thỉnh thị VKS đã tiếp nhận trong kỳ thống kê
+Số công văn trả lời báo cáo thỉnh thị đúng hạn
+Số thông báo rút kinh nghiệm
+Số bản kiến nghị của VKS với Toà án yêu cầu khắc phục vi phạm trong hoạt động xét xử sơ thẩm
+Số bản kiến nghị được chấp nhận
+Số bản kiến nghị không được chấp nhận
+Số bản kiến nghị của VKS với cơ quan, tổ chức hữu quan áp dụng biện pháp phòng ngừa tội phạm và vi phạm pháp luật trong hoạt động quản lý
+Số bản kiến nghị được chấp nhận
+Số bản kiến nghị không được chấp nhận

@@ -71,7 +71,7 @@ async function nhanDoc(doc,cho){
 }
 function nhanBan(o,v){
   const ky0=D.kyId, moi=DB.v!==0; D=chuan(o); if(D.ky.some(k=>k.id===ky0)) D.kyId=ky0; else if(!D.ky.some(k=>k.id===D.kyId)) D.kyId=D.ky.at(-1).id;
-  UNDO=[]; REDO=[]; DB.v=v; DB.cho=null; if(!chiXem()){ luuLS(); luu(); ghiMeta({v,sua:D.sua,quyen:DB.quyen}); } datTT('xong'); if(!H.open) ve(); else H.addEventListener('close',()=>ve(),{once:true}); if(moi) bao('Đã cập nhật dữ liệu mới từ máy khác.');
+  UNDO=[]; REDO=[]; DB.v=v; DB.cho=null; if(!chiXem()){ luuLS(); luu(); ghiMeta({v,sua:D.sua,quyen:DB.quyen}); } datTT('xong'); if(!H.open&&!AN.mo()) ve(); else (H.open?H:$('#anHop')).addEventListener('close',()=>ve(),{once:true}); if(moi) bao('Đã cập nhật dữ liệu mới từ máy khác.');
 }
 /* gửi thay đổi lên, gom các lần sửa liền nhau */
 function henGui(){ if(!DB.bat||!DB.nguoi||chiXem()||!DB.khoa||DB.tt==='xd') return; datTT('luu'); clearTimeout(DB.hen); DB.hen=setTimeout(guiLen,1200); }
